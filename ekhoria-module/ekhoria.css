@@ -195,3 +195,25 @@ body.ekhoria-tema .olddragon2e.sheet button:hover {
   background-color: var(--ekh-hover) !important;
   border-color: var(--ekh-hover) !important;
 }
+
+/* ================================================
+   Cards de habilidade (habilidades.js)
+   Fora do tema de propósito: o chat é de todos, e o card precisa ler bem com
+   o tema ligado ou desligado.
+   ================================================ */
+.ekhoria-card h3 {
+  display: flex; align-items: center; gap: 6px;
+  margin: 0 0 4px; padding-bottom: 2px;
+  border-bottom: 2px solid var(--ekh-barra);
+  color: var(--ekh-barra);
+}
+.ekhoria-card h3 img { border: none; flex: 0 0 24px; }
+.ekhoria-card p { margin: 4px 0; }
+.ekhoria-card .ekhoria-custo { font-size: 0.9em; font-style: italic; opacity: 0.85; }
+.ekhoria-card .ekhoria-rolagem { margin: 6px 0; }
+.ekhoria-card .ekhoria-rolagem > span { font-weight: bold; display: block; }
+.ekhoria-card .ekhoria-resultado { font-weight: bold; text-align: center; }
+.ekhoria-card .ok { color: #2f6b2f; }
+.ekhoria-card .falha { color: var(--ekh-barra); }
+.ekhoria-card table.ekhoria-alvos { width: 100%; font-size: 0.9em; margin-top: 4px; }
+.ekhoria-card table.ekhoria-alvos td { padding: 2px 4px; vertical-align: top; }

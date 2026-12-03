@@ -1,0 +1,27 @@
+{
+  "folder": null,
+  "name": "Novo dia",
+  "_id": "Y7xi6yClt5yKbqaw",
+  "type": "script",
+  "author": null,
+  "img": "icons/svg/sun.svg",
+  "scope": "global",
+  "command": "// Zera os usos diários de habilidades e magias (Mestre: escolhe quem).\n// A lógica está em habilidades.js, no módulo Ekhoria.\nconst mod = game.modules.get(\"ekhoria\");\nif (!mod?.active) ui.notifications.error(\"Ekhoria: o módulo não está ativo neste mundo.\");\nelse if (!game.ekhoria?.novoDia) ui.notifications.error(`Ekhoria ${mod.version}: recarregue com Ctrl+Shift+R (script em cache).`);\nelse game.ekhoria.novoDia();\n",
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "13.342",
+    "systemId": "olddragon2e",
+    "systemVersion": "This is auto replaced",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "ekhoriabuildtool",
+    "exportSource": null
+  },
+  "sort": 300000,
+  "_key": "!macros!Y7xi6yClt5yKbqaw"
+}

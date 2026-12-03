@@ -1,0 +1,35 @@
+{
+  "folder": "v3Mt2ihzyRubQDWT",
+  "name": "Cristal de Centelha (Arma)",
+  "type": "misc",
+  "_id": "cHNVECyMKbLfLHwm",
+  "img": "systems/olddragon2e/assets/icons/gem.svg",
+  "system": {
+    "odo_id": "cristal-de-centelha-arma",
+    "description": "Cristal anexado à arma do Guardião da Centelha: +1 na BA e +1 no dano com ela (na Sincronia Técnica, o modificador de Inteligência). Na ficha: some o bônus nos campos de bônus de ataque e de dano da própria arma.",
+    "quantity": 1,
+    "cost": "",
+    "weight_in_load": 0,
+    "weight_in_grams": 0,
+    "magic_item": false,
+    "is_equipped": false
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "13.342",
+    "systemId": "olddragon2e",
+    "systemVersion": "This is auto replaced",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "ekhoriabuildtool",
+    "exportSource": null
+  },
+  "sort": 1000000,
+  "ownership": {
+    "default": 0
+  },
+  "_key": "!items!cHNVECyMKbLfLHwm"
+}

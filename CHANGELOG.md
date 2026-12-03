@@ -4,6 +4,45 @@ Todas as mudanças relevantes deste módulo são documentadas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e o versionamento segue o [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.16.0] — 2026-12-03
+
+As habilidades de classe deixam de ser só texto com caixinhas. A lógica mora em
+`habilidades.js` e é chamada por macro; os botões na ficha são só atalho, para
+que uma mudança na ficha do OD2 não quebre o resto.
+
+### Adicionado
+- **Usar habilidade** (macro, e botão *Usar* no topo da ficha): escolhe o poder,
+  confere e gasta o custo, e posta um card com as rolagens.
+  - **Ecos do Marcado funcionais:** gastam do pool compartilhado e rolam o
+    efeito. Vurk (Mãos Flamejantes ou Luz), Grahl, Bhek (+2 na CA aplicado na
+    ficha pela duração), Sorv, Klaum, Ghorr (com a metade do dano no próprio
+    Marcado), Ulnn e os **Ecos das Escolas** (Rhoz, Draum, Skorn, Ygth, Residual,
+    Mhul, Vresk, Orgh, Brakk), mais o Fluxo de Mutação. A Águia-Cadáver soma +1
+    por dado.
+  - **Lito-arcanista:** escolhe o elemento e **qual magia memorizada sacrificar**.
+    O Pulso de Arcanita dá +1d8/+2d8/+3d8 conforme o círculo, fica ativo e é
+    rolado a cada acerto; a Ruptura do Núcleo usa o elemento sintonizado.
+    Geometria Dérmica e Refração Rúnica também gastam o espaço certo.
+  - **Testes de Moral** do Pulso de Estabilidade, Consagrar os Esquecidos e
+    Julgamento de Morthan: rolam 2d6 + nível, detectam dados iguais e, com
+    alvos marcados (tecla T), dizem o que acontece a cada um pela regra de DV,
+    ignorando quem não é caótico ou morto-vivo.
+  - Oferenda Reliquial, Misericórdia do Limiar, Dádiva da Pira, Fogo que Não
+    Cede e Grito Dissonante sacrificam a magia escolhida. Veredictos, Última
+    Chama, Pólvora Arcana, Estopim Mestre, Domínio da Centelha, Tom Imperativo
+    e Presságios rolam e gastam o uso. Ouvir Ruídos, Anatomia das Feras, Olho
+    de Engenheiro e Audiência rolam a chance em 1d6.
+- **Novo dia** (macro, e botão do Mestre na ficha): zera os usos de habilidades
+  e magias, que o OD2 nunca zerava, e encerra os efeitos temporários.
+- **Tomar dose** (macro): tira a substância do inventário e manda o teste de
+  vício só para o Mestre, como o livro pede (Coquetel +1, Marcado −1).
+- **Usos por atributo automáticos:** Ecos de Mutação, Domínio da Centelha, Tom
+  Imperativo, Presságios, os Veredictos e o Extrato de Mandra passam a ter o
+  número de caixas da regra, e não o mínimo de 1.
+- **Punhos (Pugilista)** no Arsenal: o dano sobe sozinho (1d4, 1d6, 1d8).
+- **Cristais de Centelha** (Vestimenta, Arma, Joia). O de Vestimenta põe +1 na
+  CA, ou o modificador de Inteligência a partir da Sincronia Técnica.
+
 ## [0.15.0] — 2026-12-03
 
 Fecha o que a 0.14.0 deixou pendente por cautela com mundos existentes. Ainda

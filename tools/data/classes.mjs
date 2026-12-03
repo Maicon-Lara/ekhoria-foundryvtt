@@ -16,7 +16,7 @@ const EQUIP_GUERREIRO_MAGIC = "Não pode usar cajados, varinhas ou pergaminhos m
 // diz onde o jogador corrige — mesmo desenho da nota de Talentos, que também
 // depende de um atributo que a ficha calcula por conta própria.
 const AJUSTE_USOS = (attr) =>
-  `<p><em>Na ficha:</em> o marcador de usos diários vem com <strong>1</strong>, o mínimo da regra. Ajuste para o seu modificador de ${attr} na aba <strong>Mecânicas</strong> da habilidade.</p>`;
+  `<p><em>Na ficha:</em> o compêndio traz <strong>1</strong> uso, o mínimo da regra. Com o módulo ativo, o número de caixas passa a ser o seu modificador de ${attr} sozinho (ao abrir <em>Usar habilidade</em>, no <em>Novo dia</em> ou quando o atributo ou o nível muda).</p>`;
 
 // As três especializações arcanas de 6º círculo recebem Magias Exclusivas, e o
 // texto da regra é o mesmo nas três — só mudam os nomes das magias. Escrever a
@@ -442,7 +442,7 @@ export const classes = [
         "<tr><td><strong>Mestre</strong></td><td>11º</td><td>+ Ecos de Mestre · <strong>+1 Eco/dia</strong></td></tr>" +
         "</tbody></table>" +
         "<p><strong>O que um Eco não é.</strong> Eco não é magia: é o corpo fazendo o que aprendeu a fazer. Nenhum Eco enxerga à distância, adivinha, teleporta ou domina uma mente — se o efeito não sai de carne, glândula, osso ou nervo, <strong>não é um Eco</strong>. Um Marcado sob <em>Silêncio</em> continua conjurando (a palavra é gutural, não verbal), mas um Marcado <strong>amordaçado ou sem ar</strong> não conjura nada.</p>" +
-        "<p><em>Na ficha:</em> os Ecos da Lista Comum estão no compêndio de Classes, em <strong>Marcado › Ecos</strong> — arraste para dentro do item da classe apenas os que você aprendeu. O marcador de usos diários já sobe sozinho no 6º e no 11º; ajuste o valor de partida para o seu modificador de Constituição.</p>",
+        "<p><em>Na ficha:</em> os Ecos da Lista Comum estão no compêndio de Classes, em <strong>Marcado › Ecos</strong> — arraste para dentro do item da classe apenas os que você aprendeu. Com o módulo ativo, as caixas de usos seguem a regra sozinhas (Constituição, +1 no 6º, +1 no 11º). Para liberar um Eco, use a macro <strong>Usar habilidade</strong> ou o botão <strong>Usar</strong> no topo da ficha: ela gasta do total e rola o efeito, inclusive os Ecos da Escola.</p>",
         level6: "<p><strong>Estágio Adepto:</strong> passa a liberar os Ecos de Adepto e ganha <strong>+1 Eco por dia</strong>.</p>" },
       { nome: "Escolha da Escola", level: 3, desc: "<p>Escolhe <strong>uma das quatro Escolas</strong> — Verme Escarlate, Águia-Cadáver, Couraçado ou Fera-Abissal. A Escola é a linha de habilidades do Marcado: um caminho que <strong>progride com o nível</strong> nos degraus 3, 6 e 10.</p>", level6: "<p>A Escola escolhida avança para o seu segundo degrau.</p>", level10: "<p>A Escola escolhida avança para o seu degrau final.</p>" },
       { nome: "Reputação", level: 11, desc: "<p>Obtém Reputação 1 em 1d6, evoluindo +1 até o máximo de 1–5 em 1d6 no 15º nível.</p>" },

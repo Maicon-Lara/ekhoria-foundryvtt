@@ -5,7 +5,7 @@
   "_id": "99EV9Xc87bQrDjjz",
   "img": "systems/olddragon2e/assets/icons/gem.svg",
   "system": {
-    "description": "<p>Enquanto estiver de posse do Cristal, conjura automaticamente, sem memorização prévia, uma das magias <em>Mãos Flamejantes</em>, <em>Luz</em> ou <em>Escudo Arcano</em>, um número de vezes por dia igual ao seu <strong>modificador de Inteligência</strong> (mínimo 1).</p><p><em>Na ficha:</em> o marcador de usos diários vem com <strong>1</strong>, o mínimo da regra. Ajuste para o seu modificador de Inteligência na aba <strong>Mecânicas</strong> da habilidade.</p>",
+    "description": "<p>Enquanto estiver de posse do Cristal, conjura automaticamente, sem memorização prévia, uma das magias <em>Mãos Flamejantes</em>, <em>Luz</em> ou <em>Escudo Arcano</em>, um número de vezes por dia igual ao seu <strong>modificador de Inteligência</strong> (mínimo 1).</p><p><em>Na ficha:</em> o compêndio traz <strong>1</strong> uso, o mínimo da regra. Com o módulo ativo, o número de caixas passa a ser o seu modificador de Inteligência sozinho (ao abrir <em>Usar habilidade</em>, no <em>Novo dia</em> ou quando o atributo ou o nível muda).</p>",
     "level": 3,
     "level3": "",
     "level6": "",

@@ -1,0 +1,67 @@
+{
+  "folder": "v3Mt2ihzyRubQDWT",
+  "name": "Cristal de Centelha (Vestimenta)",
+  "type": "misc",
+  "_id": "VB1Gkgz5Iof3b5Bt",
+  "img": "systems/olddragon2e/assets/icons/gem.svg",
+  "system": {
+    "odo_id": "cristal-de-centelha-vestimenta",
+    "description": "Cristal anexado à roupa ou armadura do Guardião da Centelha: +1 na CA, aplicado automaticamente enquanto o item estiver na ficha. Na Sincronia Técnica (6º nível) passa a ser o modificador de Inteligência (mínimo +1).",
+    "quantity": 1,
+    "cost": "",
+    "weight_in_load": 0,
+    "weight_in_grams": 0,
+    "magic_item": false,
+    "is_equipped": false
+  },
+  "effects": [
+    {
+      "_id": "do00n8MGXa7Rw5OF",
+      "name": "Cristal de Centelha: CA",
+      "img": "icons/svg/shield.svg",
+      "changes": [
+        {
+          "key": "system.ac_extra",
+          "mode": 2,
+          "value": "1"
+        }
+      ],
+      "transfer": true,
+      "disabled": false,
+      "duration": {},
+      "description": "",
+      "origin": null,
+      "statuses": [],
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "13.342",
+        "systemId": "olddragon2e",
+        "systemVersion": "This is auto replaced",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "ekhoriabuildtool",
+        "exportSource": null
+      },
+      "_key": "!items.effects!VB1Gkgz5Iof3b5Bt.do00n8MGXa7Rw5OF"
+    }
+  ],
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "13.342",
+    "systemId": "olddragon2e",
+    "systemVersion": "This is auto replaced",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "ekhoriabuildtool",
+    "exportSource": null
+  },
+  "sort": 900000,
+  "ownership": {
+    "default": 0
+  },
+  "_key": "!items!VB1Gkgz5Iof3b5Bt"
+}

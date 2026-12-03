@@ -1,0 +1,27 @@
+{
+  "folder": null,
+  "name": "Usar habilidade",
+  "_id": "oGWL9EKQCCcc5CNw",
+  "type": "script",
+  "author": null,
+  "img": "icons/svg/lightning.svg",
+  "scope": "global",
+  "command": "// Usa um poder do personagem do token selecionado: gasta o uso e rola.\n// A lógica está em habilidades.js, no módulo Ekhoria.\nconst mod = game.modules.get(\"ekhoria\");\nif (!mod?.active) ui.notifications.error(\"Ekhoria: o módulo não está ativo neste mundo.\");\nelse if (!game.ekhoria?.usar) ui.notifications.error(`Ekhoria ${mod.version}: recarregue com Ctrl+Shift+R (script em cache).`);\nelse game.ekhoria.usar();\n",
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "13.342",
+    "systemId": "olddragon2e",
+    "systemVersion": "This is auto replaced",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "ekhoriabuildtool",
+    "exportSource": null
+  },
+  "sort": 200000,
+  "_key": "!macros!oGWL9EKQCCcc5CNw"
+}

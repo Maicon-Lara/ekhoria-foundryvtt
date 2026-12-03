@@ -20,7 +20,7 @@ OUT = os.path.join(ROOT, "ekhoria.zip")
 # Conteúdo do módulo, com os arquivos na raiz do zip (layout que o Foundry espera).
 # Pasta nova no módulo PRECISA entrar aqui: senão o arquivo existe no
 # repositório e nunca chega ao servidor.
-ITEMS = ["ekhoria.js", "ekhoria.css", "module.json", "lang", "packs", "assets"]
+ITEMS = ["ekhoria.js", "habilidades.js", "ekhoria.css", "module.json", "lang", "packs", "assets"]
 
 
 REPO = "Maicon-Lara/ekhoria-foundryvtt"

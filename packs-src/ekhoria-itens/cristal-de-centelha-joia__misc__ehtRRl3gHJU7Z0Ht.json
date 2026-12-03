@@ -1,0 +1,35 @@
+{
+  "folder": "v3Mt2ihzyRubQDWT",
+  "name": "Cristal de Centelha (Joia)",
+  "type": "misc",
+  "_id": "ehtRRl3gHJU7Z0Ht",
+  "img": "systems/olddragon2e/assets/icons/gem.svg",
+  "system": {
+    "odo_id": "cristal-de-centelha-joia",
+    "description": "Cristal numa joia do Guardião da Centelha: +1 magia memorizada do círculo mais alto disponível (na Sincronia Técnica, o modificador de Inteligência). Na ficha: memorize a magia a mais normalmente.",
+    "quantity": 1,
+    "cost": "",
+    "weight_in_load": 0,
+    "weight_in_grams": 0,
+    "magic_item": false,
+    "is_equipped": false
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "13.342",
+    "systemId": "olddragon2e",
+    "systemVersion": "This is auto replaced",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "ekhoriabuildtool",
+    "exportSource": null
+  },
+  "sort": 1100000,
+  "ownership": {
+    "default": 0
+  },
+  "_key": "!items!ehtRRl3gHJU7Z0Ht"
+}

@@ -5,7 +5,7 @@
   "_id": "cQaikKa4FDBOid34",
   "img": "systems/olddragon2e/assets/icons/magic-potion.svg",
   "system": {
-    "description": "<p>Usa uma <strong>Máscara de Nurillion</strong> e é imune a <strong>Sacos de Esporos</strong> e gases tóxicos naturais. Pode beber <strong>Extrato de Mandra Diluído</strong> para curar <strong>1d6 PV</strong>, sem risco de vício, um número de vezes por dia igual ao seu modificador de Constituição (mínimo 1). Doses além desse limite curam só metade e exigem teste de vício.</p><p><em>Na ficha:</em> o marcador de usos diários vem com <strong>1</strong>, o mínimo da regra. Ajuste para o seu modificador de Constituição na aba <strong>Mecânicas</strong> da habilidade.</p>",
+    "description": "<p>Usa uma <strong>Máscara de Nurillion</strong> e é imune a <strong>Sacos de Esporos</strong> e gases tóxicos naturais. Pode beber <strong>Extrato de Mandra Diluído</strong> para curar <strong>1d6 PV</strong>, sem risco de vício, um número de vezes por dia igual ao seu modificador de Constituição (mínimo 1). Doses além desse limite curam só metade e exigem teste de vício.</p><p><em>Na ficha:</em> o compêndio traz <strong>1</strong> uso, o mínimo da regra. Com o módulo ativo, o número de caixas passa a ser o seu modificador de Constituição sozinho (ao abrir <em>Usar habilidade</em>, no <em>Novo dia</em> ou quando o atributo ou o nível muda).</p>",
     "level": 1,
     "level3": "",
     "level6": "",

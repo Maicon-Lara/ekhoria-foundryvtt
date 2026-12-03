@@ -19,6 +19,17 @@ cenário, o arsenal, as magias, o bestiário, o Livro de Lore e a campanha.
 - 📋 **Referência do Mestre**: tabelas de habilidades, combinações de classe/raça,
   substâncias e itens do cenário.
 
+## Automação das classes
+
+Três macros no compêndio **Ekhoria: Ferramentas** (arraste para a barra):
+
+- **Usar habilidade** — com o token do personagem selecionado, escolhe o poder,
+  gasta o uso (ou o Eco, ou a magia sacrificada) e posta o card com as rolagens.
+  Para os Testes de Moral, marque os alvos com **T** antes. Também há um botão
+  **Usar** no topo da ficha.
+- **Novo dia** — zera os usos diários de habilidades e magias.
+- **Tomar dose** — consome uma substância e manda o teste de vício ao Mestre.
+
 As classes e raças usam os **tipos nativos** do Old Dragon 2e (`class`, `class_ability`,
 `race`, `race_ability`): aparecem corretamente, são arrastáveis para a ficha e trazem os
 dados mecânicos (Dado de Vida, progressão de BA/JP/XP, movimento, infravisão, restrições,

@@ -7,6 +7,8 @@
 //  INICIALIZAÇÃO DO MÓDULO
 // ─────────────────────────────────────────────
 
+import { habilidadesApi } from "./habilidades.js";
+
 const ID_MODULO = "ekhoria";
 const CLASSE_TEMA = "ekhoria-tema";
 
@@ -157,6 +159,8 @@ Hooks.once("ready", () => {
     nomes: NOMES_EKHORIA,
     contratar: contratarDialogo,
     contratos: listarContratos,
+    // Automação das habilidades de classe (habilidades.js).
+    ...habilidadesApi,
   };
 
   // Cada tarefa isolada: uma falhar não pode levar as outras junto. O `catch`

@@ -32,3 +32,37 @@ export const macros = [
       + `}\n`,
   },
 ];
+
+// Chamador comum das macros de habilidade: as mesmas duas falhas da Contratar,
+// separadas pelo mesmo motivo.
+const chamar = (funcao, comentario) =>
+  `// ${comentario}
+`
+  + `// A lógica está em habilidades.js, no módulo Ekhoria.
+`
+  + `const mod = game.modules.get("ekhoria");
+`
+  + `if (!mod?.active) ui.notifications.error("Ekhoria: o módulo não está ativo neste mundo.");
+`
+  + `else if (!game.ekhoria?.${funcao}) ui.notifications.error(\`Ekhoria \${mod.version}: recarregue com Ctrl+Shift+R (script em cache).\`);
+`
+  + `else game.ekhoria.${funcao}();
+`;
+
+macros.push(
+  {
+    nome: "Usar habilidade",
+    img: "icons/svg/lightning.svg",
+    comando: chamar("usar", "Usa um poder do personagem do token selecionado: gasta o uso e rola."),
+  },
+  {
+    nome: "Novo dia",
+    img: "icons/svg/sun.svg",
+    comando: chamar("novoDia", "Zera os usos diários de habilidades e magias (Mestre: escolhe quem)."),
+  },
+  {
+    nome: "Tomar dose",
+    img: "icons/svg/poison.svg",
+    comando: chamar("tomarDose", "Toma uma substância do inventário; o Mestre rola o vício em segredo."),
+  },
+);

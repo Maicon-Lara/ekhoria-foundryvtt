@@ -617,6 +617,29 @@ export function armorDoc(it, folderId, seedPrefix, sort) {
 }
 
 // Item do tipo misc (equipamento geral / consumível).
+// Active Effect embutido num item, transferido para quem o carrega. O OD2 não
+// tem código de efeitos, mas o core do Foundry aplica os de `transfer` — e só
+// funcionam em campos de schema (ex.: system.ac_extra); os derivados, como a CA
+// total, são getters e ignoram efeito.
+function efeitoDoc(itemId, e) {
+  const id = makeId(`effect:${itemId}:${e.nome}`);
+  return {
+    _id: id,
+    name: e.nome,
+    img: e.img || "icons/svg/aura.svg",
+    changes: e.changes,
+    transfer: true,
+    disabled: false,
+    duration: {},
+    description: "",
+    origin: null,
+    statuses: [],
+    flags: {},
+    _stats: stats(),
+    _key: `!items.effects!${itemId}.${id}`,
+  };
+}
+
 export function miscDoc(it, folderId, seedPrefix, sort) {
   const id = makeId(`misc:${seedPrefix}:${it.nome}`);
   return {
@@ -626,7 +649,7 @@ export function miscDoc(it, folderId, seedPrefix, sort) {
     _id: id,
     img: it.img || iconeSemantico(it.nome, `${OD2I}/misc.svg`),
     system: equipmentBase(it),
-    effects: [],
+    effects: (it.efeitos || []).map((e) => efeitoDoc(id, e)),
     flags: {},
     _stats: stats(),
     sort: sort,
