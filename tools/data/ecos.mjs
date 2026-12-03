@@ -3,7 +3,7 @@
 // POR QUE SÃO ITENS SEPARADOS: o Marcado não recebe os Ecos, ele os ESCOLHE.
 // Começa com o Vurk (obrigatório) mais um de Iniciado à escolha, e ganha +1 da
 // Lista Comum no 3º, no 6º e no 10º nível. Uma lista fechada dentro da
-// descrição da habilidade mostraria a todo Marcado onze Ecos que ele não tem.
+// descrição da habilidade mostraria a todo Marcado sete Ecos que ele não tem.
 // Como class_ability avulsa, o jogador arrasta só os que aprendeu — mesmo
 // desenho das Escolas, pelo mesmo motivo.
 //
@@ -41,14 +41,6 @@ const ecos = [
       "— caem tontos, vomitando, incapazes de agir pela duração.</p>",
   },
   {
-    nome: "Eco Thurm (Iniciado)",
-    level: 1,
-    img: `${IC}/movement.svg`,
-    desc:
-      "<p>As palmas e as solas exsudam um adesivo de secagem instantânea. " +
-      "Equivalente a <em>Patas de Aranha</em>.</p>",
-  },
-  {
     nome: "Eco Bhek (Iniciado)",
     level: 1,
     img: `${IC}/armor.svg`,
@@ -77,23 +69,6 @@ const ecos = [
       "próprio Marcado</strong>.</p>" +
       "<p>Ao terminar, ele fica <strong>fatigado por 1 turno</strong> (−2 em tudo).</p>",
   },
-  {
-    nome: "Eco Nagh (Adepto)",
-    level: 6,
-    img: `${IC}/diamond.svg`,
-    desc:
-      "<p>Os olhos se reconfiguram — a pupila vertical abre até tomar a esclera. " +
-      "Equivalente a <em>Infravisão</em>.</p>",
-  },
-  {
-    nome: "Eco Zekk (Adepto)",
-    level: 6,
-    img: `${IC}/illusionist.svg`,
-    desc:
-      "<p>A pele assume a cor e a textura do que está atrás dela. Equivalente a " +
-      "<em>Invisibilidade</em>, e quebra nas mesmas condições.</p>" +
-      "<p><strong>Não funciona debaixo d'água nem sob chuva forte.</strong></p>",
-  },
 
   // ── Mestre (11º) ──────────────────────────────────────────────────────────
   {
@@ -114,15 +89,6 @@ const ecos = [
       "<p>A carne se lembra de que já foi outra coisa. Equivalente a <em>Metamorfosear-se</em>, " +
       "limitado a <strong>criaturas que o Marcado já consumiu</strong> — a forma vem do que ele " +
       "bebeu, não da imaginação.</p>",
-  },
-  {
-    nome: "Eco Kregg (Mestre)",
-    level: 11,
-    img: `${IC}/spells.svg`,
-    desc:
-      "<p>O sistema nervoso inteiro descarrega de uma vez pelas mãos. Equivalente a " +
-      "<em>Relâmpago</em>.</p>" +
-      "<p>O Marcado fica <strong>atordoado por 1 rodada</strong> depois.</p>",
   },
 ];
 

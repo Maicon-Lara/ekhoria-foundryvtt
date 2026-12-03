@@ -4,6 +4,28 @@ Todas as mudanças relevantes deste módulo são documentadas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e o versionamento segue o [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.15.0] — 2026-12-03
+
+Fecha o que a 0.14.0 deixou pendente por cautela com mundos existentes. Ainda
+não há mesa usando o módulo, então não há ficha para quebrar.
+
+### Modificado
+- **Construção Variável (Autokthon e Custódio Solar):** as opções agora são as
+  13 do livro (Arma Embutida, Armadura Leve, Armadura Pesada, Arpéu, Asas,
+  Braços Extras, Escudo Embutido, Espinhos, Flutuadores, Material Incomum,
+  Resistência, Tamanho Grande e Tamanho Pequeno). A lista antiga vinha da nota
+  da classe no cofre e trazia opções que o livro não tem, como Sensores Apurados.
+  As chaves mudaram, então uma escolha feita na versão anterior precisa ser
+  refeita.
+- O validador já não acusa habilidades que o livro nomeia fora do formato
+  `==[N]==` (nas Restrições, nos Itens Mágicos ou numa caixa), nem a Infâmia do
+  Relicário. Agora ele termina sem nenhum aviso.
+
+### Removido
+- **Erguer os Consagrados** (Relicário Vivo): não está no livro.
+- **Ecos Thurm, Nagh, Zekk e Kregg** (Marcado): a Lista Comum do livro tem sete
+  Ecos, e esses quatro não estão nela.
+
 ## [0.14.0] — 2026-12-03
 
 O módulo volta a dizer o que o cofre diz. Desde a 0.13.3 o livro ganhou regras

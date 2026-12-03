@@ -207,7 +207,9 @@ function secao(texto, titulo) {
 // classes deste capítulo, e por isso não se repete em cada uma*). Sem esta
 // lista são dezesseis avisos idênticos, e dezesseis avisos que nunca são nada
 // treinam a pessoa a ignorar a seção inteira.
-const FORA_DA_SECAO = new Set(["reputacao"]);
+// A Infâmia do Relicário é a Reputação dele, e o livro a dá na tabela de
+// reputação do começo do capítulo, não na seção da classe.
+const FORA_DA_SECAO = new Set(["reputacao", "reputacao infamia"]);
 
 function validaClasses() {
   const AREA = "classes";
@@ -250,7 +252,11 @@ function validaClasses() {
     const nomesLivro = new Set(noLivro.map((h) => norm(h.nome)));
     for (const h of cls.habilidades || []) {
       if (FORA_DA_SECAO.has(norm(h.nome))) continue;
-      if (!nomesLivro.has(norm(h.nome))) {
+      // O livro também nomeia habilidades fora do formato ==[N]== Nome: nas
+      // Restrições ("Mantém a Maestria em Arma"), na lista de Itens Mágicos ou
+      // numa caixa ("> **Análise de Campo:**"). Se o nome está no texto da
+      // seção, a habilidade está no livro.
+      if (!nomesLivro.has(norm(h.nome)) && !norm(corpo).includes(norm(h.nome))) {
         aviso(AREA, `${cls.nome} › "${h.nome}": está no módulo e não achei no livro.`);
       }
     }

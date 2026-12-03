@@ -9,18 +9,19 @@
 // natural_armor, daily_uses, variable_construction) são preenchidos.
 
 const CONSTRUCAO_VARIAVEL = [
-  { key: "chassi-blindado", name: "Chassi Blindado", description: "+3 na CA. Não pode vestir armadura externa." },
-  { key: "carcaca-de-cerco", name: "Carcaça de Cerco", description: "+5 na CA e −2 metros de deslocamento. Não pode vestir armadura externa." },
-  { key: "membro-ferramenta", name: "Membro-Ferramenta", description: "Uma das mãos é uma arma de uma mão ou besta embutida; não pode ser desarmado dela." },
-  { key: "bracos-auxiliares", name: "Braços Auxiliares", description: "Um par extra de braços: usa duas armas e ganha um ataque extra por rodada sem penalidade." },
-  { key: "placas-de-material-raro", name: "Placas de Material Raro", description: "Corpo revestido de prata, ferro frio ou mitral; ataques e defesas naturais ganham os benefícios do material." },
-  { key: "blindagem-reativa", name: "Blindagem Reativa", description: "Escolha um tipo de dano (cortante, perfurante, impactante, fogo, ácido ou frio); reduza-o em 5." },
-  { key: "articulacoes-de-voo", name: "Articulações de Voo", description: "Asas retráteis; voa a 9 metros (apenas com carga leve)." },
-  { key: "cabo-de-arpeu", name: "Cabo de Arpéu", description: "Cabo ejetável de 15 metros (Arremesso 5 m, perfurante, 1d4+1); também serve para escalar e puxar." },
-  { key: "espinhos-fixos", name: "Espinhos Fixos", description: "Corpo coberto de pontas (trate como adaga); quem o agarra sofre 1d4 de dano." },
-  { key: "estrutura-diminuta", name: "Estrutura Diminuta (~1 m)", description: "+2 na CA contra criaturas Grandes ou maiores; limita o porte das armas que empunha." },
-  { key: "estrutura-avantajada", name: "Estrutura Avantajada (2–4 m)", description: "Empunha armas grandes com uma mão; equipamento sob medida custa mais." },
-  { key: "sensores-apurados", name: "Sensores Apurados", description: "Não pode ser surpreendido por meios não-mágicos e detecta mecanismos ou armadilhas ocultas (1–2 em 1d6)." },
+  { key: "arma-embutida", name: "Arma Embutida", description: "Uma arma de uma mão ou uma besta no lugar de uma das mãos. Não pode ser desarmado, mas tem uma mão a menos." },
+  { key: "armadura-leve", name: "Armadura Leve", description: "+3 na CA. Não pode usar armadura." },
+  { key: "armadura-pesada", name: "Armadura Pesada", description: "+5 na CA e −2 m de deslocamento. Não pode usar armadura." },
+  { key: "arpeu", name: "Arpéu", description: "15 m de cabo que pode ser disparado, para subir ou como ataque à distância (Arremesso 5, Perfurante, 1d4+1)." },
+  { key: "asas", name: "Asas", description: "Asas mecânicas que voam 9 m, só com carga leve. Armaduras precisam ser feitas sob medida." },
+  { key: "bracos-extras", name: "Braços Extras", description: "Mais dois braços com mãos destras. Pode usar duas armas e fazer um ataque extra sem penalidade." },
+  { key: "escudo-embutido", name: "Escudo Embutido", description: "Um escudo preso a um braço. Testes com essa mão são difíceis, e não pode usar armas de duas mãos." },
+  { key: "espinhos", name: "Espinhos", description: "O corpo é coberto de espinhos (como uma adaga, 1d4) que ferem quem o agarra." },
+  { key: "flutuadores", name: "Flutuadores", description: "Partes ocas deixam nadar, mas o corpo não afunda." },
+  { key: "material-incomum", name: "Material Incomum", description: "Partes de prata, bronze, ferro frio, mitral ou parecido. Ataques e defesas naturais ganham os benefícios do material." },
+  { key: "resistencia", name: "Resistência", description: "Escolha um tipo de dano (cortante, perfurante, impactante, fogo, ácido ou veneno). Esse dano é reduzido em 5." },
+  { key: "tamanho-grande", name: "Tamanho Grande", description: "De 2 a 4 m. Equipamento sob medida custa no mínimo o triplo. Usa armas médias e grandes com uma mão e armas enormes com as duas." },
+  { key: "tamanho-pequeno", name: "Tamanho Pequeno", description: "Cerca de 1 m. +2 na CA contra criaturas grandes ou maiores. Usa armas médias só com as duas mãos e não usa armas grandes. Armaduras precisam ser feitas sob medida." },
 ];
 
 export const racas = [
