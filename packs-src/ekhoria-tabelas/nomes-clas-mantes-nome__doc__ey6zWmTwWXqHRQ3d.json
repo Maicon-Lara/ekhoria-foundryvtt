@@ -1,9 +1,9 @@
 {
   "folder": null,
-  "name": "Nomes — Clãs Mantis (Linhagem)",
-  "_id": "VDroQMmdjucLcJoI",
+  "name": "Nomes — Clãs Mantes (Nome)",
+  "_id": "ey6zWmTwWXqHRQ3d",
   "img": "systems/olddragon2e/assets/icons/d6.svg",
-  "description": "<p>Clãs Mantis — o segundo nome marca a casta/linhagem de feromônio.</p>",
+  "description": "<p>Clãs Mantes — insectoide, consoante dura, apóstrofo. <em>Ecoam Kha'lix Shir'reth.</em> Sem gênero humano.</p>",
   "results": [
     {
       "type": 0,
@@ -13,12 +13,12 @@
         1
       ],
       "drawn": false,
-      "_id": "FLJ0dBrwjYHMnbRR",
-      "text": "Shir'reth",
+      "_id": "pLxvU9XLPujeYsdj",
+      "text": "Kha'lix",
       "documentId": null,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "_key": "!tables.results!VDroQMmdjucLcJoI.FLJ0dBrwjYHMnbRR"
+      "_key": "!tables.results!ey6zWmTwWXqHRQ3d.pLxvU9XLPujeYsdj"
     },
     {
       "type": 0,
@@ -28,12 +28,12 @@
         2
       ],
       "drawn": false,
-      "_id": "4m4uNkuyF2p9iKrY",
-      "text": "Vok'thar",
+      "_id": "I1VJQgj6UyTrCiaY",
+      "text": "Zt'kaa",
       "documentId": null,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "_key": "!tables.results!VDroQMmdjucLcJoI.4m4uNkuyF2p9iKrY"
+      "_key": "!tables.results!ey6zWmTwWXqHRQ3d.I1VJQgj6UyTrCiaY"
     },
     {
       "type": 0,
@@ -43,12 +43,12 @@
         3
       ],
       "drawn": false,
-      "_id": "S2mBQyOKD3HaEyPW",
-      "text": "Ss'nel",
+      "_id": "qlvw6uiQVaNDwQUB",
+      "text": "Rrik'tha",
       "documentId": null,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "_key": "!tables.results!VDroQMmdjucLcJoI.S2mBQyOKD3HaEyPW"
+      "_key": "!tables.results!ey6zWmTwWXqHRQ3d.qlvw6uiQVaNDwQUB"
     },
     {
       "type": 0,
@@ -58,12 +58,12 @@
         4
       ],
       "drawn": false,
-      "_id": "c2dsKX3sdHzzVzYO",
-      "text": "Kir'zaa",
+      "_id": "dSwz6166dO0nHDmJ",
+      "text": "Vo'sskt",
       "documentId": null,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "_key": "!tables.results!VDroQMmdjucLcJoI.c2dsKX3sdHzzVzYO"
+      "_key": "!tables.results!ey6zWmTwWXqHRQ3d.dSwz6166dO0nHDmJ"
     },
     {
       "type": 0,
@@ -73,12 +73,12 @@
         5
       ],
       "drawn": false,
-      "_id": "qXKHXRG6Al3sHw91",
-      "text": "Mel'quor",
+      "_id": "OniY6eCXCd8Gx1d3",
+      "text": "Th'raxx",
       "documentId": null,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "_key": "!tables.results!VDroQMmdjucLcJoI.qXKHXRG6Al3sHw91"
+      "_key": "!tables.results!ey6zWmTwWXqHRQ3d.OniY6eCXCd8Gx1d3"
     },
     {
       "type": 0,
@@ -88,12 +88,12 @@
         6
       ],
       "drawn": false,
-      "_id": "w3ldV9uJdq5bq92p",
-      "text": "Dro'seth",
+      "_id": "fXMjWvBFwmdynQmP",
+      "text": "Nyx'ka",
       "documentId": null,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "_key": "!tables.results!VDroQMmdjucLcJoI.w3ldV9uJdq5bq92p"
+      "_key": "!tables.results!ey6zWmTwWXqHRQ3d.fXMjWvBFwmdynQmP"
     }
   ],
   "replacement": true,
@@ -111,9 +111,9 @@
     "exportSource": null
   },
   "formula": "1d6",
-  "sort": 4800000,
+  "sort": 4700000,
   "ownership": {
     "default": 0
   },
-  "_key": "!tables!VDroQMmdjucLcJoI"
+  "_key": "!tables!ey6zWmTwWXqHRQ3d"
 }

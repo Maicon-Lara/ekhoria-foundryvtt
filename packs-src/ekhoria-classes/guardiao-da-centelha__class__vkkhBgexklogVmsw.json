@@ -6,7 +6,7 @@
   "img": "modules/ekhoria/assets/icones/guardiao_da_centelha.webp",
   "system": {
     "flavor": "<p>A Elite Tecnomanufaturada de Durgrann. Especialização de Mago (anões-magos), de alinhamento Ordeiro.</p>",
-    "description": "<p>Em Durgrann, onde engenharia é religião, os Guardiões da Centelha tratam magia como engenharia: cada feitiço tem custo calculado e margem de erro aceitável. Dominam os Cristais de Centelha como outros magos dominam componentes arcanos. Devem representar a cultura de Durgrann e ter alinhamento Ordeiro. Conjuram magias arcanas até o 5º círculo e mantêm Ler Magias e Detectar Magias.</p>",
+    "description": "<p>Em Durgrann, onde engenharia é religião, os Guardiões da Centelha tratam magia como engenharia: cada feitiço tem custo calculado e margem de erro aceitável. Dominam os Cristais de Centelha como outros magos dominam componentes arcanos. Devem representar a cultura de Durgrann e ter alinhamento Ordeiro. Conjuram magias arcanas até o 6º círculo e mantêm Ler Magias e Detectar Magias.</p>",
     "hp": 4,
     "high_level_hp_bonus": 1,
     "equipment_restrictions": {

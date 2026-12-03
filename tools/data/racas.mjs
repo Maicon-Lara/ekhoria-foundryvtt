@@ -244,7 +244,8 @@ export const racas = [
       },
       {
         nome: "Vigorosos",
-        desc: "<p>A resistência sobre-humana dos Grimor lhes permite suportar o dobro do tempo de marcha forçada, trabalho pesado ou privação antes de sofrer penalidades por exaustão.</p>",
+        desc: "<p>Recebem +1 em testes de JPC.</p><p><em>Na ficha:</em> marque <strong>JPC</strong> no seletor desta habilidade, na aba <strong>Raça</strong>, para o +1 ser aplicado.</p>",
+        jp: { jpc: true },
       },
       {
         nome: "Pequenos",
@@ -279,7 +280,7 @@ export const racas = [
       },
       {
         nome: "Herança Arcana",
-        desc: "<p>Uma vez por dia, conjuram uma magia de 1º círculo, definida aleatoriamente no nascimento ou escolhida pelo Mestre.</p>",
+        desc: "<p>Uma vez por dia, conjuram uma magia arcana de 1º círculo sem precisar memorizá-la. A magia é escolhida pelo Mestre ou sorteada com 1d12 na Tabela 6.1 (capítulo Magias), e é lançada como por um Mago de nível igual aos Dados de Vida do personagem.</p>",
         daily_uses: 1,
       },
       {
@@ -340,11 +341,11 @@ export const racas = [
       },
       {
         nome: "Corpo Estático",
-        desc: "<p>Não se curam naturalmente nem por magia. Beber 500 ml de sangue fresco restaura 1d4 PV. Energia necrótica — como a magia <em>Causar Ferimentos</em> — também o restaura em vez de feri-lo (é assim que o Relicário Vivo se autocura). Podem substituir partes perdidas ou transferir o núcleo espiritual (o Eco) para outro corpo preparado.</p>",
+        desc: "<p>Não se curam naturalmente nem por magia. Beber 500 ml de sangue fresco restaura 1d4 PV. Energia necrótica — como a magia <em>Causar Ferimentos</em> — também o restaura em vez de feri-lo (é assim que o Relicário Vivo se autocura). Podem substituir partes perdidas ou transferir o núcleo espiritual (o Eco) para outro corpo preparado.</p><p><em>Regra de Ekhoria:</em> no livro básico, <em>Causar Ferimentos</em> só causa dano. A inversão vale em Ekhoria para Silentes e para a Tropa Sem Fim. Se a mesa preferir a regra do livro básico, o Silente se cura só com sangue e o Relicário Vivo perde a <em>Oferenda Reliquial</em>.</p>",
       },
       {
         nome: "Silêncio Arcano",
-        desc: "<p>Não podem conjurar magias e não podem ser alvo de magias de efeito direto. Magias de área os afetam normalmente, mas magias de cura (mesmo em área) jamais surtem efeito.</p>",
+        desc: "<p>A magia, arcana ou divina, escorrega pelo Silente. Ele <strong>conjura normalmente</strong>, mas não pode ser alvo de <strong>magias de alvo único</strong>, nem das suas próprias: as magias dele alcançam os outros, nunca a si mesmo. Magias de área, como <em>Bola de Fogo</em>, o atingem normalmente. Magias de cura nunca funcionam nele, nem as de área.</p>",
       },
     ],
   },

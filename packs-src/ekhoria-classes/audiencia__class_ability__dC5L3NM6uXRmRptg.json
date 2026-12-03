@@ -5,11 +5,11 @@
   "_id": "dC5L3NM6uXRmRptg",
   "img": "systems/olddragon2e/assets/icons/coins.svg",
   "system": {
-    "description": "<p>Ao preparar uma reunião formal, manipula o clima político: chance de 1–2 em 1d6 + modificador de Carisma para aplicar bônus ou penalidade no Teste de Reação.</p>",
+    "description": "<p>Ao preparar uma reunião formal, o Diplomata testa 1–2 em 1d6 + modificador de Carisma. Se passar, aplica +1 ou −1 em um Teste de Reação.</p>",
     "level": 3,
     "level3": "",
     "level6": "",
-    "level10": "<p>O modificador aplicado passa a ser +2 ou −2.</p>",
+    "level10": "<p>O ajuste aplicado passa a ser +2 ou −2.</p>",
     "rogue_talents": [],
     "daily_uses": {
       "1": 0,

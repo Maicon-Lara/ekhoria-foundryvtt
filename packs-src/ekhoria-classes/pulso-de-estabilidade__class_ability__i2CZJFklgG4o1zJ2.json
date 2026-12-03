@@ -5,11 +5,11 @@
   "_id": "i2CZJFklgG4o1zJ2",
   "img": "systems/olddragon2e/assets/icons/shield.svg",
   "system": {
-    "description": "<p>O Custódio emite uma frequência de Ordem absoluta através de sua Pedra da Alma. Criaturas <strong>Caóticas</strong> num raio de 18 metros devem realizar um <strong>Teste de Moral</strong> (2d6 + nível do Custódio vs. Moral do alvo). Aquelas que falharem fugirão desesperadamente por 1 turno. <strong>Desintegração:</strong> se a falha ocorrer com dados iguais (dois 4, 5 ou 6), a criatura é imediatamente desintegrada, reduzida a pó. Alvos bem-sucedidos tornam-se imunes a esta habilidade até o próximo amanhecer.</p>",
+    "description": "<p>Uma vez por dia, a Pedra da Alma emite uma onda de Ordem. Criaturas <strong>caóticas</strong> a até 18 metros fazem um <strong>Teste de Moral</strong> contra 2d6 + o nível do Custódio.</p><ul><li><strong>Se falharem:</strong> criaturas com DV igual ou menor que a <strong>metade do nível</strong> do Custódio viram pó. As de DV maior fogem desesperadas por 1 turno.</li><li><strong>Desintegração:</strong> se a falha vier com dois dados iguais (dois 4, dois 5 ou dois 6), qualquer criatura afetada com DV <strong>até o nível</strong> do Custódio é desintegrada na hora.</li><li>Quem passa no teste fica imune ao Pulso até o próximo amanhecer.</li></ul>",
     "level": 1,
-    "level3": "<p>Pode utilizar Pulso de Estabilidade duas vezes ao dia.</p>",
+    "level3": "<p>Pode usar o Pulso de Estabilidade 2 vezes por dia.</p>",
     "level6": "",
-    "level10": "<p>Pode utilizar Pulso de Estabilidade três vezes ao dia.</p>",
+    "level10": "<p>Pode usar o Pulso de Estabilidade 3 vezes por dia.</p>",
     "rogue_talents": [],
     "daily_uses": {
       "1": 1,

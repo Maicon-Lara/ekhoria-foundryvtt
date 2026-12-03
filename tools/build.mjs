@@ -212,8 +212,11 @@ function buildBestiarioDocs() {
   // Ameaças da campanha, transcritas dos blocos od2-monstro do cofre. A pasta-mãe
   // é criada aqui para aninhaPastas() poder encaixar "Ameaças da Campanha — Arco 1"
   // dentro dela pelo travessão.
-  const mae = folderDoc("Ameaças da Campanha", "Actor", "ameacas");
-  docs.push(mae);
+  //
+  // A Guerra dos Dignos escreve as fichas em linha no texto, sem blocos
+  // od2-monstro: enquanto ameacas.mjs vier vazio, a pasta-mãe não é criada —
+  // uma pasta vazia no compêndio parece conteúdo que sumiu.
+  if (ameacas.length) docs.push(folderDoc("Ameaças da Campanha", "Actor", "ameacas"));
   for (const grupo of ameacas) {
     const pasta = folderDoc(grupo.folder, "Actor", "ameacas");
     docs.push(pasta);
@@ -239,7 +242,7 @@ function buildBestiarioDocs() {
 // as 33 páginas e 1,4 MB dentro: abrir qualquer cena carregava a campanha
 // inteira, e a lista de páginas não cabia na tela.
 function buildCampanhaDocs() {
-  const pasta = folderDoc("A Guerra do Esmaecer", "JournalEntry", "campanha");
+  const pasta = folderDoc("A Guerra dos Dignos", "JournalEntry", "campanha");
   return [
     pasta,
     ...campanhaJournais.map((entrada, i) =>

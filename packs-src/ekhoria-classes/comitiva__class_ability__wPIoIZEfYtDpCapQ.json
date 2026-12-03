@@ -5,11 +5,11 @@
   "_id": "wPIoIZEfYtDpCapQ",
   "img": "systems/olddragon2e/assets/icons/coins.svg",
   "system": {
-    "description": "<p>Especialista em gerir subordinados. <strong>Logística:</strong> custos para contratar ajudantes e mercenários são 25% menores. <strong>Moral:</strong> seguidores recebem +1 em Moral.</p>",
+    "description": "<p><strong>Logística:</strong> paga 25% a menos para contratar ajudantes, especialistas e mercenários. <strong>Moral:</strong> seus seguidores recebem +1 em Moral.</p>",
     "level": 1,
-    "level3": "<p>Ataques de proteção da comitiva são Ações Fáceis.</p>",
-    "level6": "<p>Os membros recebem PV adicionais iguais ao modificador de Carisma.</p>",
-    "level10": "<p>Os membros recebem bônus em JP e Dano iguais ao modificador de Carisma.</p>",
+    "level3": "<p>Os membros da comitiva do Diplomata fazem como Ações Fáceis os ataques para defendê-lo.</p>",
+    "level6": "<p>Os membros da comitiva ganham PV adicionais iguais ao modificador de Carisma do Diplomata.</p>",
+    "level10": "<p>Os membros da comitiva ganham bônus em JP e no dano iguais ao modificador de Carisma do Diplomata.</p>",
     "rogue_talents": [],
     "daily_uses": {
       "1": 0,

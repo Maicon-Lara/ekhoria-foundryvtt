@@ -5,7 +5,7 @@
   "_id": "39Uz6ZERG4I8vQwn",
   "img": "systems/olddragon2e/assets/icons/necromancer.svg",
   "system": {
-    "description": "<p>Substitui o <em>Afastar Mortos-Vivos</em>. Joga 2d6 + nível para afetar mortos-vivos a até 18 m: os de DV iguais ou menores que o nível são <strong>destruídos</strong> ao falhar no Teste de Moral. Conjuradores vivos na área fazem JPS (Sabedoria) ou sofrem Ajuste Difícil (−2) em todas as jogadas por 1d4 rodadas.</p>",
+    "description": "<p>Substitui o <em>Afastar Mortos-Vivos</em>. O Inquisidor canaliza o poder de Morthan num raio de 18 metros. Mortos-vivos na área fazem um <strong>Teste de Moral</strong> contra 2d6 + o nível do Inquisidor + 2 (Ajuste Fácil).</p><ul><li><strong>Se falharem:</strong> mortos-vivos com DV igual ou menor que a <strong>metade do nível</strong> do Inquisidor são destruídos. Os de DV maior fogem desesperados por 1 turno.</li><li><strong>Reduzir a Pó:</strong> se o resultado vier com dois dados iguais (dois 4, dois 5 ou dois 6), qualquer morto-vivo afetado com DV <strong>até o nível</strong> do Inquisidor é destruído na hora.</li><li>Quem passa no teste fica imune ao Julgamento até o próximo amanhecer.</li><li><strong>Necromantes:</strong> conjuradores vivos na área fazem uma JPS. Quem falhar não consegue lançar magias necromânticas por 1d4 rodadas; as outras magias funcionam normalmente. O Julgamento não separa aliado de inimigo.</li></ul>",
     "level": 1,
     "level3": "",
     "level6": "",

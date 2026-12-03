@@ -5,7 +5,7 @@
   "_id": "GX5CKMlRCrB8xqXH",
   "img": "systems/olddragon2e/assets/icons/divine.svg",
   "system": {
-    "description": "<p>Recebe +1 na Base de Ataque em relação ao Clérigo padrão e escolhe um aprimoramento permanente no chassi: +1 de dano com uma arma específica OU +1 de bônus na CA.</p>",
+    "description": "<p>A partir do 3º nível, a Base de Ataque do Custódio é 1 maior que a do Clérigo padrão (já somada na progressão desta classe). Escolha também um destes bônus permanentes: +1 de dano com uma arma específica ou +1 na CA.</p>",
     "level": 3,
     "level3": "",
     "level6": "",

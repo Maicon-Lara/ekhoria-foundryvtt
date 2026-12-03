@@ -5,7 +5,7 @@
   "_id": "DI0avzroxL1qhiD5",
   "img": "systems/olddragon2e/assets/icons/shield.svg",
   "system": {
-    "description": "<p>Com um ritual de 1 turno, consagra uma fogueira ou acampamento: raio de 9 m por 1 hora por nível. Mortos-vivos e abominações fazem Teste de Moral para entrar; aliados dentro ficam imunes a Medo e frio e recuperam 1 PV por rodada em descanso (não acumula com cura natural comum).</p>",
+    "description": "<p>Com um ritual de 1 turno, consagra uma fogueira de acampamento: protege um raio de 9 m e dura 1 hora por nível. <strong>Área Segura:</strong> mortos-vivos e abominações precisam passar num Teste de Moral para entrar; aliados dentro ficam imunes a Medo e frio. <strong>Recuperação:</strong> oito horas de descanso junto à fogueira valem um dia inteiro de repouso completo (1d3+1 PV, pela Cura Natural do OD2). O ganho é de tempo, não de quantidade: não se soma a outro repouso no mesmo período, e uma interrupção reduz a recuperação a 1 PV, como no repouso comum.</p>",
     "level": 6,
     "level3": "",
     "level6": "",

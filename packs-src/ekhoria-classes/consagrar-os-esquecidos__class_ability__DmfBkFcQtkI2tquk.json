@@ -5,11 +5,11 @@
   "_id": "DmfBkFcQtkI2tquk",
   "img": "systems/olddragon2e/assets/icons/necromancer.svg",
   "system": {
-    "description": "<p>Brandindo seu símbolo sagrado, submete mortos-vivos a até 18 metros que falharem em Teste de Moral; eles obedecem a comandos simples por 1d6 rodadas. Controle Total: se o morto-vivo falhar com dados iguais (dois 4, dois 5 ou dois 6), permanece sob controle total até o próximo amanhecer. Uma vez por dia.</p>",
+    "description": "<p>Uma vez por dia, a presença do Relicário domina mortos-vivos a até 18 metros. No fim da rodada, eles fazem um <strong>Teste de Moral</strong> contra 2d6 + o nível do Relicário.</p><ul><li><strong>Se falharem:</strong> mortos-vivos com DV igual ou menor que a <strong>metade do nível</strong> do Relicário obedecem a ordens simples por 1d6 rodadas. Os de DV maior falham sem obedecer: reconhecem a autoridade e a recusam.</li><li><strong>Controle Total:</strong> se a falha vier com dois dados iguais (dois 4, dois 5 ou dois 6), qualquer morto-vivo afetado com DV <strong>até o nível</strong> do Relicário fica sob seu controle total até o próximo amanhecer.</li><li>Quem passa no teste fica imune a esta habilidade até o Relicário subir de nível.</li></ul>",
     "level": 1,
-    "level3": "<p>+1 no teste e duas vezes por dia.</p>",
+    "level3": "<p>+1 nos testes e 2 usos por dia.</p>",
     "level6": "",
-    "level10": "<p>+2 no teste e três vezes por dia.</p>",
+    "level10": "<p>+2 nos testes e 3 usos por dia.</p>",
     "rogue_talents": [],
     "daily_uses": {
       "1": 1,

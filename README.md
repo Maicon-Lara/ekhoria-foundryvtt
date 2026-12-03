@@ -4,13 +4,19 @@ Módulo de conteúdo do cenário de RPG **Ekhoria** para o [Foundry VTT](https:/
 sobre o sistema [Old Dragon 2e](https://github.com/olddragoneditora/olddragon2e-foundryvtt).
 
 Adiciona, como compêndios nativos do sistema, as **classes** e **raças** exclusivas do
-cenário, além de um **journal de referência do mestre**.
+cenário, o arsenal, as magias, o bestiário, o Livro de Lore e a campanha.
 
-- 🛡️ **8 classes**: Custódio Solar, Relicário Vivo, Narcoguerreiro, Pugilista,
-  Lito-arcanista, Guardião da Centelha, Diplomata e Voraz.
-- 🧬 **9 raças**: Arkanim, Atlante, Autokthon, Cambion, Mantes, Nefilim,
-  Orc do Sol Poente, Silente e Varko.
-- 📖 **Referência do Mestre**: tabelas de habilidades, combinações de classe/raça,
+- 🛡️ **16 classes**: Custódio Solar, Relicário Vivo, Narcoguerreiro, Pugilista,
+  Lito-arcanista, Guardião da Centelha, Diplomata, Voraz, Inquisidor Lunar,
+  Guardião da Pira, Astromante, Vociferante de Arcanita, Sabotador da Cratera,
+  Corvo, Marcado e Mestre das Armas.
+- 🧬 **10 raças**: Arkanim, Atlante, Autokthon, Cambion, Elfo Drow, Grimor, Mantes,
+  Nefilim, Orc do Sol Poente e Silente.
+- ⚔️ **Arsenal, Magias e Tabelas** do cenário.
+- 🐉 **Bestiário**: as criaturas e os adversários humanos por facção.
+- 📖 **Cenário (Lore)**: o Livro de Lore inteiro, um capítulo por página.
+- 🗡️ **A Guerra dos Dignos** (só para o Mestre): a campanha, um journal por arco.
+- 📋 **Referência do Mestre**: tabelas de habilidades, combinações de classe/raça,
   substâncias e itens do cenário.
 
 As classes e raças usam os **tipos nativos** do Old Dragon 2e (`class`, `class_ability`,

@@ -4,6 +4,52 @@ Todas as mudanças relevantes deste módulo são documentadas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e o versionamento segue o [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.14.0] — 2026-12-03
+
+O módulo volta a dizer o que o cofre diz. Desde a 0.13.3 o livro ganhou regras
+decididas, uma campanha nova e o texto no estilo do Old Dragon, e nada disso
+tinha chegado ao Foundry.
+
+### Modificado
+- **Classes e raças conferidas habilidade por habilidade** contra o Livro de
+  Mecânicas:
+  - **Custódio Solar:** tabela de BA própria (a Disciplina Solar já vem somada:
+    1,1,2,4,4,4,6,6,6,8,8,8,10,10,10). Pulso de Estabilidade com a regra de DV
+    (metade do nível vira pó, dados iguais desintegram até o nível). A Aura dá
+    **+2** nas JP contra efeitos caóticos.
+  - **Relicário Vivo:** a Oferenda Reliquial funciona como a Cura Milagrosa, mas
+    causa dano (1d8/2d8/3d8), e mortos-vivos são curados. A Litania deixa o
+    Relicário ser alvo das próprias magias. O Consagrar usa a regra de DV.
+  - **Diplomata:** no 3º nível, os membros da comitiva fazem como Ações Fáceis
+    os ataques para defendê-lo (também no rótulo da macro *Contratar*).
+    Audiência ±1; Dossiê em horas e turnos.
+  - **Marcado:** armaduras leves **e médias**.
+  - **Narcoguerreiro, Inquisidor Lunar, Guardião da Pira, Astromante, Guardião
+    da Centelha, Vociferante e Lito-arcanista:** ajustes de regra que o livro já
+    trazia (6º círculo, Julgamento de Morthan com regra de DV, Bastião da Pira,
+    Efervescência da Tolerância de Elite e outros).
+  - **Silente:** conjura normalmente, mas não pode ser alvo de magia de alvo
+    único, nem das próprias. **Grimor:** Vigorosos é +1 em JPC. **Arkanim:**
+    Herança Arcana em 1d12.
+- **Mantis → Mantes** em todo o módulo: o nome correto do povo.
+- **Livro de Lore** reimportado do cofre, já no texto novo. Os trechos do Mestre
+  apareciam crus, com `%%mestre%%` à mostra; agora saem como **[Mestre: … ]**.
+- README com as 16 classes, as 10 raças e os compêndios atuais.
+
+### Adicionado
+- **O Oitavo Ferrão** no Bestiário, e a habilidade *Chamado dos Condenados* do
+  Capitão Rorik.
+
+### Removido
+- **A Guerra do Esmaecer** deu lugar a **A Guerra dos Dignos** (Fundação, Arco 1
+  e Arco 2, um journal por parte). As **70 Ameaças da Campanha** do Esmaecer saem
+  junto. A campanha nova escreve as fichas no texto, sem bloco de monstro.
+  Mundos que usavam essas fichas ou as páginas antigas perdem esses links.
+
+### Corrigido
+- `sincronizar-bestiario` dava todas as fichas do cofre como ausentes quando o
+  `bestiario.mjs` estava com fim de linha CRLF (clone no Windows).
+
 ## [0.13.3] — 2026-08-17
 
 ### Corrigido

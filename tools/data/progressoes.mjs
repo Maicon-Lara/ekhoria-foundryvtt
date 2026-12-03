@@ -7,11 +7,19 @@
 
 // [ba, jp, xp]  — o xp do nível 1 é ignorado pelo schema.
 const TABELAS = {
-  // Especialização de Clérigo — DV 8 (Custódio Solar, Relicário Vivo)
+  // Especialização de Clérigo — DV 8 (Relicário Vivo, Inquisidor Lunar, Guardião da Pira)
   clerigo_esp: [
     [1, 5, 0], [1, 5, 2000], [1, 5, 4000], [3, 7, 7000], [3, 7, 10000],
     [3, 7, 20000], [5, 9, 30000], [5, 9, 40000], [5, 9, 50000], [7, 11, 100000],
     [7, 11, 200000], [7, 11, 300000], [9, 13, 400000], [9, 13, 500000], [9, 13, 600000],
+  ],
+  // Custódio Solar — Clérigo especialista com a Disciplina Solar já somada:
+  // a partir do 3º nível a BA é 1 maior que a do Clérigo padrão (tabela 3.1 do
+  // livro). JP e XP são os mesmos de clerigo_esp.
+  custodio_solar: [
+    [1, 5, 0], [1, 5, 2000], [2, 5, 4000], [4, 7, 7000], [4, 7, 10000],
+    [4, 7, 20000], [6, 9, 30000], [6, 9, 40000], [6, 9, 50000], [8, 11, 100000],
+    [8, 11, 200000], [8, 11, 300000], [10, 13, 400000], [10, 13, 500000], [10, 13, 600000],
   ],
   // Especialização de Guerreiro — DV 10 (Narcoguerreiro, Pugilista)
   guerreiro_esp: [

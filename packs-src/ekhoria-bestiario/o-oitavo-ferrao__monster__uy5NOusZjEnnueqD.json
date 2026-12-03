@@ -1,0 +1,145 @@
+{
+  "name": "O Oitavo Ferrão",
+  "type": "monster",
+  "_id": "uy5NOusZjEnnueqD",
+  "img": "systems/olddragon2e/assets/monsters-concepts/humanoide-medio.webp",
+  "system": {
+    "odo_id": "o-oitavo-ferrao",
+    "concept": "Humanoide",
+    "size": "medio",
+    "description": "<p><strong>Tipo (fonte):</strong> Humana viva | Clériga de Aelora — 11º nível</p>\n<p>A resposta que Triarcis construiu para o Capitão Rorik depois de perder o Ferrão de Aelora. Não é uma arma: é uma mulher cuja alma foi cedida a Aelora em contrato selado e lido em público, para que nada necromântico tenha onde se prender. Ela morre e não fica. Ela morre e volta — sabendo. Nome de batismo: <strong>Ilaria Venn</strong>; ninguém em Triarcis o usa.</p>\n<p>FOR 13 / DES 15 / CON 15 / INT 14 / SAB 18 / CAR 12. BA +9. Lança relicária e cota de malha bento-selada. Oito ampolas de cinza presas ao peitoral — sete escuras, uma clara.</p>\n<p><strong>As sete portas fechadas</strong> (o que a matou → o que ficou fechado): 1. frio de esgotamento → a aura de um ancorado não a toca; 2. ser cercada → sabe onde estão todos os inimigos em 18 m; 3. lança pelas costas → não pode ser flanqueada nem pega desprevenida; 4. um morto com o rosto do irmão → imune a medo, compulsão e efeitos de reconhecimento; 5. afogamento sob peso → não pode ser agarrada, presa nem imobilizada; 6. fome → não come, não bebe, não dorme; 7. a própria lança → nenhuma arma que já empunhou pode feri-la.</p>\n<p>A nota completa no cofre traz <em>A Adaptação Final</em>, segredo do Mestre.</p>\n<ul>\n  <li><p><strong>Reivindicada</strong>: a alma dela pertence a Aelora por contrato selado e lido em público. <strong>Não pode</strong> ser alvo do Chamado dos Condenados, de Jugo, de Face, nem de qualquer ancoragem, animação ou vínculo necromântico. Rorik sabe disso no instante em que a vê.</p></li>\n  <li><p><strong>Adaptação</strong>: toda vez que é reduzida a 0 PV, uma ampola escurece e ela retorna na noite seguinte com <strong>imunidade permanente</strong> ao efeito, arma ou tática que a matou — descrita da forma mais específica que o Mestre conseguir enunciar. São oito ampolas; sete já escureceram.</p></li>\n  <li><p><strong>A Última Ampola</strong>: se a oitava escurecer, não há nona. O que retorna não é ela: é o rito completo, sem portadora.</p></li>\n  <li><p><strong>Cinza dos Sete</strong>: uma vez por combate, invoca a memória de uma morte anterior: escolhe uma das sete adaptações já pagas e a aplica a um aliado em 9 m até o fim da cena.</p></li>\n  <li><p><strong>Golpe de Saída</strong>: contra um ancorado, a lança não desintegra: <strong>solta</strong>. O alvo faz uma JP; se falhar, a ancoragem se desfaz e a alma segue para Morthan, intacta, com rito. Não é dano nem destruição.</p></li>\n</ul>",
+    "flavor": "Humana viva | Clériga de Aelora — 11º nível | Alinhamento: Ordeiro",
+    "habitat": "Triarcis — enviada contra o Capitão Rorik",
+    "alignment": "ordeiro",
+    "mv": "9",
+    "dv": "8",
+    "hp": {
+      "value": 61,
+      "max": 61
+    },
+    "ca": "19",
+    "jp": "11",
+    "mo": "12",
+    "xp": "2200",
+    "encounters": "1"
+  },
+  "prototypeToken": {
+    "name": "O Oitavo Ferrão",
+    "displayName": 20,
+    "actorLink": false,
+    "appendNumber": false,
+    "prependAdjective": false,
+    "texture": {
+      "src": "systems/olddragon2e/assets/monsters-concepts/humanoide-medio.webp",
+      "scaleX": 1,
+      "scaleY": 1,
+      "offsetX": 0,
+      "offsetY": 0,
+      "rotation": 0
+    },
+    "width": 1,
+    "height": 1,
+    "lockRotation": false,
+    "rotation": 0,
+    "alpha": 1,
+    "disposition": -1,
+    "displayBars": 40,
+    "bar1": {
+      "attribute": "hp"
+    },
+    "bar2": {
+      "attribute": null
+    },
+    "light": {
+      "color": null,
+      "alpha": 0.5,
+      "angle": 360,
+      "bright": 0,
+      "coloration": 1,
+      "dim": 0,
+      "attenuation": 0.5,
+      "luminosity": 0.5,
+      "saturation": 0,
+      "contrast": 0,
+      "shadows": 0,
+      "animation": {
+        "type": null,
+        "speed": 5,
+        "intensity": 5,
+        "reverse": false
+      },
+      "darkness": {
+        "min": 0,
+        "max": 1
+      }
+    },
+    "sight": {
+      "enabled": false,
+      "range": 0,
+      "angle": 360,
+      "visionMode": "basic",
+      "attenuation": 0.1,
+      "brightness": 0,
+      "saturation": 0,
+      "contrast": 0
+    },
+    "detectionModes": [],
+    "flags": {},
+    "randomImg": false
+  },
+  "items": [
+    {
+      "_id": "NHtqALR5ZItcAo7X",
+      "name": "1 × Lança relicária +9 (1d8+4 (+2d6 contra mortos-vivos))",
+      "type": "monster_attack",
+      "img": "icons/svg/item-bag.svg",
+      "system": {
+        "times": 1,
+        "ba": 9,
+        "damage_bonus": 4,
+        "weapon": false,
+        "description": "Lança relicária",
+        "damage_description": "1d8+4 (+2d6 contra mortos-vivos)",
+        "damage": "1d8"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 100000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "13.342",
+        "systemId": "olddragon2e",
+        "systemVersion": "This is auto replaced",
+        "createdTime": 0,
+        "modifiedTime": 0,
+        "lastModifiedBy": "ekhoriabuildtool",
+        "exportSource": null
+      },
+      "_key": "!actors.items!uy5NOusZjEnnueqD.NHtqALR5ZItcAo7X"
+    }
+  ],
+  "effects": [],
+  "folder": "ZGyJzJVEW41txHDe",
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "13.342",
+    "systemId": "olddragon2e",
+    "systemVersion": "This is auto replaced",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "ekhoriabuildtool",
+    "exportSource": null
+  },
+  "sort": 700000,
+  "ownership": {
+    "default": 0
+  },
+  "_key": "!actors!uy5NOusZjEnnueqD"
+}

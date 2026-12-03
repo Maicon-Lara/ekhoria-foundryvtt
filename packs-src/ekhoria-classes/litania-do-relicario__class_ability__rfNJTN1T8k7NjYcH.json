@@ -5,7 +5,7 @@
   "_id": "rfNJTN1T8k7NjYcH",
   "img": "systems/olddragon2e/assets/icons/gem.svg",
   "system": {
-    "description": "<p>Prepara e conjura magias divinas diariamente meditando sobre a entropia e a Anomalia. Suas magias são manifestações internas, tornando-o imune a efeitos mágicos diretos de terceiros (magias de área o afetam normalmente). Por padrão, suas magias são sempre preparadas em versão reversa.</p>",
+    "description": "<p>O Silêncio Arcano de um Silente rejeita qualquer magia que o tenha como alvo, inclusive as dele mesmo. O Relicário aprende a voltar esse poder para dentro: prepara magias divinas meditando sobre a entropia e a Anomalia, respeitando seus limites de nível e de Sabedoria, e sempre na <strong>versão reversa</strong>. <strong>Pode ser alvo das próprias magias</strong> e continua imune às magias de alvo único de outros (magias de área o afetam normalmente).</p>",
     "level": 1,
     "level3": "",
     "level6": "",

@@ -854,6 +854,52 @@ export const grupos = [
           },
           { nome: "Liderança", desc: "+2 de moral para aliados em 9 metros." },
           { nome: "Sem exaustão", desc: "não dorme, não cansa, não sente dor." },
+          {
+            nome: "Chamado dos Condenados",
+            desc: "concedido pelo Barão. Ergue até <strong>24 DV</strong> de cadáveres em 30 m, sob comando absoluto. Dois modos, que ele alterna à vontade e sem custo, até no meio de uma frase. <strong>Jugo:</strong> o morto vira coisa — sem fala, sem rosto no comportamento, obediência total, luta até ser desfeito. <strong>Face:</strong> devolve consciência, nome, voz e memória inteira; o morto sabe o que é e o que fez sob jugo. Soltar um corpo de vez é definitivo. <strong>Proibido pelo Tratado.</strong>",
+          },
+        ],
+      },
+      {
+        nome: "O Oitavo Ferrão",
+        flavor: "Humana viva | Clériga de Aelora — 11º nível | Alinhamento: Ordeiro",
+        tipo: "Humana viva | Clériga de Aelora — 11º nível",
+        conceito: "Humanoide",
+        tamanho: "medio",
+        alinhamento: "ordeiro",
+        movimento: "9 m",
+        dv: "8",
+        pv: 61,
+        ca: "19",
+        jp: "11",
+        moral: 12,
+        xp: 2200,
+        encontro: "1",
+        habitat: "Triarcis — enviada contra o Capitão Rorik",
+        descricao:
+          "<p>A resposta que Triarcis construiu para o Capitão Rorik depois de perder o Ferrão de Aelora. Não é uma arma: é uma mulher cuja alma foi cedida a Aelora em contrato selado e lido em público, para que nada necromântico tenha onde se prender. Ela morre e não fica. Ela morre e volta — sabendo. Nome de batismo: <strong>Ilaria Venn</strong>; ninguém em Triarcis o usa.</p>\n<p>FOR 13 / DES 15 / CON 15 / INT 14 / SAB 18 / CAR 12. BA +9. Lança relicária e cota de malha bento-selada. Oito ampolas de cinza presas ao peitoral — sete escuras, uma clara.</p>\n<p><strong>As sete portas fechadas</strong> (o que a matou → o que ficou fechado): 1. frio de esgotamento → a aura de um ancorado não a toca; 2. ser cercada → sabe onde estão todos os inimigos em 18 m; 3. lança pelas costas → não pode ser flanqueada nem pega desprevenida; 4. um morto com o rosto do irmão → imune a medo, compulsão e efeitos de reconhecimento; 5. afogamento sob peso → não pode ser agarrada, presa nem imobilizada; 6. fome → não come, não bebe, não dorme; 7. a própria lança → nenhuma arma que já empunhou pode feri-la.</p>\n<p>A nota completa no cofre traz <em>A Adaptação Final</em>, segredo do Mestre.</p>",
+        ataques: [{ nome: "Lança relicária", qtd: 1, bonus: 9, dano: "1d8+4 (+2d6 contra mortos-vivos)" }],
+        habilidades: [
+          {
+            nome: "Reivindicada",
+            desc: "a alma dela pertence a Aelora por contrato selado e lido em público. <strong>Não pode</strong> ser alvo do Chamado dos Condenados, de Jugo, de Face, nem de qualquer ancoragem, animação ou vínculo necromântico. Rorik sabe disso no instante em que a vê.",
+          },
+          {
+            nome: "Adaptação",
+            desc: "toda vez que é reduzida a 0 PV, uma ampola escurece e ela retorna na noite seguinte com <strong>imunidade permanente</strong> ao efeito, arma ou tática que a matou — descrita da forma mais específica que o Mestre conseguir enunciar. São oito ampolas; sete já escureceram.",
+          },
+          {
+            nome: "A Última Ampola",
+            desc: "se a oitava escurecer, não há nona. O que retorna não é ela: é o rito completo, sem portadora.",
+          },
+          {
+            nome: "Cinza dos Sete",
+            desc: "uma vez por combate, invoca a memória de uma morte anterior: escolhe uma das sete adaptações já pagas e a aplica a um aliado em 9 m até o fim da cena.",
+          },
+          {
+            nome: "Golpe de Saída",
+            desc: "contra um ancorado, a lança não desintegra: <strong>solta</strong>. O alvo faz uma JP; se falhar, a ancoragem se desfaz e a alma segue para Morthan, intacta, com rito. Não é dano nem destruição.",
+          },
         ],
       },
     ],

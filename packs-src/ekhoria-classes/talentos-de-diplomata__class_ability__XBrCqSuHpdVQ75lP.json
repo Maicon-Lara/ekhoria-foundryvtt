@@ -34,7 +34,7 @@
       {
         "key": "dossie",
         "name": "Dossiê",
-        "description": "Rede de informações para obter dados comprometedores (evolui de 1–2 em 1d6 / 1d4 dias até 1–5 em 1d6 / 1d6 turnos)."
+        "description": "Levantar dados comprometedores sobre alguém. Quanto mais pontos, mais rápido: 2 pontos, 1d6 horas; 3, 1d4 horas; 4, 1 hora; 5, 1d6 turnos."
       }
     ],
     "daily_uses": {

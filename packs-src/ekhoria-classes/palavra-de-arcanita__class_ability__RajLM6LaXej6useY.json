@@ -5,7 +5,7 @@
   "_id": "RajLM6LaXej6useY",
   "img": "systems/olddragon2e/assets/icons/gem.svg",
   "system": {
-    "description": "<p>Uma vez por dia profere uma Palavra de Poder e escolhe: <strong>Calar</strong> (alvo a 18 m faz JP ou fica silenciado e sem conjurar por 1d4 rodadas), <strong>Estilhaçar</strong> (objeto ou Construto de Arcanita a 18 m faz JP ou é destruído/desativado) ou <strong>Erguer</strong> (assume controle total de um Construto de Arcanita por 1 hora).</p>",
+    "description": "<p>Uma vez por dia, pronuncia uma Palavra de Poder que a matéria não pode ignorar e escolhe: <strong>Calar</strong> (alvo a até 18 m faz JP ou fica silenciado e sem conjurar por 1d4 rodadas); <strong>Ruir</strong> (uma estrutura de pedra, alvenaria ou metal a até 18 m cede onde já estava fraca; o Mestre define o que desaba, e quem estiver embaixo faz JPD ou sofre 6d6); <strong>Estilhaçar</strong> (objeto ou Construto de Arcanita a até 18 m faz JP ou é destruído ou desativado); ou <strong>Erguer</strong> (assume o controle total de um Construto de Arcanita por 1 hora).</p>",
     "level": 10,
     "level3": "",
     "level6": "",

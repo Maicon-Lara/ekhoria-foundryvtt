@@ -5,7 +5,7 @@
   "_id": "AeBDxg1skRDc6osR",
   "img": "systems/olddragon2e/assets/icons/necromancer.svg",
   "system": {
-    "description": "<p>Marca um alvo visível (morto-vivo, necromante ou abominação): tem Ajuste Fácil (+2) nos ataques contra ele, sempre sabe sua direção, e o alvo não recupera PV por necromancia. Uma vez por dia.</p>",
+    "description": "<p>Marca um alvo visível (morto-vivo, necromante ou abominação): tem Ajuste Fácil (+2) nos ataques contra ele, sempre sabe sua direção, e o alvo não recupera PV por <em>Causar Ferimentos</em>, <em>Drenar Vida</em> nem pelo sangue fresco de que um Silente depende. Uma vez por dia.</p>",
     "level": 3,
     "level3": "",
     "level6": "<p>Duas vezes por dia.</p>",

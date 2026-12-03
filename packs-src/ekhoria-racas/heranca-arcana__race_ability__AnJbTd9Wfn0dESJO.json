@@ -5,7 +5,7 @@
   "_id": "AnJbTd9Wfn0dESJO",
   "img": "systems/olddragon2e/assets/icons/arcane.svg",
   "system": {
-    "description": "<p>Uma vez por dia, conjuram uma magia de 1º círculo, definida aleatoriamente no nascimento ou escolhida pelo Mestre.</p>",
+    "description": "<p>Uma vez por dia, conjuram uma magia arcana de 1º círculo sem precisar memorizá-la. A magia é escolhida pelo Mestre ou sorteada com 1d12 na Tabela 6.1 (capítulo Magias), e é lançada como por um Mago de nível igual aos Dados de Vida do personagem.</p>",
     "xp": null,
     "jp": {
       "jpc": false,

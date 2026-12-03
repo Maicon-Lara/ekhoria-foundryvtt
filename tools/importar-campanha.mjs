@@ -1,5 +1,6 @@
-// Gera tools/data/campanha.mjs a partir dos 33 arquivos de "A Guerra do
-// Esmaecer" no cofre Obsidian.
+// Gera tools/data/campanha.mjs a partir dos arquivos de "A Guerra dos Dignos"
+// no cofre Obsidian. (Até a v0.13 a campanha do módulo era "A Guerra do
+// Esmaecer", que o cofre apagou e substituiu por esta.)
 //
 // POR QUE ISTO EXISTE: campanha.mjs sempre disse "GERADO a partir dos arquivos
 // Markdown do cofre", mas o gerador nunca existiu — a conversão foi feita uma
@@ -39,7 +40,8 @@ import { grupos as gruposBestiario } from "./data/bestiario.mjs";
 const COMPENDIO = path.join(
   os.homedir(), "Documents", "Ekhoria", "10 Ekhoria", "Compendio",
 );
-const COFRE = path.join(COMPENDIO, "Campanhas", "A Guerra do Esmaecer");
+const CAMPANHA = "A Guerra dos Dignos";
+const COFRE = path.join(COMPENDIO, "Campanhas", CAMPANHA);
 const COFRE_LORE = path.join(COMPENDIO, "Ekhoria_Livro_Lore");
 const RAIZ = path.dirname(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")));
 const SAIDA = path.join(RAIZ, "tools", "data", "campanha.mjs");
@@ -49,13 +51,21 @@ const PACK_BESTIARIO = "ekhoria-bestiario";
 
 // ── Arcos ───────────────────────────────────────────────────────────────────
 // A ordem aqui é a ordem de jogo, e vira a ordem das entradas no compêndio.
+//
+// A Guerra dos Dignos não tem subpasta por arco, como tinha o Esmaecer: os
+// doze arquivos moram na mesma pasta. O arco sai de uma lista explícita, e a
+// ordem dentro do arco também — a ordem alfabética poria a A7 (o clímax do
+// Arco 2) antes das três Frentes que levam até ela.
 const ARCOS = [
-  { chave: "raiz", titulo: "A Guerra do Esmaecer — Fundação" },
-  { chave: "Arco 1", titulo: "A Guerra do Esmaecer — Arco 1: Sob o Ônix" },
-  { chave: "Interludio", titulo: "A Guerra do Esmaecer — Interlúdio" },
-  { chave: "Arco 2", titulo: "A Guerra do Esmaecer — Arco 2" },
-  { chave: "Arco 3", titulo: "A Guerra do Esmaecer — Arco 3" },
+  { chave: "raiz", titulo: `${CAMPANHA} — Fundação`,
+    arquivos: ["00_Biblia", "02_Batalhas_em_Massa"] },
+  { chave: "Arco 1", titulo: `${CAMPANHA} — Arco 1: A Lista`,
+    arquivos: ["01_Arco_1_A_Lista", "A1_O_Porto_Fechado", "A2_As_Dividas", "A3_A_Noite_dos_Barcos"] },
+  { chave: "Arco 2", titulo: `${CAMPANHA} — Arco 2: A Rede Rasgada`,
+    arquivos: ["03_Arco_2_A_Rede_Rasgada", "A4_O_Congresso_das_Asas", "Frente_Breonia",
+      "Frente_A_Passagem", "Frente_A_Cratera", "A7_A_Batalha_do_Marco"] },
 ];
+const ARCO_DO_ARQUIVO = new Map(ARCOS.flatMap((a) => a.arquivos.map((f, i) => [f, { arco: a.chave, ordem: i }])));
 
 // ── Conversão de Markdown ───────────────────────────────────────────────────
 //
@@ -72,10 +82,15 @@ function arquivos() {
     for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
       const p = path.join(dir, e.name);
       if (e.isDirectory()) anda(p, e.name);
-      else if (e.name.endsWith(".md")) achados.push({ caminho: p, arquivo: e.name, arco: arco || "raiz" });
+      else if (e.name.endsWith(".md")) {
+        const lugar = ARCO_DO_ARQUIVO.get(path.basename(e.name, ".md"));
+        // Arquivo novo no cofre e ainda fora da lista ARCOS: não some calado.
+        if (!lugar) { avisos.push(`${e.name}: fora da lista ARCOS — não importado.`); continue; }
+        achados.push({ caminho: p, arquivo: e.name, ...lugar });
+      }
     }
   })(COFRE, null);
-  return achados.sort((a, b) => a.arquivo.localeCompare(b.arquivo, "pt"));
+  return achados.sort((a, b) => a.ordem - b.ordem);
 }
 
 // Frontmatter fora, título do `title:` ou do primeiro "# ".
@@ -98,6 +113,11 @@ function corpoETitulo(texto, arquivo) {
     const h1 = t.match(/^#\s+(.+)$/m);
     titulo = h1 ? h1[1].trim() : path.basename(arquivo, ".md");
   }
+  // Callout do Obsidian ("> [!canon] Pode mudar com o CANON"): o conversor não
+  // conhece a sintaxe e mostraria "[!canon]" cru. O título vira negrito no
+  // topo da citação, que é o que o callout é visualmente.
+  t = t.replace(/^(\s*>\s*)\[!([\w-]+)\][+-]?[ \t]*(.*)$/gm, (_, pre, tipo, tit) =>
+    `${pre}**${(tit || tipo).trim()}**`);
   return { corpo: t, titulo };
 }
 
@@ -176,7 +196,14 @@ function contextoDe(pagina) {
         jaLigada.add(chave);
         return uuidLink(cri.uuid, rotulo === alvo ? cri.nome : rotulo);
       }
+      // Capítulo do Livro de Lore ([[17_agora|…]]): nome em itálico, pelo
+      // mesmo motivo das refs em crase (ver resolveRefsDeArquivo).
+      if (TITULO_LORE.has(chave)) {
+        contagem.refLore++;
+        return `<em>${esc(rotulo === alvo ? TITULO_LORE.get(chave) : rotulo)}</em>`;
+      }
       contagem.wikiSolto++;
+      avisos.push(`${pagina.base}: wikilink [[${alvo}]] sem destino no módulo — virou negrito.`);
       return `<strong>${esc(rotulo)}</strong>`;
     },
 
@@ -324,11 +351,11 @@ const saida = entradas.map((entrada) => ({
   }),
 }));
 
-const cabecalho = `// Journal da campanha "A Guerra do Esmaecer" (Ekhoria / Old Dragon 2).
+const cabecalho = `// Journal da campanha "${CAMPANHA}" (Ekhoria / Old Dragon 2).
 //
 // GERADO — não editar à mão. Rode \`npm run importar-campanha\` e depois
 // \`npm run build\`. A fonte é o cofre Obsidian, em
-// Compendio/Campanhas/A Guerra do Esmaecer.
+// Compendio/Campanhas/${CAMPANHA}.
 //
 // Uma entrada por arco; os [[wikilinks]] do cofre e a primeira menção de cada
 // criatura viram @UUID clicáveis. Ver tools/importar-campanha.mjs.

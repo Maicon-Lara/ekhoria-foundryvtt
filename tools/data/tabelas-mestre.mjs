@@ -130,7 +130,7 @@ export const tabelasMestre = [
       { range: [7, 7], text: "Um exilado Mante pede para se juntar; conhece cada duna e cada mentira do deserto. — <em>NPC / social</em>" },
       { range: [8, 8], text: "A Passagem do Escorpião parece logo ali. É espelhismo real ou uma Miragem Viva? — <em>Percepção</em>" },
       { range: [9, 9], text: "Corpos vitrificados numa duna, em pose de fuga. Do quê fugiam? — <em>Presságio</em>" },
-      { range: [10, 10], text: "Uma patrulha do Império Mantis de Kha'lix aborda o grupo: quem são, e a serviço de quem? — <em>Facção</em>" },
+      { range: [10, 10], text: "Uma patrulha do Império Mante de Kha'lix aborda o grupo: quem são, e a serviço de quem? — <em>Facção</em>" },
       { range: [11, 11], text: "Ossos colossais meio enterrados começam a tremer: a Tarrasque das Areias pode aflorar. — <em>Presságio de chefe</em>" },
       { range: [12, 12], text: "Um poço de água disputado por dois grupos sedentos. Mediar, tomar à força ou seguir sede adentro. — <em>Conflito</em>" },
     ],
@@ -695,9 +695,9 @@ export const tabelasMestre = [
     ],
   },
   {
-    nome: "Nomes — Clãs Mantis (Nome)",
+    nome: "Nomes — Clãs Mantes (Nome)",
     formula: "1d6",
-    desc: "<p>Clãs Mantis — insectoide, consoante dura, apóstrofo. <em>Ecoam Kha'lix Shir'reth.</em> Sem gênero humano.</p>",
+    desc: "<p>Clãs Mantes — insectoide, consoante dura, apóstrofo. <em>Ecoam Kha'lix Shir'reth.</em> Sem gênero humano.</p>",
     resultados: [
       { range: [1, 1], text: "Kha'lix" },
       { range: [2, 2], text: "Zt'kaa" },
@@ -708,9 +708,9 @@ export const tabelasMestre = [
     ],
   },
   {
-    nome: "Nomes — Clãs Mantis (Linhagem)",
+    nome: "Nomes — Clãs Mantes (Linhagem)",
     formula: "1d6",
-    desc: "<p>Clãs Mantis — o segundo nome marca a casta/linhagem de feromônio.</p>",
+    desc: "<p>Clãs Mantes — o segundo nome marca a casta/linhagem de feromônio.</p>",
     resultados: [
       { range: [1, 1], text: "Shir'reth" },
       { range: [2, 2], text: "Vok'thar" },

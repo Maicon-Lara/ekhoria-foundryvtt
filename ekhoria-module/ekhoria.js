@@ -262,7 +262,7 @@ function somaAoCampo(valor, bonus) {
 const COMITIVA = [
   { nivel: 1, rotulo: "Moral +1", automatico: true },
   { nivel: 1, rotulo: "Custo de contratação −25% (Logística)", automatico: false },
-  { nivel: 3, rotulo: "Ataques de proteção da comitiva são Ações Fáceis", automatico: false },
+  { nivel: 3, rotulo: "Os ataques da comitiva para defender o Diplomata são Ações Fáceis", automatico: false },
   { nivel: 6, rotulo: (m) => `+${m} PV pelo modificador de Carisma`, automatico: true },
   { nivel: 10, rotulo: (m) => `+${m} em JP e no dano dos ataques`, automatico: true },
 ];

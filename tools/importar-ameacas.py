@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Gera tools/data/ameacas.mjs a partir dos blocos ```od2-monstro``` da campanha.
 
-A FONTE DE VERDADE é o cofre Obsidian: os arquivos de "A Guerra do Esmaecer"
-trazem 74 blocos od2-monstro em YAML, com exatamente os campos que o
+A FONTE DE VERDADE é o cofre Obsidian: os arquivos de "A Guerra dos Dignos"
+trazem (ou trarão) blocos od2-monstro em YAML, com exatamente os campos que o
 monsterDoc() do módulo consome. Este script transcreve — não inventa nada.
 
 Mudou uma ficha na campanha? Rode este script e depois `npm run build`.
@@ -20,7 +20,7 @@ import yaml
 
 COFRE = os.path.join(
     os.path.expanduser("~"), "Documents", "Ekhoria", "10 Ekhoria",
-    "Compendio", "Campanhas", "A Guerra do Esmaecer",
+    "Compendio", "Campanhas", "A Guerra dos Dignos",
 )
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAIDA = os.path.join(RAIZ, "tools", "data", "ameacas.mjs")
@@ -67,13 +67,18 @@ def eh_aliado(d):
     return bool(re.search(r"\(alia|\(parceir", str(d.get("nome", "")), re.I))
 
 
-# Arco vem da pasta do arquivo; o Interlúdio e a raiz têm nome próprio.
+# Arco vem do NOME do arquivo: A Guerra dos Dignos não tem subpasta por arco
+# (o Esmaecer tinha). Mesma divisão da lista ARCOS de importar-campanha.mjs.
+ARCO_1 = ("01_Arco_1", "A1_", "A2_", "A3_")
+ARCO_2 = ("03_Arco_2", "A4_", "A5_", "A6_", "A7_", "Frente_")
+
+
 def arco(rel):
-    p = rel.replace("\\", "/").split("/")[0]
-    if p.lower().startswith("arco"):
-        return p
-    if p.lower().startswith("interl"):
-        return "Interlúdio"
+    nome = rel.replace("\\", "/").split("/")[-1]
+    if nome.startswith(ARCO_1):
+        return "Arco 1"
+    if nome.startswith(ARCO_2):
+        return "Arco 2"
     return "Preparação"
 
 
@@ -193,7 +198,7 @@ def main():
         chave = "Aliados e Parceiros" if d["_aliado"] else d["_arco"]
         por_arco.setdefault(chave, []).append(d)
 
-    cab = '''// Ameaças de "A Guerra do Esmaecer" — GERADO, não editar à mão.
+    cab = '''// Ameaças de "A Guerra dos Dignos" — GERADO, não editar à mão.
 //
 // Transcrito dos blocos ```od2-monstro``` dos arquivos da campanha no cofre
 // Obsidian, que já traziam ficha completa em YAML: dv, pv, ca, jp, moral,

@@ -117,7 +117,7 @@ const ESCOLAS = [
     level: 3,
     desc:
       "<p><em>Vigor e alquimia pesada — o corpo como fortaleza.</em></p>" +
-      "<p>Nos <strong>Níveis Proibidos</strong> de Cinthara há registros — que o Conselho de Clãs " +
+      "<p>Nos <strong>Níveis Proibidos</strong> de Durgrann há registros — que o Conselho de Clãs " +
       "preferiria destruir — de experimentos do <strong>Punhal Tenebroso</strong> com extratos de " +
       "organismos das proximidades da <strong>Fenda Abissal</strong>. Os resultados foram… " +
       "robustos. Esta Escola não tem nome oficial porque sua origem é embaraçosa para todo mundo, " +

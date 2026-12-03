@@ -5,7 +5,7 @@
   "_id": "RYqGFghVF4yswBYU",
   "img": "systems/olddragon2e/assets/icons/arcane.svg",
   "system": {
-    "description": "<p>Não podem conjurar magias e não podem ser alvo de magias de efeito direto. Magias de área os afetam normalmente, mas magias de cura (mesmo em área) jamais surtem efeito.</p>",
+    "description": "<p>A magia, arcana ou divina, escorrega pelo Silente. Ele <strong>conjura normalmente</strong>, mas não pode ser alvo de <strong>magias de alvo único</strong>, nem das suas próprias: as magias dele alcançam os outros, nunca a si mesmo. Magias de área, como <em>Bola de Fogo</em>, o atingem normalmente. Magias de cura nunca funcionam nele, nem as de área.</p>",
     "xp": null,
     "jp": {
       "jpc": false,

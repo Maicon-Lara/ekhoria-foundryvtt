@@ -5,10 +5,10 @@
   "_id": "C6wZH5RhVDw8CHJj",
   "img": "systems/olddragon2e/assets/icons/diamond.svg",
   "system": {
-    "description": "<p>A resistência sobre-humana dos Grimor lhes permite suportar o dobro do tempo de marcha forçada, trabalho pesado ou privação antes de sofrer penalidades por exaustão.</p>",
+    "description": "<p>Recebem +1 em testes de JPC.</p><p><em>Na ficha:</em> marque <strong>JPC</strong> no seletor desta habilidade, na aba <strong>Raça</strong>, para o +1 ser aplicado.</p>",
     "xp": null,
     "jp": {
-      "jpc": false,
+      "jpc": true,
       "jpd": false,
       "jps": false
     },

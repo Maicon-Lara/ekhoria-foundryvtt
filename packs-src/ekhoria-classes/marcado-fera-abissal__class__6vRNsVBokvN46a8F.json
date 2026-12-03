@@ -11,7 +11,7 @@
     "high_level_hp_bonus": 2,
     "equipment_restrictions": {
       "weapons": "Pode usar todas as armas.",
-      "armors": "Apenas armaduras leves.",
+      "armors": "Apenas armaduras leves e médias.",
       "magic_items": "Não pode usar cajados, varinhas ou pergaminhos mágicos, exceto pergaminhos de proteção."
     },
     "restrictions": {

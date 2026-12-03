@@ -93,7 +93,11 @@ for (const caminho of arquivos) {
 
 // ── 2. Troca no lugar ───────────────────────────────────────────────────────
 
-const linhas = fs.readFileSync(ALVO, "utf8").split("\n");
+// CRLF normalizado: um clone no Windows com core.autocrlf=true entrega este
+// arquivo em CRLF, o "\r" sobra no fim de cada linha e nenhuma regex abaixo
+// (todas terminam em ",$") casa. O sintoma era o script dizer que TODAS as
+// fichas do cofre faltavam no módulo, quando nenhuma faltava.
+const linhas = fs.readFileSync(ALVO, "utf8").replace(/\r\n?/g, "\n").split("\n");
 
 // A indentação é o que separa a criatura da habilidade: campos de criatura
 // ficam em 8 espaços, e os `nome:` de dentro de `habilidades` em 12.

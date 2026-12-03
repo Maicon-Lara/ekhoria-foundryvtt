@@ -5,7 +5,7 @@
   "_id": "ncazeQzXptX7VNRg",
   "img": "systems/olddragon2e/assets/icons/shield.svg",
   "system": {
-    "description": "<p>Emana uma aura constante em raio de 9 metros que funciona como <em>Proteção Contra Alinhamento</em> contra seres Caóticos. Aliados na área recebem bônus em JP contra efeitos caóticos enquanto o Custódio estiver consciente.</p>",
+    "description": "<p>O Custódio tem uma aura permanente de 9 metros que funciona como <em>Proteção contra Alinhamento</em> contra criaturas caóticas. Enquanto ele estiver consciente, aliados na área recebem <strong>+2 nas JP contra efeitos caóticos</strong>.</p>",
     "level": 10,
     "level3": "",
     "level6": "",

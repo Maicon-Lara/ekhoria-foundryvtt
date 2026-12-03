@@ -5,11 +5,11 @@
   "_id": "boR0O5hLNKgTfX8Y",
   "img": "systems/olddragon2e/assets/icons/gem.svg",
   "system": {
-    "description": "<p>Troca uma magia memorizada por <em>Causar Ferimentos</em> (1º círculo), causando 1d8 de dano mágico por toque. Mortos-vivos são curados por esse efeito, incluindo o próprio Relicário.</p>",
+    "description": "<p>Funciona como a <em>Cura Milagrosa</em> do Clérigo, mas causa dano em vez de curar. O Relicário pode trocar qualquer magia memorizada por <em>Causar Ferimentos</em> de 1º círculo, que causa <strong>1d8 de dano</strong> por toque. Mortos-vivos, inclusive o próprio Relicário, são curados por esse efeito em vez de sofrer dano.</p>",
     "level": 1,
     "level3": "",
-    "level6": "<p>Pode usar <em>Causar Ferimentos</em> de 3º círculo: até 2d8 de dano.</p>",
-    "level10": "<p>Pode usar <em>Causar Ferimentos</em> de 5º círculo: até 3d8 de dano.</p>",
+    "level6": "<p>Pode trocar uma magia memorizada por <em>Causar Ferimentos</em> de 3º círculo, que causa 2d8 de dano.</p>",
+    "level10": "<p>Pode trocar uma magia memorizada por <em>Causar Ferimentos</em> de 5º círculo, que causa 3d8 de dano.</p>",
     "rogue_talents": [],
     "daily_uses": {
       "1": 0,

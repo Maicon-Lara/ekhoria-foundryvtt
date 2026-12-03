@@ -76,9 +76,25 @@ function semImagens(s) {
   });
 }
 
+// Trechos do Mestre: %%mestre%% … %%/mestre%%. Sem tratamento eles chegavam ao
+// Foundry como texto cru, com os sinais de porcentagem à mostra. Viram
+// "[Mestre: … ]" em negrito, a mesma marca do livro em DOCX. As marcas ficam
+// como caracteres de uso privado até depois da conversão para HTML, porque o
+// trecho pode atravessar parágrafos e listas, e um <span> não pode.
+const M_ABRE = "", M_FECHA = "";
+const marcaMestre = (s) => s
+  .replace(/%%\s*mestre\s*%%/gi, M_ABRE)
+  .replace(/%%\s*\/\s*mestre\s*%%/gi, M_FECHA);
+// No meio da frase ("…responsabilidade%%mestre%%: sabe…") a marca vem colada na
+// palavra anterior; sem o espaço o rótulo grudaria nela.
+const rotulaMestre = (html) => html
+  .replace(new RegExp(`([^\\s>])${M_ABRE}`, "g"), `$1 ${M_ABRE}`)
+  .replaceAll(M_ABRE, "<strong>[Mestre:</strong> ")
+  .replaceAll(M_FECHA, " <strong>]</strong>");
+
 const capitulos = arquivos.map((f) => {
   const bruto = fs.readFileSync(path.join(COFRE, f), "utf8").replace(/\r\n?/g, "\n");
-  const corpo = semImagens(semFrontmatter(bruto));
+  const corpo = marcaMestre(semImagens(semFrontmatter(bruto)));
   return { arquivo: f, base: f.replace(/\.md$/, ""), titulo: titulo(corpo, f), corpo };
 });
 
@@ -124,7 +140,7 @@ function contexto() {
 
 const paginas = capitulos.map((c) => {
   reiniciaProtegidos();
-  return { title: c.titulo, content: desprotege(paraHtml(c.corpo, contexto())) };
+  return { title: c.titulo, content: rotulaMestre(desprotege(paraHtml(c.corpo, contexto()))) };
 });
 
 const entrada = { title: "Ekhoria — Livro de Lore", pages: paginas };

@@ -2,7 +2,7 @@
   "id": "ekhoria",
   "title": "Ekhoria — Sourcebook Oficial",
   "description": "Módulo de conteúdo para o cenário Ekhoria, compatível com o sistema Old Dragon 2e. Adiciona classes, raças e conteúdo exclusivo do cenário.",
-  "version": "0.13.3",
+  "version": "0.14.0",
   "compatibility": {
     "minimum": "13",
     "verified": "14"
@@ -92,7 +92,7 @@
     },
     {
       "name": "ekhoria-campanha",
-      "label": "Ekhoria: A Guerra do Esmaecer (Mestre)",
+      "label": "Ekhoria: A Guerra dos Dignos (Mestre)",
       "path": "packs/ekhoria-campanha",
       "type": "JournalEntry",
       "system": "olddragon2e",
