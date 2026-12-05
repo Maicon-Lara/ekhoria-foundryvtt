@@ -4,6 +4,16 @@ Todas as mudanças relevantes deste módulo são documentadas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e o versionamento segue o [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.16.1] — 2026-12-05
+
+### Corrigido
+- **Pistola de Pederneira** causa **1d6** e o **Mosquete de Chapa** **1d8**, como no
+  Arsenal do livro (o módulo dizia 1d4 e 1d6). As duas ganharam a descrição do
+  **Estouro**, que faltava.
+- **Mandra (Pílula):** o colateral passa a ser o do livro: insônia, Fatigado por
+  1d6 horas depois do efeito, e 1 PV máximo permanente por dose além da 1ª no
+  mesmo dia.
+
 ## [0.16.0] — 2026-12-03
 
 As habilidades de classe deixam de ser só texto com caixinhas. A lógica mora em
