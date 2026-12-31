@@ -4,6 +4,12 @@ Todas as mudanças relevantes deste módulo são documentadas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e o versionamento segue o [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.18.1] — 2026-12-31
+
+### Corrigido
+- Tema Livro: o título do journal e do capítulo ficava na fonte condensada do
+  Foundry em vez do Cinzel (a cor do tema pegava, a fonte não).
+
 ## [0.18.0] — 2026-12-31
 
 O tema completo vira o **Tema Livro**: a identidade dos livros impressos do

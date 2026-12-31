@@ -317,7 +317,10 @@ body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .journal-page-content {
 /* Título do journal e do capítulo: Cinzel em sangue, régua de ouro. */
 body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .journal-header input.title,
 body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .journal-page-header h1 {
-  font-family: var(--ekt-titulo-fonte);
+  /* !important: a regra de fonte do título vem de uma folha fora das camadas
+     do Foundry, que vence qualquer regra normal de módulo (conferido na
+     0.18.0: a cor pegava, a fonte ficava no Modesto Condensed). */
+  font-family: var(--ekt-titulo-fonte) !important;
   font-weight: 700;
   font-variant: normal;
   color: var(--ekt-titulo);
