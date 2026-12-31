@@ -9,6 +9,12 @@ e o versionamento segue o [SemVer](https://semver.org/lang/pt-BR/).
 ### Corrigido
 - Tema Livro: o título do journal e do capítulo ficava na fonte condensada do
   Foundry em vez do Cinzel (a cor do tema pegava, a fonte não).
+- Tema Livro no **chat inteiro**, como no Space Dragon: na mesa quase tudo no
+  chat vem do OD2 e do Qualidade de Vida, e o tema só pintava os cartões do
+  Ekhoria. Agora a mensagem segue o papel do livro, o nome vai em Cinzel, o
+  cartão de ataque do Qualidade de Vida ganha a barra escura com fio de ouro,
+  os dados ficam nas caixas do livro e Sucesso/Acerto e Falha/Erro usam as
+  cores do tema, no claro e no escuro.
 
 ## [0.18.0] — 2026-12-31
 

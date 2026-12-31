@@ -20,7 +20,8 @@
    Alcance: fichas do OD2 (com a opção de tema das fichas ligada), e só as
    janelas com conteúdo DO MÓDULO — journal, compêndio e item que vieram dos
    packs do Ekhoria (ekhoria.js marca com `ekhoria-janela`) —, os cartões de
-   habilidade no chat (.ekhoria-card) e os diálogos do módulo
+   habilidade e todas as mensagens do chat (como no tema do Space Dragon) e
+   os diálogos do módulo
    (.ekhoria-dialogo). Um journal escrito no mundo continua como o Foundry
    desenha.
 
@@ -54,7 +55,7 @@ body.ekhoria-tema-completo {
   --ekh-texto-claro: #f2e6cc;
 }
 
-body.ekhoria-tema-completo :is(.ekhoria-janela, .ekhoria-card, .ekhoria-dialogo) {
+body.ekhoria-tema-completo :is(.ekhoria-janela, .ekhoria-card, .ekhoria-dialogo, .chat-message) {
   --ekt-fundo: #f4f0e6;        /* papel                                */
   --ekt-papel: #fffdf8;
   --ekt-painel: #f2efe6;       /* caixa do livro (BOX_BG)              */
@@ -78,7 +79,7 @@ body.ekhoria-tema-completo :is(.ekhoria-janela, .ekhoria-card, .ekhoria-dialogo)
    <body>. A regra clara vem depois da escura: com a mesma especificidade, a
    classe mais próxima da janela vence. */
 
-body.ekhoria-tema-completo :is(.theme-dark .ekhoria-janela, .ekhoria-janela.theme-dark, .theme-dark .ekhoria-card, .theme-dark .ekhoria-dialogo, .ekhoria-dialogo.theme-dark) {
+body.ekhoria-tema-completo :is(.theme-dark .ekhoria-janela, .ekhoria-janela.theme-dark, .theme-dark .ekhoria-card, .theme-dark .ekhoria-dialogo, .ekhoria-dialogo.theme-dark, .theme-dark .chat-message) {
   --ekt-fundo: #121010;
   --ekt-papel: #1c1716;
   --ekt-painel: #2a2321;
@@ -97,7 +98,7 @@ body.ekhoria-tema-completo :is(.theme-dark .ekhoria-janela, .ekhoria-janela.them
   --ekt-falha: #f08a7a;
 }
 
-body.ekhoria-tema-completo :is(.theme-light .ekhoria-janela, .ekhoria-janela.theme-light, .theme-light .ekhoria-card, .theme-light .ekhoria-dialogo, .ekhoria-dialogo.theme-light) {
+body.ekhoria-tema-completo :is(.theme-light .ekhoria-janela, .ekhoria-janela.theme-light, .theme-light .ekhoria-card, .theme-light .ekhoria-dialogo, .ekhoria-dialogo.theme-light, .theme-light .chat-message) {
   --ekt-fundo: #f4f0e6;
   --ekt-papel: #fffdf8;
   --ekt-painel: #f2efe6;
@@ -563,4 +564,124 @@ body.ekhoria-tema-completo .ekhoria-dialogo .window-title {
 
 body.ekhoria-tema-completo .ekhoria-dialogo .window-content {
   font-family: var(--ekt-texto-fonte);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+ * O chat inteiro (0.18.1)
+ * Na mesa, quase tudo no chat vem do OD2 (rolagens, nocaute, magias) e do
+ * Qualidade de Vida (o cartão de ataque .od2ca-card); os cartões do Ekhoria
+ * são a minoria. Com o tema só neles, o chat parecia intocado. Como no tema
+ * do Space Dragon, a mensagem inteira segue a paleta: papel, Alegreya, nome
+ * em Cinzel, títulos na barra do livro, Sucesso/Acerto e Falha/Erro nas
+ * cores do tema. O chat segue o esquema da interface (theme-dark no <body>).
+ * ══════════════════════════════════════════════════════════════════════════ */
+
+body.ekhoria-tema-completo .chat-message {
+  background: var(--ekt-papel);
+  color: var(--ekt-texto);
+  border: 1px solid var(--ekt-borda);
+  border-top: 2px solid var(--ekt-ouro);
+  font-family: var(--ekt-texto-fonte);
+}
+
+body.ekhoria-tema-completo .chat-message .message-header :is(.message-timestamp, .flavor-text, .whisper-to, a) {
+  color: var(--ekt-suave);
+}
+
+body.ekhoria-tema-completo .chat-message .message-header .message-sender {
+  color: var(--ekt-texto);
+  font-family: var(--ekt-titulo-fonte);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* Títulos das rolagens do OD2 ("Dano com Maça", "Chance de nocaute") e das
+   magias: Cinzel no sangue. */
+body.ekhoria-tema-completo .chat-message :is(.flavor-text .title, .spell .title) {
+  color: var(--ekt-titulo);
+  font-family: var(--ekt-titulo-fonte);
+  font-weight: 700;
+}
+
+body.ekhoria-tema-completo .chat-message :is(.flavor-text .title, .spell .title) strong {
+  color: inherit;
+}
+
+body.ekhoria-tema-completo .chat-message .result {
+  color: var(--ekt-texto);
+}
+
+body.ekhoria-tema-completo .chat-message :is(.success, .sucesso, .od2ca-hit) {
+  color: var(--ekt-ok);
+}
+
+body.ekhoria-tema-completo .chat-message :is(.failure, .falha, .od2ca-miss) {
+  color: var(--ekt-falha);
+}
+
+/* Cartão de ataque do Qualidade de Vida: o título vira a barra do livro. */
+body.ekhoria-tema-completo .chat-message .od2ca-card .od2ca-title {
+  background: var(--ekt-barra);
+  color: var(--ekt-barra-texto);
+  border-bottom: 2px solid var(--ekt-ouro);
+  font-family: var(--ekt-titulo-fonte);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 3px 8px;
+  margin-bottom: 4px;
+}
+
+body.ekhoria-tema-completo .chat-message .od2ca-card .od2ca-title strong {
+  color: var(--ekt-barra-texto);
+}
+
+body.ekhoria-tema-completo .chat-message .od2ca-card dl {
+  border-top: 1px solid var(--ekt-ouro);
+  padding-top: 4px;
+}
+
+body.ekhoria-tema-completo .chat-message .od2ca-card dt {
+  color: var(--ekt-suave);
+  font-variant-caps: small-caps;
+  letter-spacing: 0.04em;
+  text-shadow: none;
+}
+
+body.ekhoria-tema-completo .chat-message .od2ca-card dd {
+  color: var(--ekt-texto);
+  font-weight: 700;
+}
+
+/* Dados: fórmula e total nas caixas do livro, total em Cinzel. */
+body.ekhoria-tema-completo .chat-message :is(.dice-formula, .dice-roll .dice-total) {
+  background: var(--ekt-painel);
+  color: var(--ekt-texto);
+  border: 1px solid var(--ekt-ouro);
+  box-shadow: none;
+}
+
+body.ekhoria-tema-completo .chat-message .dice-roll .dice-total {
+  font-family: var(--ekt-titulo-fonte);
+  font-weight: 700;
+}
+
+body.ekhoria-tema-completo .chat-message .dice-tooltip :is(.part-formula, .part-total) {
+  color: var(--ekt-texto);
+}
+
+body.ekhoria-tema-completo .chat-message button {
+  background: var(--ekt-painel);
+  color: var(--ekt-texto);
+  border: 1px solid var(--ekt-ouro);
+  font-family: var(--ekt-titulo-fonte);
+}
+
+/* O cartão do Ekhoria já é um papel dentro da mensagem: sem moldura dupla. */
+body.ekhoria-tema-completo .chat-message .ekhoria-card {
+  border: none;
+  padding: 0 0 4px;
+}
+
+body.ekhoria-tema-completo .chat-message .ekhoria-card h3 {
+  margin: 0 0 6px;
 }
