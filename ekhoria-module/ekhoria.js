@@ -16,9 +16,10 @@ function aplicarTema(ligado) {
   document.body.classList.toggle(CLASSE_TEMA, !!ligado);
 }
 
-// Tema completo (tema.css): journals, compêndios, itens e cartões do chat.
-// Opção separada da do tema das fichas, e desligada por padrão, enquanto está
-// em teste: ligar ou desligar não exige recarregar.
+// "Tema Livro" (tema.css): a identidade dos livros nas fichas, journals,
+// compêndios, itens e cartões do chat. Opção separada da do tema das fichas, e
+// desligada por padrão, enquanto está em teste: ligar ou desligar não exige
+// recarregar.
 const CLASSE_TEMA_COMPLETO = "ekhoria-tema-completo";
 function aplicarTemaCompleto(ligado) {
   document.body.classList.toggle(CLASSE_TEMA_COMPLETO, !!ligado);
@@ -63,12 +64,14 @@ Hooks.once("init", () => {
   });
 
   game.settings.register(ID_MODULO, "temaCompleto", {
-    name: "Tema Ekhoria nos journals, compêndios e chat (em teste)",
+    name: "Tema Livro de Ekhoria (em teste)",
     hint:
-      "Leva a paleta do cenário ao Livro de Lore e aos outros journals do " +
-      "módulo, às janelas dos compêndios do Ekhoria, às fichas de item vindas " +
-      "deles e aos cartões de habilidade no chat. Segue o modo claro ou escuro " +
-      "do Foundry. Journals e itens criados no mundo não mudam.",
+      "O visual dos livros do Ekhoria (Cinzel e Alegreya, sangue e ouro, as " +
+      "três luas) nas fichas, no Livro de Lore e nos outros journals do módulo, " +
+      "nas janelas dos compêndios do Ekhoria e nos cartões de habilidade no " +
+      "chat. Journals e cartões seguem o modo claro ou escuro do Foundry. " +
+      "Journals e itens criados no mundo não mudam. Desligado, as fichas " +
+      "voltam ao tema carmim.",
     scope: "world",
     config: true,
     type: Boolean,

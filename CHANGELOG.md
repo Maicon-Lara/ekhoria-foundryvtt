@@ -4,6 +4,31 @@ Todas as mudanças relevantes deste módulo são documentadas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e o versionamento segue o [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.18.0] — 2026-12-31
+
+O tema completo vira o **Tema Livro**: a identidade dos livros impressos do
+Ekhoria no Foundry, na mesma ideia do tema "ficha impressa" do Space Dragon.
+Continua atrás da opção em teste; desligada, tudo volta ao carmim.
+
+### Adicionado
+- **Fontes dos livros** no módulo: Cinzel nos títulos e Alegreya no texto
+  (SIL Open Font License 1.1, `fonts/OFL.txt`).
+- **Fichas do OD2** no tema: paleta Sangue e Ouro (barras quase pretas com fio
+  de ouro velho, títulos em sangue profundo), versalete nos rótulos e Cinzel nas
+  barras e siglas dos atributos. Vale com a opção de tema das fichas ligada.
+- **As três luas** (Vael, a dourada; Sorn, a negra; Ithara, a branca), a marca
+  do rodapé do livro, sob o título dos capítulos, nos separadores e no título
+  dos cartões do chat.
+
+### Alterado
+- A opção passa a se chamar **Tema Livro de Ekhoria (em teste)**. A chave é a
+  mesma: quem já tinha ligado continua com ela ligada.
+- Paleta trocada pela "livros" do `build_docx.py` do cofre (Sangue e Ouro):
+  H1 em sangue, H2 em teal escuro, H3 em ouro velho, tabelas com réguas de
+  ouro e cabeçalho escuro, caixas creme. Toda cor está em variáveis, para
+  trocar a paleta sem mexer nas regras quando a identidade dos livros fechar.
+- Cartões do chat: o título vira a barra escura do livro, com as luas.
+
 ## [0.17.0] — 2026-12-31
 
 ### Adicionado

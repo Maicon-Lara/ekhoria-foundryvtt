@@ -110,12 +110,14 @@ opção **Tema Ekhoria nas fichas** está ligada — `ekhoria.js` poe a classe
 `ekhoria-tema` no `<body>`. Todas as cores vivem no bloco `:root` de
 `ekhoria.css`: para mudar o tema, edite só ali.
 
-A opção **Tema Ekhoria nos journals, compêndios e chat** (em teste, desligada
-por padrão) estende a paleta ao Livro de Lore e aos outros journals do módulo,
-às janelas dos compêndios do Ekhoria, às fichas de item vindas deles e aos
-cartões do chat, nos modos claro e escuro. Ela só pinta janelas marcadas com
-`ekhoria-janela`, que `ekhoria.js` põe no que veio dos packs do módulo. As cores
-ficam nas variáveis `--ekt-*` de `tema.css`.
+A opção **Tema Livro de Ekhoria** (em teste, desligada por padrão) aplica a
+identidade dos livros impressos: Cinzel e Alegreya (`fonts/`, OFL 1.1), paleta
+Sangue e Ouro e as três luas como marca. Vale nas fichas, no Livro de Lore e nos
+outros journals do módulo, nas janelas dos compêndios do Ekhoria e nos cartões
+do chat; journals e cartões seguem o modo claro ou escuro do Foundry. Só pinta
+janelas marcadas com `ekhoria-janela`, que `ekhoria.js` põe no que veio dos
+packs do módulo. Estrutura e paleta são separadas: as cores ficam nos blocos de
+variáveis `--ekt-*` e `--ekh-*` no topo de `tema.css`.
 
 As capas dos compendios sao geradas:
 
