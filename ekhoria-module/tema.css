@@ -720,9 +720,16 @@ body.ekhoria-tema-completo .chat-message .ekt-cc-item img {
   object-fit: contain;
 }
 
-body.ekhoria-tema-completo.theme-dark .chat-message .ekt-cc-item img[src$=".svg"] {
-  filter: invert(1) hue-rotate(180deg);
-  background: transparent;
+/* Fundo do ícone da arma. Os ícones padrão do Foundry (.svg) são
+   silhuetas brancas: vão sobre a barra escura do livro, nos dois modos. As
+   imagens de arte, no escuro, vão sobre o pergaminho, para os traços
+   escuros não sumirem. */
+body.ekhoria-tema-completo .chat-message .ekt-cc-item img[src$=".svg"] {
+  background: var(--ekt-barra);
+  padding: 3px;
+}
+body.ekhoria-tema-completo.theme-dark .chat-message .ekt-cc-item img:not([src$=".svg"]) {
+  background: #e9e0cc;
 }
 
 body.ekhoria-tema-completo .chat-message .ekt-cc-nome {

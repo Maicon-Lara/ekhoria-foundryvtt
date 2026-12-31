@@ -13,6 +13,9 @@ e o versionamento segue o [SemVer](https://semver.org/lang/pt-BR/).
   o total grande numa caixa com Acerto/Erro na cor do tema, sem repetir
   "Ataque: Erro" no cabeçalho nem a linha do atacante. Só muda a exibição: a
   mensagem gravada continua a mesma para o QDV e o desfazer.
+  O ícone da arma ganha fundo que contrasta: os ícones padrão do Foundry
+  (silhuetas brancas) vão sobre a barra escura, e as artes, no escuro, sobre
+  o pergaminho.
 - Cartão de magia do OD2 com o título na barra do livro e Alcance/Duração em
   linha.
 
