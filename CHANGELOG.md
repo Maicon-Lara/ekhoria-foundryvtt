@@ -16,6 +16,10 @@ Continua atrás da opção em teste; desligada, tudo volta ao carmim.
 - **Fichas do OD2** no tema: paleta Sangue e Ouro (barras quase pretas com fio
   de ouro velho, títulos em sangue profundo), versalete nos rótulos e Cinzel nas
   barras e siglas dos atributos. Vale com a opção de tema das fichas ligada.
+- **Ficha escura:** com o Foundry no modo escuro, a ficha também escurece
+  (couro escuro, texto claro, acentos em sangue clareado e fios de ouro). O
+  OD2 marca a ficha sempre como clara, então a pista é o modo escuro da página,
+  como no Space Dragon. Conferido nas seis abas da ficha de personagem.
 - **As três luas** (Vael, a dourada; Sorn, a negra; Ithara, a branca), a marca
   do rodapé do livro, sob o título dos capítulos, nos separadores e no título
   dos cartões do chat.

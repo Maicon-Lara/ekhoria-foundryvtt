@@ -134,9 +134,98 @@ body.ekhoria-tema-completo {
  * Fichas do OD2 (personagem, ajudante, ameaça, item)
  * As cores vêm das --ekh-* acima, pelas regras de ekhoria.css; aqui entram a
  * tipografia e as marcas do livro. Vale com a opção de tema das fichas ligada.
- * A ficha do OD2 é ApplicationV1, que o Foundry pinta sempre como clara: ela
- * fica de papel também no modo escuro, como um livro aberto na mesa.
+ * Claro e escuro: a ficha do OD2 é ApplicationV1, que o Foundry 13 marca
+ * sempre como `theme-light`, mesmo com a interface escura. A pista do escuro
+ * é o <body> (`theme-dark`), como no tema do Space Dragon.
  * ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Ficha no escuro ──────────────────────────────────────────────────────
+ * Primeiro a paleta: redefinir as --ekh-* na ficha repinta todas as regras de
+ * ekhoria.css (barras, lateral, painéis, botões, acentos). Depois o que é do
+ * próprio OD2 e tem cor fixa clara: fundo das áreas, campos, linhas de lista,
+ * editores. Os acentos de ekhoria.css usam !important e continuam vencendo a
+ * cor de texto geral daqui. */
+body.ekhoria-tema-completo.ekhoria-tema.theme-dark .olddragon2e.sheet {
+  --ekh-barra: #2e2220;
+  --ekh-lateral: #171312;
+  --ekh-botao: #e08a7a;        /* acentos de texto: o sangue clareia */
+  --ekh-hover: #f0a898;
+  --ekh-selecionado: #c9a45e;
+  --ekh-fundo: #1c1716;
+  --ekh-painel: #2a2321;
+  --ekh-borda: #5a4a3c;
+  --ekh-texto: #ebe3d6;
+  --ekh-texto-claro: #f2e6cc;
+}
+
+body.ekhoria-tema-completo.ekhoria-tema.theme-dark .olddragon2e.sheet :is(.window-content, form, .sheet-container .body, .header, .main, .section, .tab) {
+  background-color: var(--ekh-fundo) !important;
+  color: var(--ekh-texto);
+}
+
+body.ekhoria-tema-completo.ekhoria-tema.theme-dark .olddragon2e.sheet .window-content :is(label, div, span, p, li, strong, em, td, th, h4, a.item) {
+  color: var(--ekh-texto);
+}
+
+body.ekhoria-tema-completo.ekhoria-tema.theme-dark .olddragon2e.sheet .window-content :is(input:not([type="checkbox"], [type="radio"]), select, textarea, .editor, .character-race, .character-class) {
+  background-color: var(--ekh-painel) !important;
+  color: var(--ekh-texto) !important;
+  border-color: var(--ekh-borda);
+}
+
+body.ekhoria-tema-completo.ekhoria-tema.theme-dark .olddragon2e.sheet .window-content input:disabled {
+  color: #c7bba8 !important;
+}
+
+body.ekhoria-tema-completo.ekhoria-tema.theme-dark .olddragon2e.sheet option {
+  background-color: var(--ekh-painel);
+  color: var(--ekh-texto);
+}
+
+/* A lista de habilidades da aba Classe tem fundo branco fixo no OD2. */
+body.ekhoria-tema-completo.ekhoria-tema.theme-dark .olddragon2e.sheet ol.item-list {
+  background-color: transparent !important;
+}
+
+/* Etiquetas de escola (A/D) têm cor própria: a letra fica com o contraste
+   do sistema, e não com a cor de texto do tema. */
+body.ekhoria-tema-completo.ekhoria-tema.theme-dark .olddragon2e.sheet .spell-school-tag.divine-tag {
+  color: #1a1a1a !important;
+}
+
+body.ekhoria-tema-completo.ekhoria-tema.theme-dark .olddragon2e.sheet .spell-school-tag.arcane-tag {
+  color: #ffffff !important;
+}
+
+body.ekhoria-tema-completo.ekhoria-tema.theme-dark .olddragon2e.sheet ol.item-list > li {
+  background-color: rgba(255, 255, 255, 0.04) !important;
+  border-bottom: 1px solid var(--ekh-borda);
+}
+
+body.ekhoria-tema-completo.ekhoria-tema.theme-dark .olddragon2e.sheet ol.item-list > li:nth-child(even) {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Botões: no escuro o acento (--ekh-botao) clareia para ser texto; como
+   fundo de botão ele deixaria texto claro sobre salmão. O botão fica no
+   sangue de verdade. */
+body.ekhoria-tema-completo.ekhoria-tema.theme-dark .olddragon2e.sheet button {
+  background-color: #5c1010 !important;
+  color: var(--ekh-texto-claro) !important;
+}
+
+body.ekhoria-tema-completo.ekhoria-tema.theme-dark .olddragon2e.sheet button:hover {
+  background-color: #7a1512 !important;
+}
+
+body.ekhoria-tema-completo.ekhoria-tema.theme-dark .olddragon2e.sheet hr {
+  border-color: var(--ekh-borda);
+}
+
+body.ekhoria-tema-completo.ekhoria-tema.theme-dark .olddragon2e.sheet :is(.border-button, a.editor-edit) {
+  background-color: var(--ekh-painel);
+  color: var(--ekh-texto) !important;
+}
 
 body.ekhoria-tema-completo.ekhoria-tema .olddragon2e.sheet .window-content {
   font-family: var(--ekt-texto-fonte);
