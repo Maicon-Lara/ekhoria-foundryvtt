@@ -4,6 +4,13 @@ Todas as mudanças relevantes deste módulo são documentadas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e o versionamento segue o [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.19.1] — 2026-12-31
+
+### Corrigido
+- Tema Livro: o chat ficava em papel claro mesmo com a interface escura (o
+  Foundry 13 marca a lista do chat como clara sempre). Com o tema, o chat
+  segue o esquema escolhido para a interface.
+
 ## [0.19.0] — 2026-12-31
 
 ### Adicionado

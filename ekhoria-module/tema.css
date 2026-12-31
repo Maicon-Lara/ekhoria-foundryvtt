@@ -619,6 +619,29 @@ body.ekhoria-tema-completo .chat-message :is(.failure, .falha, .od2ca-miss) {
   color: var(--ekt-falha);
 }
 
+/* O Foundry 13 marca a lista do chat como theme-light sempre, mesmo com a
+   interface escura (o balão é papel claro por padrão). Com o tema, o chat
+   segue o esquema escolhido para a interface: no escuro, papel escuro.
+   Vem depois do bloco claro, com a mesma especificidade, e por isso vence. */
+body.ekhoria-tema-completo.theme-dark .chat-message {
+  --ekt-fundo: #121010;
+  --ekt-papel: #1c1716;
+  --ekt-painel: #2a2321;
+  --ekt-zebra: #231d1b;
+  --ekt-borda: #4a3f38;
+  --ekt-texto: #ebe3d6;
+  --ekt-suave: #b3a796;
+  --ekt-titulo: #e08a7a;       /* o sangue clareia, senão some no escuro */
+  --ekt-subtitulo: #7fc0bc;
+  --ekt-terceiro: #d0b070;
+  --ekt-ouro: #c9a45e;
+  --ekt-link: #e8a090;
+  --ekt-barra: #3a1414;
+  --ekt-barra-texto: #f2e6cc;
+  --ekt-ok: #7fcf96;
+  --ekt-falha: #f08a7a;
+}
+
 /* Cartão de ataque do Qualidade de Vida: o título vira a barra do livro. */
 body.ekhoria-tema-completo .chat-message .od2ca-card .od2ca-title {
   background: var(--ekt-barra);
