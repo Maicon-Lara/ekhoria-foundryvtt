@@ -685,3 +685,170 @@ body.ekhoria-tema-completo .chat-message .ekhoria-card {
 body.ekhoria-tema-completo .chat-message .ekhoria-card h3 {
   margin: 0 0 6px;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+ * O cartão compacto do Qualidade de Vida (0.19.0)
+ * Trazido do Space Dragon e do Star Wars SD: cartao-compacto.js troca, só na
+ * exibição, o topo do cartão de ataque e de dano — a arma com a imagem, o
+ * alvo, a seção com o fio de ouro e o losango, a fórmula numa pílula e o
+ * total grande numa caixa com Acerto/Erro na cor do tema. O cabeçalho deixa
+ * de repetir "Ataque: Erro", que agora está na caixa.
+ * ══════════════════════════════════════════════════════════════════════════ */
+
+body.ekhoria-tema-completo .chat-message.ekt-cc-msg .message-header .flavor-text {
+  display: none;
+}
+
+body.ekhoria-tema-completo .chat-message .ekt-cc {
+  display: grid;
+  gap: 6px;
+}
+
+body.ekhoria-tema-completo .chat-message .ekt-cc-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+body.ekhoria-tema-completo .chat-message .ekt-cc-item img {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--ekt-ouro);
+  border-radius: 3px;
+  background: var(--ekt-painel);
+  object-fit: contain;
+}
+
+body.ekhoria-tema-completo.theme-dark .chat-message .ekt-cc-item img[src$=".svg"] {
+  filter: invert(1) hue-rotate(180deg);
+  background: transparent;
+}
+
+body.ekhoria-tema-completo .chat-message .ekt-cc-nome {
+  color: var(--ekt-titulo);
+  font-family: var(--ekt-titulo-fonte);
+  font-size: 1.3em;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+body.ekhoria-tema-completo .chat-message .ekt-cc-alvo {
+  color: var(--ekt-texto);
+}
+
+body.ekhoria-tema-completo .chat-message :is(.ekt-cc-alvo, .ekt-cc-extras) .ekt-cc-rotulo {
+  color: var(--ekt-suave);
+  font-variant-caps: small-caps;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+body.ekhoria-tema-completo .chat-message .ekt-cc-secao {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 2px;
+  color: var(--ekt-subtitulo);
+  font-family: var(--ekt-titulo-fonte);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+body.ekhoria-tema-completo .chat-message .ekt-cc-secao::before {
+  content: "";
+  flex: 0 0 7px;
+  height: 7px;
+  background: var(--ekt-ouro);
+  transform: rotate(45deg);
+}
+
+body.ekhoria-tema-completo .chat-message .ekt-cc-secao::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  background: var(--ekt-ouro);
+}
+
+body.ekhoria-tema-completo .chat-message .ekt-cc-formula {
+  justify-self: center;
+  padding: 1px 12px;
+  border: 1px solid var(--ekt-ouro);
+  border-radius: 999px;
+  background: var(--ekt-painel);
+  color: var(--ekt-texto);
+  font-weight: 700;
+}
+
+body.ekhoria-tema-completo .chat-message .ekt-cc-total {
+  --ekt-cc-cor: var(--ekt-ouro);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.6em;
+  border: 1px solid var(--ekt-cc-cor);
+  border-left: 6px solid var(--ekt-cc-cor);
+  border-radius: 3px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--ekt-cc-cor) 24%, var(--ekt-painel)), var(--ekt-painel) 65%);
+  color: var(--ekt-texto);
+}
+
+body.ekhoria-tema-completo .chat-message .ekt-cc-total.ekt-cc-acerto { --ekt-cc-cor: var(--ekt-ok); }
+body.ekhoria-tema-completo .chat-message .ekt-cc-total.ekt-cc-erro { --ekt-cc-cor: var(--ekt-falha); }
+
+body.ekhoria-tema-completo .chat-message .ekt-cc-valor {
+  font-family: var(--ekt-titulo-fonte);
+  font-size: 2.1em;
+  font-weight: 700;
+  line-height: 1;
+}
+
+body.ekhoria-tema-completo .chat-message .ekt-cc-res {
+  position: absolute;
+  right: 8px;
+  color: var(--ekt-cc-cor);
+  font-family: var(--ekt-titulo-fonte);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+body.ekhoria-tema-completo .chat-message .ekt-cc-extras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ekt-texto);
+  font-size: 0.9em;
+}
+
+body.ekhoria-tema-completo .chat-message .od2ca-card > button {
+  width: 100%;
+  margin: 2px 0 0;
+}
+
+/* O cartão de magia do OD2: título na barra do livro, campos em linha. */
+body.ekhoria-tema-completo .chat-message .spell > .title {
+  background: var(--ekt-barra);
+  color: var(--ekt-barra-texto);
+  border-bottom: 2px solid var(--ekt-ouro);
+  margin: 0 0 4px;
+  padding: 3px 8px;
+}
+
+body.ekhoria-tema-completo .chat-message .spell > .title a { color: inherit; }
+body.ekhoria-tema-completo .chat-message .spell > .italic { color: var(--ekt-suave); margin-bottom: 2px; }
+body.ekhoria-tema-completo .chat-message .spell > div:has(> label) {
+  display: inline-block;
+  margin: 0 8px 2px 0;
+}
+body.ekhoria-tema-completo .chat-message .spell > div > label { color: var(--ekt-suave); }
+body.ekhoria-tema-completo .chat-message .spell > .spell-description {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid var(--ekt-ouro);
+}

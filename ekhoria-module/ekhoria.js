@@ -8,6 +8,7 @@
 // ─────────────────────────────────────────────
 
 import { habilidadesApi } from "./habilidades.js";
+import { ligarCartaoCompacto, redesenharChat } from "./cartao-compacto.js";
 
 const ID_MODULO = "ekhoria";
 const CLASSE_TEMA = "ekhoria-tema";
@@ -23,6 +24,9 @@ function aplicarTema(ligado) {
 const CLASSE_TEMA_COMPLETO = "ekhoria-tema-completo";
 function aplicarTemaCompleto(ligado) {
   document.body.classList.toggle(CLASSE_TEMA_COMPLETO, !!ligado);
+  // O cartão compacto do QDV é montado ao desenhar a mensagem: o chat que já
+  // está na tela é redesenhado ao ligar ou desligar o tema.
+  redesenharChat();
 }
 
 Hooks.once("init", () => {
@@ -194,6 +198,7 @@ Hooks.once("ready", () => {
   for (const [nome, tarefa] of [
     ["tema", () => aplicarTema(game.settings.get(ID_MODULO, "tema"))],
     ["tema completo", () => aplicarTemaCompleto(game.settings.get(ID_MODULO, "temaCompleto"))],
+    ["cartão compacto", () => { ligarCartaoCompacto(); redesenharChat(); }],
     ["pontos de talento", corrigirPontosDeTalento],
     ["migração de talentos", migrarChaveArmadilhas],
     ["nomes do cenário", carregarNomesEkhoria],

@@ -4,6 +4,18 @@ Todas as mudanças relevantes deste módulo são documentadas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e o versionamento segue o [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.19.0] — 2026-12-31
+
+### Adicionado
+- **Cartão compacto do Qualidade de Vida**, como no Space Dragon e no Star
+  Wars SD (com o Tema Livro ligado): o cartão de ataque e de dano mostra a
+  arma com a imagem, o alvo, a seção com fio de ouro, a fórmula numa pílula e
+  o total grande numa caixa com Acerto/Erro na cor do tema, sem repetir
+  "Ataque: Erro" no cabeçalho nem a linha do atacante. Só muda a exibição: a
+  mensagem gravada continua a mesma para o QDV e o desfazer.
+- Cartão de magia do OD2 com o título na barra do livro e Alcance/Duração em
+  linha.
+
 ## [0.18.1] — 2026-12-31
 
 ### Corrigido
