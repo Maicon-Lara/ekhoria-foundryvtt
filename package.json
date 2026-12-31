@@ -10,6 +10,7 @@
     "validar": "node tools/validar.mjs",
     "importar-campanha": "node tools/importar-campanha.mjs",
     "importar-lore": "node tools/importar-lore.mjs",
+    "importar-worldbuilding": "node tools/importar-worldbuilding.mjs",
     "sincronizar-bestiario": "node tools/sincronizar-bestiario.mjs"
   },
   "author": "Maicon Lara",

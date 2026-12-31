@@ -44,8 +44,8 @@ Hooks.once("init", () => {
   game.settings.register(ID_MODULO, "tema", {
     name: "Tema Ekhoria nas fichas",
     hint:
-      "Repinta as fichas do Old Dragon 2 com a paleta do cenário: prata-azulada " +
-      "de Arcanita, com o dourado da Centelha Solar no que está selecionado. " +
+      "Repinta as fichas do Old Dragon 2 com a paleta do cenário: carmim sobre " +
+      "pergaminho, com o dourado da Centelha Solar no que está selecionado. " +
       "Desligue para manter a aparência original do sistema.",
     scope: "world",
     config: true,

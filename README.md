@@ -104,9 +104,9 @@ da Old Dragon Editora. Old Dragon é marca de seus respectivos detentores.
 
 ## Aparencia
 
-O modulo repinta as fichas do OD2 com a paleta do cenario (prata-azulada de
-Arcanita, dourado da Centelha Solar no que esta selecionado), mas so quando a
-opcao **Tema Ekhoria nas fichas** esta ligada — `ekhoria.js` poe a classe
+O módulo repinta as fichas do OD2 com a paleta do cenário (carmim sobre
+pergaminho, dourado da Centelha Solar no que está selecionado), mas só quando a
+opção **Tema Ekhoria nas fichas** está ligada — `ekhoria.js` poe a classe
 `ekhoria-tema` no `<body>`. Todas as cores vivem no bloco `:root` de
 `ekhoria.css`: para mudar o tema, edite so ali.
 
