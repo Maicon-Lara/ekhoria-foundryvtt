@@ -134,7 +134,8 @@
     "ekhoria.js"
   ],
   "styles": [
-    "ekhoria.css"
+    "ekhoria.css",
+    "tema.css"
   ],
   "languages": [
     {

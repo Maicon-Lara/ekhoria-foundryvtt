@@ -61,11 +61,13 @@ body.ekhoria-tema .dialog .window-content h2 {
   margin-bottom: 8px;
 }
 
-.dialog .window-content ul {
+/* Só nos diálogos do módulo: sem a classe, a regra mexia no espaçamento das
+   listas de qualquer diálogo do mundo. */
+.ekhoria-dialogo .window-content ul {
   padding-left: 16px;
 }
 
-.dialog .window-content ul li {
+.ekhoria-dialogo .window-content ul li {
   margin-bottom: 6px;
   line-height: 1.5;
 }
@@ -215,5 +217,11 @@ body.ekhoria-tema .olddragon2e.sheet button:hover {
 .ekhoria-card .ekhoria-resultado { font-weight: bold; text-align: center; }
 .ekhoria-card .ok { color: #2f6b2f; }
 .ekhoria-card .falha { color: var(--ekh-barra); }
+
+/* Chat escuro: o carmim #781818 sobre o fundo escuro do cartão ficava quase
+   ilegível (contraste ~1,6:1). Vale com ou sem o tema: é legibilidade. */
+.theme-dark .ekhoria-card h3 { color: #e0a24a; border-bottom-color: #9c3a32; }
+.theme-dark .ekhoria-card .falha { color: #e88a7e; }
+.theme-dark .ekhoria-card .ok { color: #7dbb6e; }
 .ekhoria-card table.ekhoria-alvos { width: 100%; font-size: 0.9em; margin-top: 4px; }
 .ekhoria-card table.ekhoria-alvos td { padding: 2px 4px; vertical-align: top; }

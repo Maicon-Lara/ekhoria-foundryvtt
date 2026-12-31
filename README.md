@@ -108,7 +108,14 @@ O módulo repinta as fichas do OD2 com a paleta do cenário (carmim sobre
 pergaminho, dourado da Centelha Solar no que está selecionado), mas só quando a
 opção **Tema Ekhoria nas fichas** está ligada — `ekhoria.js` poe a classe
 `ekhoria-tema` no `<body>`. Todas as cores vivem no bloco `:root` de
-`ekhoria.css`: para mudar o tema, edite so ali.
+`ekhoria.css`: para mudar o tema, edite só ali.
+
+A opção **Tema Ekhoria nos journals, compêndios e chat** (em teste, desligada
+por padrão) estende a paleta ao Livro de Lore e aos outros journals do módulo,
+às janelas dos compêndios do Ekhoria, às fichas de item vindas deles e aos
+cartões do chat, nos modos claro e escuro. Ela só pinta janelas marcadas com
+`ekhoria-janela`, que `ekhoria.js` põe no que veio dos packs do módulo. As cores
+ficam nas variáveis `--ekt-*` de `tema.css`.
 
 As capas dos compendios sao geradas:
 

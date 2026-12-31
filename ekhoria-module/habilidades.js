@@ -686,6 +686,7 @@ async function formulario(titulo, html, rotuloOk = "Usar") {
   if (V2) {
     return V2.prompt({
       window: { title: titulo },
+      classes: ["ekhoria-dialogo"],
       content: html,
       ok: { label: rotuloOk, callback: (_ev, botao) => ler(botao.form) },
       rejectClose: false,
@@ -697,7 +698,7 @@ async function formulario(titulo, html, rotuloOk = "Usar") {
     buttons: { ok: { label: rotuloOk, callback: (h) => resolve(ler((h[0] ?? h).querySelector("form"))) } },
     default: "ok",
     close: () => resolve(null),
-  }).render(true));
+  }, { classes: ["dialog", "ekhoria-dialogo"] }).render(true));
 }
 
 async function escolher(titulo, intro, opcoes) {

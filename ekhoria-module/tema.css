@@ -1,0 +1,251 @@
+/* ================================================
+   Ekhoria — Tema completo (journals, compêndios, chat)
+
+   Liga com a opção "Tema Ekhoria nos journals, compêndios e chat", que põe
+   `ekhoria-tema-completo` no <body>. Desligada, nada aqui se aplica.
+
+   Só pinta janelas que mostram conteúdo DO MÓDULO: ekhoria.js marca com
+   `ekhoria-janela` o journal, o item e a janela de compêndio que vieram dos
+   packs do Ekhoria (ou foram importados deles). Um journal que o Mestre
+   escreveu no mundo continua como o Foundry desenha.
+
+   Claro e escuro: as cores moram em variáveis --ekt-*, redefinidas conforme o
+   esquema da janela. O Foundry 13 marca o esquema com `theme-dark` /
+   `theme-light` na própria janela (ou no <body>, para a interface). A regra
+   clara vem DEPOIS da escura de propósito: quando o <body> é escuro e a
+   janela força o claro (a ficha de item do OD2 faz isso), a classe mais
+   próxima tem de vencer, e com a mesma especificidade vence a última.
+   ================================================ */
+
+body.ekhoria-tema-completo :is(.ekhoria-janela, .ekhoria-card) {
+  --ekt-fundo: #f3ecdb;        /* pergaminho                           */
+  --ekt-painel: #e6d9b8;       /* caixas, citações, linhas pares       */
+  --ekt-borda: #c0a878;
+  --ekt-texto: #2b2118;        /* tinta                                */
+  --ekt-suave: #5c4a38;        /* legendas, texto secundário           */
+  --ekt-titulo: #781818;       /* carmim dos brasões                   */
+  --ekt-subtitulo: #600000;
+  --ekt-ouro: #a8841c;         /* fio da Centelha (escurecido p/ papel) */
+  --ekt-link: #93302c;
+  --ekt-barra: #781818;        /* cabeçalho de tabela, pasta           */
+  --ekt-barra-texto: #f5ecd8;
+  --ekt-ok: #2f6b2f;
+  --ekt-falha: #a3261d;
+}
+
+body.ekhoria-tema-completo :is(.theme-dark .ekhoria-janela, .ekhoria-janela.theme-dark, .theme-dark .ekhoria-card) {
+  --ekt-fundo: #1c1411;        /* couro escuro                         */
+  --ekt-painel: #2a1e19;
+  --ekt-borda: #5a4632;
+  --ekt-texto: #e8dcc4;
+  --ekt-suave: #b5a58b;
+  --ekt-titulo: #e0a24a;       /* dourado: carmim some no escuro       */
+  --ekt-subtitulo: #d9675c;
+  --ekt-ouro: #c9a227;
+  --ekt-link: #e88a7e;
+  --ekt-barra: #5e1515;
+  --ekt-barra-texto: #f5ecd8;
+  --ekt-ok: #7dbb6e;
+  --ekt-falha: #e88a7e;
+}
+
+body.ekhoria-tema-completo :is(.theme-light .ekhoria-janela, .ekhoria-janela.theme-light, .theme-light .ekhoria-card) {
+  --ekt-fundo: #f3ecdb;
+  --ekt-painel: #e6d9b8;
+  --ekt-borda: #c0a878;
+  --ekt-texto: #2b2118;
+  --ekt-suave: #5c4a38;
+  --ekt-titulo: #781818;
+  --ekt-subtitulo: #600000;
+  --ekt-ouro: #a8841c;
+  --ekt-link: #93302c;
+  --ekt-barra: #781818;
+  --ekt-barra-texto: #f5ecd8;
+  --ekt-ok: #2f6b2f;
+  --ekt-falha: #a3261d;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+ * Journals (Livro de Lore, Worldbuilding, Referência do Mestre, campanha)
+ * ══════════════════════════════════════════════════════════════════════════ */
+
+body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .journal-entry-content,
+body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .journal-entry-pages {
+  background: var(--ekt-fundo);
+  color: var(--ekt-texto);
+}
+
+body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .journal-page-content {
+  color: var(--ekt-texto);
+  line-height: 1.55;
+}
+
+/* Título do capítulo: carmim (dourado no escuro) com o fio da Centelha. */
+body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .journal-page-header h1,
+body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .journal-header input.title {
+  color: var(--ekt-titulo);
+}
+
+body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .journal-page-header {
+  border-bottom: 2px solid var(--ekt-ouro);
+  margin-bottom: 0.75rem;
+}
+
+body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .journal-page-content :is(h2, h3) {
+  color: var(--ekt-titulo);
+  border-bottom: 1px solid var(--ekt-borda);
+  padding-bottom: 2px;
+}
+
+body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .journal-page-content :is(h4, h5, h6) {
+  color: var(--ekt-subtitulo);
+  border-bottom: none;
+}
+
+body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .journal-page-content strong {
+  color: inherit;
+}
+
+body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .journal-page-content hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--ekt-ouro), transparent);
+  margin: 1rem 0;
+}
+
+/* Citações: as notas de "O que é isto" e as falas do livro. */
+body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .journal-page-content blockquote {
+  background: var(--ekt-painel);
+  color: var(--ekt-texto);
+  border: none;
+  border-left: 3px solid var(--ekt-titulo);
+  border-radius: 0 4px 4px 0;
+  margin: 0.75rem 0;
+  padding: 0.4rem 0.8rem;
+  font-style: normal;
+}
+
+/* Tabelas: cabeçalho na barra carmim, linhas alternadas no painel. */
+body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .journal-page-content table {
+  border: 1px solid var(--ekt-borda);
+  border-collapse: collapse;
+  background: transparent;
+}
+
+body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .journal-page-content thead,
+body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .journal-page-content th {
+  background: var(--ekt-barra);
+  color: var(--ekt-barra-texto);
+  text-shadow: none;
+}
+
+body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .journal-page-content :is(th, td) {
+  border: 1px solid var(--ekt-borda);
+  padding: 3px 6px;
+  color: inherit;
+}
+
+body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .journal-page-content th {
+  color: var(--ekt-barra-texto);
+}
+
+body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .journal-page-content tbody tr:nth-child(even) {
+  background: var(--ekt-painel);
+}
+
+body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .journal-page-content a.content-link {
+  color: var(--ekt-link);
+  background: transparent;
+  border: none;
+  border-bottom: 1px dotted var(--ekt-link);
+  border-radius: 0;
+  padding: 0;
+}
+
+body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .journal-page-content a.content-link i {
+  display: none;
+}
+
+/* Sumário lateral: página ativa marcada pelo fio da Centelha. */
+body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .journal-sidebar .toc li.page.active > .page-heading {
+  box-shadow: inset 3px 0 0 var(--ekt-ouro);
+}
+
+body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .journal-sidebar .toc li.page.active .page-title {
+  color: var(--ekt-ouro);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+ * Janelas de compêndio do Ekhoria
+ * ══════════════════════════════════════════════════════════════════════════ */
+
+body.ekhoria-tema-completo .compendium-directory.ekhoria-janela .header-banner {
+  border-bottom: 2px solid var(--ekt-ouro);
+}
+
+body.ekhoria-tema-completo .compendium-directory.ekhoria-janela .folder > .folder-header {
+  background: var(--ekt-barra);
+  color: var(--ekt-barra-texto);
+  border-color: var(--ekt-borda);
+}
+
+body.ekhoria-tema-completo .compendium-directory.ekhoria-janela .directory-item.entry:hover {
+  box-shadow: inset 3px 0 0 var(--ekt-ouro);
+}
+
+body.ekhoria-tema-completo .compendium-directory.ekhoria-janela .directory-item.entry .entry-name:hover {
+  color: var(--ekt-titulo);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+ * Fichas de item vindas do Ekhoria
+ * O tema das fichas (ekhoria.css) já pinta barras e abas de todo item do OD2;
+ * aqui só o que identifica o item como do cenário.
+ * ══════════════════════════════════════════════════════════════════════════ */
+
+body.ekhoria-tema-completo .olddragon2e.sheet.item.ekhoria-janela .sheet-header {
+  border-bottom: 2px solid var(--ekt-ouro);
+  padding-bottom: 4px;
+}
+
+body.ekhoria-tema-completo .olddragon2e.sheet.item.ekhoria-janela .sheet-header h1 input {
+  color: var(--ekt-titulo);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+ * Cartões do chat (habilidades.js)
+ * ══════════════════════════════════════════════════════════════════════════ */
+
+body.ekhoria-tema-completo .ekhoria-card {
+  background: var(--ekt-fundo);
+  color: var(--ekt-texto);
+  border: 1px solid var(--ekt-borda);
+  border-top: 3px solid var(--ekt-barra);
+  border-radius: 4px;
+  padding: 4px 6px 6px;
+}
+
+body.ekhoria-tema-completo .ekhoria-card h3 {
+  /* O h3 do chat herda um tamanho de título de janela: o nome da
+     habilidade quebrava em duas linhas num cartão de 300 px. */
+  font-size: 1.15em;
+  line-height: 1.2;
+  color: var(--ekt-titulo);
+  border-bottom-color: var(--ekt-ouro);
+}
+
+body.ekhoria-tema-completo .ekhoria-card .ok { color: var(--ekt-ok); }
+body.ekhoria-tema-completo .ekhoria-card .falha { color: var(--ekt-falha); }
+body.ekhoria-tema-completo .ekhoria-card .ekhoria-custo { color: var(--ekt-suave); opacity: 1; }
+
+body.ekhoria-tema-completo .ekhoria-card table.ekhoria-alvos tr:nth-child(even) {
+  background: var(--ekt-painel);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+ * Diálogos do módulo (classe ekhoria-dialogo, posta em cada chamada)
+ * ══════════════════════════════════════════════════════════════════════════ */
+
+body.ekhoria-tema-completo .ekhoria-dialogo .window-header {
+  border-bottom: 2px solid var(--ekh-selecionado);
+}

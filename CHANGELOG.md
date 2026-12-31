@@ -4,6 +4,33 @@ Todas as mudanças relevantes deste módulo são documentadas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e o versionamento segue o [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.17.0] — 2026-12-31
+
+### Adicionado
+- **Tema completo (em teste):** opção nova do Mestre, *Tema Ekhoria nos journals,
+  compêndios e chat*, desligada por padrão. Leva a paleta do cenário ao Livro de
+  Lore e aos outros journals do módulo, às janelas dos compêndios do Ekhoria, às
+  fichas de item vindas deles e aos cartões de habilidade no chat, com versão
+  clara e escura que segue o esquema de cores do Foundry. Journals e itens
+  criados no mundo não mudam. As regras estão em `tema.css`.
+- `npm run importar-worldbuilding`: gera as páginas de Worldbuilding a partir do
+  cofre. O gerador não existia no repositório.
+
+### Alterado
+- Livro de Lore e Worldbuilding sincronizados com a revisão de texto do cofre
+  (16/12). Nenhuma regra mudou: Arsenal e Arquétipos só tiveram ajuste de redação.
+
+### Corrigido
+- O pacote levava os arquivos `LOCK` e `LOG` dos compêndios; o `LOCK` pode
+  aparecer na mesa como "lock already held" ao abrir um compêndio.
+- O `habilidades.js` sai versionado no pacote (`?v=`), para que o cache do
+  servidor não misture o arquivo velho com o `ekhoria.js` novo.
+- Cartões de habilidade no chat escuro: o título em carmim ficava quase
+  ilegível. Agora fica em dourado no modo escuro, com o tema ligado ou não.
+- As regras de lista dos diálogos valiam para todo diálogo do mundo; agora só
+  para os do módulo (classe `ekhoria-dialogo`).
+- A descrição da opção de tema e o README falavam da paleta azul antiga.
+
 ## [0.16.1] — 2026-12-05
 
 ### Corrigido

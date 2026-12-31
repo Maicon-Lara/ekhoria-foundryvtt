@@ -16,6 +16,14 @@ function aplicarTema(ligado) {
   document.body.classList.toggle(CLASSE_TEMA, !!ligado);
 }
 
+// Tema completo (tema.css): journals, compêndios, itens e cartões do chat.
+// Opção separada da do tema das fichas, e desligada por padrão, enquanto está
+// em teste: ligar ou desligar não exige recarregar.
+const CLASSE_TEMA_COMPLETO = "ekhoria-tema-completo";
+function aplicarTemaCompleto(ligado) {
+  document.body.classList.toggle(CLASSE_TEMA_COMPLETO, !!ligado);
+}
+
 Hooks.once("init", () => {
   console.log("Ekhoria | Módulo inicializado.");
 
@@ -52,6 +60,20 @@ Hooks.once("init", () => {
     type: Boolean,
     default: true,
     onChange: aplicarTema, // sem recarregar: a classe sai e o sistema volta
+  });
+
+  game.settings.register(ID_MODULO, "temaCompleto", {
+    name: "Tema Ekhoria nos journals, compêndios e chat (em teste)",
+    hint:
+      "Leva a paleta do cenário ao Livro de Lore e aos outros journals do " +
+      "módulo, às janelas dos compêndios do Ekhoria, às fichas de item vindas " +
+      "deles e aos cartões de habilidade no chat. Segue o modo claro ou escuro " +
+      "do Foundry. Journals e itens criados no mundo não mudam.",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: false,
+    onChange: aplicarTemaCompleto,
   });
 });
 
@@ -168,6 +190,7 @@ Hooks.once("ready", () => {
   // sem nenhuma pista de por quê.
   for (const [nome, tarefa] of [
     ["tema", () => aplicarTema(game.settings.get(ID_MODULO, "tema"))],
+    ["tema completo", () => aplicarTemaCompleto(game.settings.get(ID_MODULO, "temaCompleto"))],
     ["pontos de talento", corrigirPontosDeTalento],
     ["migração de talentos", migrarChaveArmadilhas],
     ["nomes do cenário", carregarNomesEkhoria],
@@ -454,6 +477,7 @@ async function contratarDialogo() {
   if (V2) {
     return V2.prompt({
       window: { title: "Contratar" },
+      classes: ["ekhoria-dialogo"],
       content: corpo,
       ok: {
         label: "Contratar",
@@ -471,7 +495,7 @@ async function contratarDialogo() {
       },
     },
     default: "ok",
-  }).render(true);
+  }, { classes: ["dialog", "ekhoria-dialogo"] }).render(true);
 }
 
 // ─────────────────────────────────────────────
@@ -560,4 +584,42 @@ const colocarSelo = (sheet, html) => {
 
 for (const gancho of ["renderOD2CharacterSheet", "renderActorSheet"]) {
   Hooks.on(gancho, colocarSelo);
+}
+
+// ─────────────────────────────────────────────
+//  JANELAS COM CONTEÚDO DO EKHORIA (tema.css)
+// ─────────────────────────────────────────────
+//
+// O tema completo só pinta o que veio dos packs do módulo. A marca é uma
+// classe na janela, posta a cada render: um journal do mundo nunca a recebe,
+// e um item importado do compêndio a carrega pela origem gravada nele.
+// A classe é posta sempre, com o tema ligado ou não; quem decide se ela pinta
+// alguma coisa é o `ekhoria-tema-completo` no <body>.
+const ORIGEM_EKHORIA = `Compendium.${ID_MODULO}.`;
+
+function documentoDoEkhoria(doc) {
+  if (!doc) return false;
+  if (doc.pack?.startsWith(`${ID_MODULO}.`)) return true;
+  const origem = doc._stats?.compendiumSource ?? doc.flags?.core?.sourceId;
+  return typeof origem === "string" && origem.startsWith(ORIGEM_EKHORIA);
+}
+
+function marcarJanela(app) {
+  // AppV2 (journal, compêndio): element é o HTMLElement. AppV1 (ficha de item
+  // do OD2): element é jQuery da janela inteira — o `html` do gancho pode ser
+  // só o miolo, por isso não serve.
+  const raiz = app?.element instanceof HTMLElement ? app.element : app?.element?.[0];
+  if (!raiz?.classList) return;
+  const doEkhoria = app.collection?.metadata?.packageName === ID_MODULO
+    || documentoDoEkhoria(app.document);
+  raiz.classList.toggle("ekhoria-janela", doEkhoria);
+}
+
+for (const gancho of [
+  "renderJournalEntrySheet",
+  "renderCompendium",
+  "renderItemSheet",
+  "renderOD2ItemSheet",
+]) {
+  Hooks.on(gancho, marcarJanela);
 }
