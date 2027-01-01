@@ -4,6 +4,14 @@ Todas as mudanças relevantes deste módulo são documentadas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e o versionamento segue o [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.22.0] — 2027-01-01
+
+### Mudado
+- **Livro de Lore e Expansões do Cenário** reimportados do cofre depois da
+  revisão de estilo dos livros: menos "não é X, é Y" encenado, frases de
+  efeito repetidas e travessões como conector. Nenhum número, regra, título
+  ou link mudou (conferido nota a nota).
+
 ## [0.21.0] — 2026-12-31
 
 ### Mudado
