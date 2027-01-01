@@ -18,9 +18,9 @@ function aplicarTema(ligado) {
 }
 
 // "Tema Livro" (tema.css): a identidade dos livros nas fichas, journals,
-// compêndios, itens e cartões do chat. Opção separada da do tema das fichas, e
-// desligada por padrão, enquanto está em teste: ligar ou desligar não exige
-// recarregar.
+// compêndios, itens e cartões do chat. Opção separada da do tema das fichas;
+// saiu do teste na 0.21.0 (a mesa aprovou), mas segue desligada por padrão em
+// mundos novos. Ligar ou desligar não exige recarregar.
 const CLASSE_TEMA_COMPLETO = "ekhoria-tema-completo";
 function aplicarTemaCompleto(ligado) {
   document.body.classList.toggle(CLASSE_TEMA_COMPLETO, !!ligado);
@@ -68,7 +68,7 @@ Hooks.once("init", () => {
   });
 
   game.settings.register(ID_MODULO, "temaCompleto", {
-    name: "Tema Livro de Ekhoria (em teste)",
+    name: "Tema Livro de Ekhoria",
     hint:
       "O visual dos livros do Ekhoria (Cinzel e Alegreya, sangue e ouro, as " +
       "três luas) nas fichas, no Livro de Lore e nos outros journals do módulo, " +

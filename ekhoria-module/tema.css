@@ -891,3 +891,54 @@ body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .ekhoria-arte img {
   border: 1px solid var(--ekt-ouro);
   box-shadow: 0 2px 8px rgb(0 0 0 / 0.25);
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+ * Letras maiores (0.21.0), como no Space Dragon (1.60/1.77)
+ * Medido no foundry01: as listas do OD2 (armas, magias, equipamento) usam
+ * `font-size: smaller` e saíam em 11,7 px; os rótulos miúdos ("M. FOR",
+ * "Classe") e as etiquetas de escola de magia, em 10 px. A Alegreya tem o
+ * olho baixo, então parece ainda menor que a fonte do Space Dragon no mesmo
+ * tamanho: os mínimos aqui ficam um ponto acima dos de lá. Linhas das listas
+ * a 14 px, cabeçalhos a 13 px (o ALCANCE, estreito, a 12 px), rótulos miúdos
+ * a 12 px; o texto do Livro de Lore e do chat, um pouco maior para leitura.
+ * ══════════════════════════════════════════════════════════════════════════ */
+
+body.ekhoria-tema-completo.ekhoria-tema .olddragon2e.sheet :is(.character-tab-attacks .attack, .character-tab-spells .spell, .character-tab-equipment :is(.weapon, .armor, .shield, .misc, .container, .vehicle), .monster-tab-attacks .attacks, .retainer-tab-attacks .attack, .retainer-tab-equipment :is(.weapon, .armor, .shield, .misc, .container, .vehicle)) ol li {
+  font-size: 14px;
+}
+
+body.ekhoria-tema-completo.ekhoria-tema .olddragon2e.sheet :is(.character-tab-attacks .attack, .character-tab-spells .spell, .character-tab-equipment :is(.weapon, .armor, .shield, .misc, .container, .vehicle), .monster-tab-attacks .attacks, .retainer-tab-attacks .attack, .retainer-tab-equipment :is(.weapon, .armor, .shield, .misc, .container, .vehicle)) :is(.list, .circle) {
+  font-size: 13px;
+}
+
+body.ekhoria-tema-completo.ekhoria-tema .olddragon2e.sheet .list:not(li .list) > .range {
+  font-size: 12px;
+}
+
+body.ekhoria-tema-completo.ekhoria-tema .olddragon2e.sheet .text-2xs {
+  font-size: 12px;
+}
+
+body.ekhoria-tema-completo.ekhoria-tema .olddragon2e.sheet .text-xs {
+  font-size: 13px;
+}
+
+body.ekhoria-tema-completo.ekhoria-tema .olddragon2e.sheet .spell-school-tag {
+  font-size: 12px;
+}
+
+body.ekhoria-tema-completo.ekhoria-tema .olddragon2e.sheet :is(.od2qdv-container-empty, .od2qdv-container-summary, .od2qdv-container-summary span) {
+  font-size: 13px;
+}
+
+body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .journal-page-content {
+  font-size: 16px;
+}
+
+body.ekhoria-tema-completo .chat-message {
+  font-size: 15px;
+}
+
+body.ekhoria-tema-completo .chat-message .message-header :is(.message-timestamp, .flavor-text, .whisper-to) {
+  font-size: 13px;
+}

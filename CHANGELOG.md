@@ -4,6 +4,17 @@ Todas as mudanças relevantes deste módulo são documentadas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e o versionamento segue o [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.21.0] — 2026-12-31
+
+### Mudado
+- A opção **Tema Livro de Ekhoria** sai do teste (o "(em teste)" saiu do
+  nome). Continua desligada por padrão em mundos novos.
+- **Letras maiores com o Tema Livro**, como no Space Dragon: as listas da
+  ficha (armas, magias, equipamento) saíam em 11,7 px e os rótulos miúdos
+  ("M. FOR") e as etiquetas de magia em 10 px. Agora as linhas ficam em 14 px,
+  os cabeçalhos em 13 px e nada na ficha fica abaixo de 12 px. O texto do
+  Livro de Lore vai a 16 px e o do chat a 15 px.
+
 ## [0.20.0] — 2026-12-31
 
 ### Adicionado
