@@ -70,7 +70,7 @@ Hooks.once("init", () => {
   game.settings.register(ID_MODULO, "temaCompleto", {
     name: "Tema Livro de Ekhoria",
     hint:
-      "O visual dos livros do Ekhoria (Cinzel e Alegreya, sangue e ouro, as " +
+      "O visual dos livros do Ekhoria (Grenze Gotisch e EB Garamond, sangue e ouro, as " +
       "três luas) nas fichas, no Livro de Lore e nos outros journals do módulo, " +
       "nas janelas dos compêndios do Ekhoria e nos cartões de habilidade no " +
       "chat. Journals e cartões seguem o modo claro ou escuro do Foundry. " +

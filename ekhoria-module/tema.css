@@ -2,7 +2,7 @@
    Ekhoria — "Tema Livro" (em teste)
 
    A identidade dos livros impressos do Ekhoria levada ao Foundry, na mesma
-   ideia do tema "ficha impressa" do Space Dragon: Cinzel nos títulos, Alegreya
+   ideia do tema "ficha impressa" do Space Dragon: Grenze nos títulos, Garamond
    no texto, versalete nos rótulos, barras quase pretas com fio de ouro velho,
    e as três luas do rodapé do livro (Vael, a dourada; Sorn, a negra; Ithara,
    a branca) como marca.
@@ -31,12 +31,6 @@
    título: em rótulo curto de ficha (FOR, DES) e em número ela embola.
    ================================================ */
 
-@font-face { font-family: "Ekhoria Cinzel"; src: url("fonts/Cinzel-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Ekhoria Cinzel"; src: url("fonts/Cinzel-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Ekhoria Alegreya"; src: url("fonts/Alegreya-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Ekhoria Alegreya"; src: url("fonts/Alegreya-Italic.ttf") format("truetype"); font-weight: 400; font-style: italic; font-display: swap; }
-@font-face { font-family: "Ekhoria Alegreya"; src: url("fonts/Alegreya-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
-@font-face { font-family: "Ekhoria Alegreya"; src: url("fonts/Alegreya-BoldItalic.ttf") format("truetype"); font-weight: 700; font-style: italic; font-display: swap; }
 @font-face { font-family: "Ekhoria Grenze"; src: url("fonts/GrenzeGotisch700.ttf") format("truetype"); font-weight: 400 900; font-display: swap; }
 @font-face { font-family: "Ekhoria Garamond"; src: url("fonts/EBGaramond400.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Ekhoria Garamond"; src: url("fonts/EBGaramond700.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
@@ -48,10 +42,10 @@
 /* ── Paleta: claro ─────────────────────────────────────────────────────────── */
 
 body.ekhoria-tema-completo {
-  --ekt-titulo-fonte: "Ekhoria Grenze", "Ekhoria Cinzel", Georgia, serif;
-  --ekt-texto-fonte: "Ekhoria Garamond", "Ekhoria Alegreya", Georgia, serif;
+  --ekt-titulo-fonte: "Ekhoria Grenze", Georgia, serif;
+  --ekt-texto-fonte: "Ekhoria Garamond", Georgia, serif;
   --ekt-rotulo-fonte: var(--ekt-texto-fonte);
-  --ekt-tabela-fonte: "Ekhoria Alegreya Sans", "Ekhoria Alegreya", sans-serif;
+  --ekt-tabela-fonte: "Ekhoria Alegreya Sans", sans-serif;
 
   /* Fichas do OD2: as mesmas variáveis de ekhoria.css, com a paleta do livro.
      Redefinir aqui repinta todas as regras de lá, sem repetir nenhuma. */
@@ -245,9 +239,9 @@ body.ekhoria-tema-completo.ekhoria-tema .olddragon2e.sheet .window-content {
   color: var(--ekh-texto);
 }
 
-/* Cinzel só onde cabe: barras de seção e siglas dos atributos. O Cinzel é
-   todo em maiúsculas e largo; nos rótulos e no nome ele cortava o texto
-   ("BRAM HROD…") e grudava colunas ("ALCANCEBAC"). Lá vai o versalete. */
+/* Barras de seção e siglas dos atributos na fonte de rótulo (Garamond): a
+   Grenze embola em sigla curta. Nos rótulos e no nome da ficha fica o
+   versalete, porque fonte larga cortava o texto ("BRAM HROD…"). */
 body.ekhoria-tema-completo.ekhoria-tema .olddragon2e.sheet :is(.tab-title, .stat-roll, .jp-roll) {
   font-family: var(--ekt-rotulo-fonte) !important;
   letter-spacing: 0.03em;
@@ -289,14 +283,14 @@ body.ekhoria-tema-completo.ekhoria-tema .olddragon2e.sheet :is(.tabs, .class-tab
   letter-spacing: 0.05em;
 }
 
-/* Nome do personagem e do item: Alegreya em negrito, no sangue. */
+/* Nome do personagem e do item: Garamond em negrito, no sangue. */
 body.ekhoria-tema-completo.ekhoria-tema .olddragon2e.sheet :is(.basic-info .name input, .sheet-header h1 input) {
   font-family: var(--ekt-texto-fonte);
   font-weight: 700;
   color: var(--ekh-botao);
 }
 
-/* Botões no Cinzel. */
+/* Botões na fonte de rótulo. */
 body.ekhoria-tema-completo.ekhoria-tema .olddragon2e.sheet button {
   font-family: var(--ekt-rotulo-fonte);
   letter-spacing: 0.04em;
@@ -327,7 +321,7 @@ body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .journal-page-content {
   line-height: 1.55;
 }
 
-/* Título do journal e do capítulo: Cinzel em sangue, régua de ouro. */
+/* Título do journal e do capítulo: Grenze em sangue, régua de ouro. */
 body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .journal-header input.title,
 body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .journal-page-header h1 {
   /* !important: a regra de fonte do título vem de uma folha fora das camadas
@@ -356,7 +350,7 @@ body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .journal-page-header::a
   background: var(--ekt-luas);
 }
 
-/* Hierarquia do livro: H2 Cinzel em teal, H3 versalete em ouro, H4 terra. */
+/* Hierarquia do livro: H2 Grenze em teal, H3 versalete em ouro, H4 terra. */
 body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .journal-page-content h2 {
   font-family: var(--ekt-titulo-fonte);
   color: var(--ekt-titulo);
@@ -463,7 +457,7 @@ body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .journal-page-content a
   display: none;
 }
 
-/* Sumário: Alegreya, página ativa com o fio de ouro. */
+/* Sumário: Garamond, página ativa com o fio de ouro. */
 body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .journal-sidebar .toc {
   font-family: var(--ekt-texto-fonte);
 }
@@ -512,7 +506,7 @@ body.ekhoria-tema-completo .compendium-directory.ekhoria-janela .directory-item.
 
 /* ══════════════════════════════════════════════════════════════════════════
  * Cartões do chat (habilidades.js)
- * O título vira a barra do livro: escura, Cinzel, fio de ouro e as luas.
+ * O título vira a barra do livro: escura, Grenze, fio de ouro e as luas.
  * ══════════════════════════════════════════════════════════════════════════ */
 
 body.ekhoria-tema-completo .ekhoria-card {
@@ -586,8 +580,8 @@ body.ekhoria-tema-completo .ekhoria-dialogo .window-content {
  * Na mesa, quase tudo no chat vem do OD2 (rolagens, nocaute, magias) e do
  * Qualidade de Vida (o cartão de ataque .od2ca-card); os cartões do Ekhoria
  * são a minoria. Com o tema só neles, o chat parecia intocado. Como no tema
- * do Space Dragon, a mensagem inteira segue a paleta: papel, Alegreya, nome
- * em Cinzel, títulos na barra do livro, Sucesso/Acerto e Falha/Erro nas
+ * do Space Dragon, a mensagem inteira segue a paleta: papel, Garamond, nome
+ * em Grenze, títulos na barra do livro, Sucesso/Acerto e Falha/Erro nas
  * cores do tema. O chat segue o esquema da interface (theme-dark no <body>).
  * ══════════════════════════════════════════════════════════════════════════ */
 
@@ -611,7 +605,7 @@ body.ekhoria-tema-completo .chat-message .message-header .message-sender {
 }
 
 /* Títulos das rolagens do OD2 ("Dano com Maça", "Chance de nocaute") e das
-   magias: Cinzel no sangue. */
+   magias: Grenze no sangue. */
 body.ekhoria-tema-completo .chat-message :is(.flavor-text .title, .spell .title) {
   color: var(--ekt-titulo);
   font-family: var(--ekt-titulo-fonte);
@@ -690,7 +684,7 @@ body.ekhoria-tema-completo .chat-message .od2ca-card dd {
   font-weight: 700;
 }
 
-/* Dados: fórmula e total nas caixas do livro, total em Cinzel. */
+/* Dados: fórmula e total nas caixas do livro, total em Garamond. */
 body.ekhoria-tema-completo .chat-message :is(.dice-formula, .dice-roll .dice-total) {
   background: var(--ekt-painel);
   color: var(--ekt-texto);
@@ -911,7 +905,7 @@ body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .ekhoria-arte img {
  * Letras maiores (0.21.0), como no Space Dragon (1.60/1.77)
  * Medido no foundry01: as listas do OD2 (armas, magias, equipamento) usam
  * `font-size: smaller` e saíam em 11,7 px; os rótulos miúdos ("M. FOR",
- * "Classe") e as etiquetas de escola de magia, em 10 px. A Alegreya tem o
+ * "Classe") e as etiquetas de escola de magia, em 10 px. A EB Garamond tem o
  * olho baixo, então parece ainda menor que a fonte do Space Dragon no mesmo
  * tamanho: os mínimos aqui ficam um ponto acima dos de lá. Linhas das listas
  * a 14 px, cabeçalhos a 13 px (o ALCANCE, estreito, a 12 px), rótulos miúdos

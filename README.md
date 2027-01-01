@@ -113,7 +113,7 @@ opção **Tema Ekhoria nas fichas** está ligada — `ekhoria.js` poe a classe
 `ekhoria.css`: para mudar o tema, edite só ali.
 
 A opção **Tema Livro de Ekhoria** (desligada por padrão) aplica a
-identidade dos livros impressos: Cinzel e Alegreya (`fonts/`, OFL 1.1), paleta
+identidade dos livros impressos: Grenze Gotisch, EB Garamond e Alegreya Sans (`fonts/`, OFL 1.1), paleta
 Sangue e Ouro e as três luas como marca. Vale nas fichas, no Livro de Lore e nos
 outros journals do módulo, nas janelas dos compêndios do Ekhoria e nos cartões
 do chat; journals e cartões seguem o modo claro ou escuro do Foundry. Só pinta

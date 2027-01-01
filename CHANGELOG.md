@@ -4,6 +4,12 @@ Todas as mudanças relevantes deste módulo são documentadas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e o versionamento segue o [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.22.1] — 2027-01-01
+
+### Removido
+- Cinzel e Alegreya saíram de `fonts/` (cerca de 1 MB a menos no zip): o
+  tema usa só Grenze Gotisch, EB Garamond e Alegreya Sans desde a 0.22.0.
+
 ## [0.22.0] — 2027-01-01
 
 ### Mudado
