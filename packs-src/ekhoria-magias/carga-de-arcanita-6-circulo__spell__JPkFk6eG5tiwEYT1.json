@@ -1,0 +1,39 @@
+{
+  "folder": "Ycev6xuuZYa1RSMM",
+  "name": "Carga de Arcanita (6º círculo)",
+  "type": "spell",
+  "_id": "JPkFk6eG5tiwEYT1",
+  "img": "systems/olddragon2e/assets/icons/arcane.svg",
+  "system": {
+    "odo_id": "carga-de-arcanita-6-circulo",
+    "school": "arcane",
+    "circle": "6",
+    "arcane": "6",
+    "divine": "null",
+    "necromancer": "null",
+    "illusionist": "null",
+    "reverse": false,
+    "range": "pessoal",
+    "duration": "até ser gasta",
+    "jp": "nenhuma",
+    "description": "<p><strong>Lito-arcanista.</strong> Um espaço de magia de 6º círculo guardado nos cristais do corpo. O Lito-arcanista não conjura magias: memoriza Cargas de Arcanita e as sacrifica para ativar as habilidades de classe.</p><p>Pulso de Arcanita (1º círculo ou mais; +1d8, +2d8 no 3º, +3d8 no 5º), Geometria Dérmica (3º), Refração Rúnica e Ruptura do Núcleo (5º).</p><p><em>Na ficha:</em> com o módulo Ekhoria ativo, as Cargas entram sozinhas na aba Magias, com os espaços do nível. Para gastar, use o botão <strong>Usar</strong> no topo da ficha; o <strong>Novo dia</strong> devolve os espaços.</p>"
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "13.342",
+    "systemId": "olddragon2e",
+    "systemVersion": "This is auto replaced",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "ekhoriabuildtool",
+    "exportSource": null
+  },
+  "sort": 600000,
+  "ownership": {
+    "default": 0
+  },
+  "_key": "!items!JPkFk6eG5tiwEYT1"
+}

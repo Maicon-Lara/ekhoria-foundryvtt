@@ -14,7 +14,8 @@
  *                               os efeitos temporários e reajusta os usos que
  *                               dependem de atributo.
  *   game.ekhoria.sincronizar(a) só o reajuste: usos por atributo, dano dos
- *                               Punhos do Pugilista e o Cristal de Centelha.
+ *                               Punhos do Pugilista, o Cristal de Centelha e as
+ *                               Cargas de Arcanita do Lito-arcanista.
  *
  * POR QUE NÃO NA FICHA: a ficha do OD2 é appv1 e deve migrar. Toda a lógica
  * mora aqui e é chamada por macro; os botões no cabeçalho da ficha são só um
@@ -585,6 +586,44 @@ const USOS_POR_ATRIBUTO = {
 
 const PUNHOS = "Punhos (Pugilista)";
 
+// Lito-arcanista — espaços de magia por nível, do 1º ao 6º círculo
+// (Livro de Mecânicas, tabela 3.5). Ele não conjura: os espaços viram
+// "Cargas de Arcanita" na aba Magias, e o botão Usar as sacrifica.
+const CARGAS_LITO = [
+  [1], [2], [2, 1], [2, 2], [2, 2, 1], [3, 2, 2], [3, 2, 2, 1], [3, 3, 2, 2],
+  [3, 3, 2, 2, 1], [3, 3, 3, 2, 2], [4, 3, 3, 2, 2, 1], [4, 3, 3, 3, 2, 2],
+  [5, 4, 3, 3, 2, 2], [5, 4, 3, 3, 3, 2], [5, 5, 4, 3, 3, 2],
+];
+const nomeCarga = (c) => `Carga de Arcanita (${c}º círculo)`;
+
+async function sincronizarCargas(actor, ctx) {
+  if (norm(ctx.classe) !== "lito arcanista") return 0;
+  const linha = CARGAS_LITO[Math.min(Math.max(ctx.nivel, 1), 15) - 1];
+  const pack = game.packs.get(`${MOD}.ekhoria-magias`);
+  const criar = [], atualizar = [];
+  for (let c = 1; c <= 6; c++) {
+    const n = linha[c - 1] ?? 0;
+    // Nome exato: norm() descarta o parêntese, e o círculo está nele.
+    const atual = actor.items.find((i) => i.type === "spell" && i.name.normalize("NFC") === nomeCarga(c));
+    if (!atual) {
+      if (!n || !pack) continue;
+      const idx = (await pack.getIndex()).find((e) => e.name === nomeCarga(c));
+      if (!idx) continue;
+      const doc = (await pack.getDocument(idx._id)).toObject();
+      foundry.utils.setProperty(doc, "flags.olddragon2e.spell", { memorized: true, slots: n });
+      criar.push(doc);
+      continue;
+    }
+    const f = atual.getFlag("olddragon2e", "spell") ?? {};
+    if (Number(f.slots) !== n || (n && !f.memorized)) {
+      atualizar.push({ _id: atual.id, "flags.olddragon2e.spell.slots": n, "flags.olddragon2e.spell.memorized": n > 0 });
+    }
+  }
+  if (criar.length) await actor.createEmbeddedDocuments("Item", criar);
+  if (atualizar.length) await actor.updateEmbeddedDocuments("Item", atualizar);
+  return criar.length + atualizar.length;
+}
+
 async function sincronizar(actor) {
   if (!actor?.isOwner || actor.type !== "character") return;
   const ctx = contexto(actor);
@@ -618,7 +657,7 @@ async function sincronizar(actor) {
   }
 
   await Promise.all(mudancas);
-  return mudancas.length;
+  return mudancas.length + await sincronizarCargas(actor, ctx);
 }
 
 // ─────────────────────────────────────────────
@@ -1010,6 +1049,12 @@ const botoesNaFicha = (sheet, botoes) => {
 for (const gancho of ["getOD2CharacterSheetHeaderButtons", "getActorSheetHeaderButtons"]) {
   Hooks.on(gancho, botoesNaFicha);
 }
+
+// Classe nova na ficha: Lito-arcanista ganha as Cargas de Arcanita na hora.
+Hooks.on("createItem", (item, _opts, userId) => {
+  if (userId !== game.user.id || item.type !== "class" || item.parent?.type !== "character") return;
+  sincronizar(item.parent).catch((e) => console.error("Ekhoria | sincronizar:", e));
+});
 
 // Reajusta os usos quando o nível ou um atributo muda.
 Hooks.on("updateActor", (actor, mudanca, _opts, userId) => {

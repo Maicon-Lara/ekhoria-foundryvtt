@@ -112,4 +112,19 @@ export const escolas = [
       { nome: "Contato Extraplanar", circle: 5, range: "0", duration: "especial", jp: "nenhuma", desc: "<p><strong>Astromante.</strong> Projeta a mente a outro plano para consultar o que existe lá. As entidades não gostam de ser incomodadas: respondem <em>sim</em>, <em>não</em>, <em>talvez</em>, <em>irrelevante</em>. Quanto mais distante o plano contatado, melhores as respostas — e maior o risco para quem pergunta. Em Ekhoria, é a coisa mais próxima de falar com Chronael, e Chronael não responde.</p><p><em>Aprendida no 10º nível.</em></p>" },
     ],
   },
+  // Lito-arcanista: não conjura, mas recebe espaços de magia (Livro de Mecânicas,
+  // tabela 3.5) que só servem para as habilidades de classe. Cada "Carga" é um
+  // espaço de um círculo: fica na aba Magias, o módulo acerta os espaços pelo
+  // nível (habilidades.js, CARGAS_LITO) e o botão Usar as sacrifica.
+  {
+    folder: "Lito-arcanista — Cargas de Arcanita",
+    school: "arcane",
+    semCirculos: true,
+    magias: [1, 2, 3, 4, 5, 6].map((c) => ({
+      nome: `Carga de Arcanita (${c}º círculo)`, circle: c, range: "pessoal", duration: "até ser gasta", jp: "nenhuma",
+      desc: `<p><strong>Lito-arcanista.</strong> Um espaço de magia de ${c}º círculo guardado nos cristais do corpo. O Lito-arcanista não conjura magias: memoriza Cargas de Arcanita e as sacrifica para ativar as habilidades de classe.</p>`
+        + `<p>Pulso de Arcanita (1º círculo ou mais; +1d8, +2d8 no 3º, +3d8 no 5º), Geometria Dérmica (3º), Refração Rúnica e Ruptura do Núcleo (5º).</p>`
+        + `<p><em>Na ficha:</em> com o módulo Ekhoria ativo, as Cargas entram sozinhas na aba Magias, com os espaços do nível. Para gastar, use o botão <strong>Usar</strong> no topo da ficha; o <strong>Novo dia</strong> devolve os espaços.</p>`,
+    })),
+  },
 ];

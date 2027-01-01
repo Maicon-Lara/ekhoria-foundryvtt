@@ -4,6 +4,17 @@ Todas as mudanças relevantes deste módulo são documentadas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e o versionamento segue o [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.23.0] — 2027-01-01
+
+### Adicionado
+- **Cargas de Arcanita do Lito-arcanista**: seis "magias" (1º ao 6º círculo)
+  no compêndio de Magias, pasta *Lito-arcanista — Cargas de Arcanita*. São os
+  espaços de magia que ele recebe só para as habilidades de classe. Com a
+  classe na ficha, o módulo põe as Cargas na aba Magias e acerta os espaços
+  pelo nível (tabela 3.5 do Livro de Mecânicas) quando a classe entra ou o
+  nível muda; o botão **Usar** as sacrifica (Pulso de Arcanita, Geometria
+  Dérmica, Refração Rúnica, Ruptura do Núcleo) e o **Novo dia** devolve.
+
 ## [0.22.2] — 2027-01-01
 
 ### Mudado

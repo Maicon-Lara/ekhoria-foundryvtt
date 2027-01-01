@@ -185,6 +185,12 @@ function buildMagiasDocs() {
       porCirculo.get(c).push(m);
     }
 
+    // Grupo de uma magia por círculo (Cargas de Arcanita): sem subpastas.
+    if (grupo.semCirculos) {
+      grupo.magias.forEach((m, i) => docs.push(spellDoc({ ...m, school: grupo.school }, escola._id, grupo.school, (i + 1) * 100000)));
+      continue;
+    }
+
     for (const c of [...porCirculo.keys()].sort((a, b) => a - b)) {
       // A seed inclui a escola: sem isso o "1º Círculo" da Arcana e o da
       // Divina gerariam o mesmo _id e um sobrescreveria o outro.
