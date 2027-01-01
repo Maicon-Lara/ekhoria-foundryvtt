@@ -14,7 +14,9 @@ cenário, o arsenal, as magias, o bestiário, o Livro de Lore e a campanha.
   Nefilim, Orc do Sol Poente e Silente.
 - ⚔️ **Arsenal, Magias e Tabelas** do cenário.
 - 🐉 **Bestiário**: as criaturas e os adversários humanos por facção.
-- 📖 **Cenário (Lore)**: o Livro de Lore inteiro, um capítulo por página.
+- 📖 **Cenário (Lore)**: o Livro de Lore inteiro, um capítulo por página, com as
+  artes do livro (nações, povos e o mapa), e as Expansões do Cenário (Silentes e
+  worldbuilding).
 - 🗡️ **A Guerra dos Dignos** (só para o Mestre): a campanha, um journal por arco.
 - 📋 **Referência do Mestre**: tabelas de habilidades, combinações de classe/raça,
   substâncias e itens do cenário.

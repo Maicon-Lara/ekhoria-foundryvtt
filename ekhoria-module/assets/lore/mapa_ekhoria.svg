@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 854" font-family="Georgia, 'Times New Roman', serif">
+  <defs>
+    <linearGradient id="redSea" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b14a3c"/>
+      <stop offset="1" stop-color="#7d2a22"/>
+    </linearGradient>
+    <radialGradient id="vign" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="0.7" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#3a2a14" stop-opacity="0.28"/>
+    </radialGradient>
+    <symbol id="mtn" viewBox="0 0 30 24">
+      <polygon points="15,3 27,22 3,22" fill="#8d7c5e" stroke="#5e4d36" stroke-width="1.1"/>
+      <polygon points="15,3 22,12 8,12" fill="#efe9da"/>
+    </symbol>
+    <symbol id="mtnG" viewBox="0 0 30 24">
+      <polygon points="15,4 27,22 3,22" fill="#9b8a6a" stroke="#5e4d36" stroke-width="1.1"/>
+      <polygon points="15,4 15,22 3,22" fill="#ab9b7c"/>
+    </symbol>
+    <symbol id="mtnD" viewBox="0 0 30 24">
+      <polygon points="15,4 27,22 3,22" fill="#3a3440" stroke="#15121a" stroke-width="1.1"/>
+      <polygon points="15,4 15,22 3,22" fill="#4a4452"/>
+    </symbol>
+    <symbol id="pine" viewBox="0 0 16 22">
+      <rect x="7" y="15" width="2" height="6" fill="#5e4326"/>
+      <polygon points="8,2 14,11 2,11" fill="#5e7444" stroke="#3f5530" stroke-width="0.6"/>
+      <polygon points="8,7 15,17 1,17" fill="#536a3c" stroke="#3f5530" stroke-width="0.6"/>
+    </symbol>
+    <style>
+      .lbl  { fill:#43321c; font-size:19px; letter-spacing:2.5px; text-anchor:middle; font-weight:bold; }
+      .lbl2 { fill:#43321c; font-size:13px; letter-spacing:1px;   text-anchor:middle; }
+      .sea  { fill:#f0d2c0; font-size:21px; letter-spacing:4px;   text-anchor:middle; font-weight:bold; }
+      .it   { fill:#5a4326; font-size:12px; text-anchor:middle; font-style:italic; }
+    </style>
+  </defs>
+
+  <!-- PARCHMENT (terra) -->
+  <rect x="0" y="0" width="1280" height="854" fill="#e3d2a8"/>
+  <rect x="0" y="0" width="1280" height="854" fill="#e8dab4" opacity="0.4"/>
+
+  <!-- MAR RUBRO (leste + sul) -->
+  <path d="M 1064,16 C 1056,110 1044,200 1030,288 C 1014,366 994,430 966,500
+           C 936,562 898,612 850,654 C 798,700 738,730 676,748
+           C 606,766 536,774 488,776 L 488,838 L 1264,838 L 1264,16 Z"
+        fill="url(#redSea)"/>
+  <!-- ondas -->
+  <path d="M 1100,150 q 18,-12 36,0 t 36,0 t 36,0" fill="none" stroke="#c86a5a" stroke-width="1.6" opacity="0.45"/>
+  <path d="M 1060,380 q 18,-12 36,0 t 36,0 t 36,0" fill="none" stroke="#c86a5a" stroke-width="1.6" opacity="0.4"/>
+  <path d="M 700,790 q 18,-12 36,0 t 36,0 t 36,0 t 36,0" fill="none" stroke="#c86a5a" stroke-width="1.6" opacity="0.4"/>
+  <!-- serpente marinha -->
+  <path d="M 1120,180 q 14,-20 28,0 q 14,20 28,0 q 14,-20 28,0" fill="none" stroke="#5e2018" stroke-width="3" opacity="0.7"/>
+  <circle cx="1112" cy="182" r="4" fill="#5e2018" opacity="0.7"/>
+
+  <!-- LINHA DE COSTA -->
+  <path d="M 1064,16 C 1056,110 1044,200 1030,288 C 1014,366 994,430 966,500
+           C 936,562 898,612 850,654 C 798,700 738,730 676,748
+           C 606,766 536,774 488,776"
+        fill="none" stroke="#6b4f2a" stroke-width="3.5"/>
+
+  <!-- ============ VORNFELL (norte, nevado) ============ -->
+  <use href="#mtn" x="286" y="104" width="44" height="36"/>
+  <use href="#mtn" x="328" y="98"  width="40" height="34"/>
+  <use href="#mtn" x="368" y="106" width="46" height="38"/>
+  <use href="#mtn" x="414" y="100" width="42" height="34"/>
+  <use href="#mtn" x="458" y="108" width="44" height="36"/>
+  <use href="#mtn" x="504" y="98"  width="40" height="34"/>
+  <use href="#mtn" x="546" y="106" width="46" height="38"/>
+  <use href="#mtn" x="594" y="102" width="42" height="34"/>
+  <use href="#mtn" x="638" y="108" width="44" height="36"/>
+  <use href="#mtn" x="684" y="100" width="42" height="34"/>
+  <use href="#mtn" x="728" y="106" width="46" height="38"/>
+  <use href="#mtn" x="776" y="102" width="42" height="34"/>
+  <use href="#mtn" x="820" y="108" width="44" height="36"/>
+  <text class="lbl" x="560" y="78">VORNFELL</text>
+  <text class="it"  x="560" y="94">Terra do Gelo e das Sombras</text>
+
+  <!-- ============ VALE DA ÁGUIA (norte, florestas) ============ -->
+  <use href="#mtnG" x="330" y="232" width="34" height="28"/>
+  <use href="#mtnG" x="540" y="248" width="34" height="28"/>
+  <use href="#mtnG" x="742" y="250" width="34" height="28"/>
+  <use href="#pine" x="300" y="286" width="18" height="24"/>
+  <use href="#pine" x="344" y="200" width="18" height="24"/>
+  <use href="#pine" x="386" y="272" width="18" height="24"/>
+  <use href="#pine" x="430" y="292" width="18" height="24"/>
+  <use href="#pine" x="470" y="210" width="18" height="24"/>
+  <use href="#pine" x="512" y="290" width="18" height="24"/>
+  <use href="#pine" x="598" y="280" width="18" height="24"/>
+  <use href="#pine" x="642" y="300" width="18" height="24"/>
+  <use href="#pine" x="686" y="210" width="18" height="24"/>
+  <use href="#pine" x="728" y="286" width="18" height="24"/>
+  <use href="#pine" x="772" y="210" width="18" height="24"/>
+  <use href="#pine" x="806" y="280" width="18" height="24"/>
+  <use href="#pine" x="360" y="322" width="18" height="24"/>
+  <use href="#pine" x="620" y="252" width="18" height="24"/>
+  <!-- numerais dos 7 principados -->
+  <text class="lbl2" x="352" y="246">I</text>
+  <text class="lbl2" x="452" y="232">II</text>
+  <text class="lbl2" x="556" y="262">III</text>
+  <text class="lbl2" x="640" y="244">IV</text>
+  <text class="lbl2" x="724" y="230">V</text>
+  <text class="lbl2" x="792" y="262">VI</text>
+  <text class="lbl2" x="700" y="320">VII</text>
+  <text class="lbl" x="470" y="350">VALE DA ÁGUIA</text>
+  <text class="it"  x="470" y="366">Sete Principados · Florestas Élficas</text>
+
+  <!-- ============ ARKÁDIA (oeste, ilha flutuante) ============ -->
+  <polygon points="120,322 155,372 190,322" fill="#b8a279" stroke="#6b4f2a" stroke-width="1"/>
+  <ellipse cx="155" cy="318" rx="52" ry="19" fill="#cdb892" stroke="#6b4f2a" stroke-width="1.5"/>
+  <polygon points="140,300 146,318 134,318" fill="#e0cfa8" stroke="#6b4f2a" stroke-width="0.8"/>
+  <polygon points="162,294 170,318 154,318" fill="#e0cfa8" stroke="#6b4f2a" stroke-width="0.8"/>
+  <polygon points="180,302 186,318 174,318" fill="#e0cfa8" stroke="#6b4f2a" stroke-width="0.8"/>
+  <text class="lbl" x="155" y="402">ARKÁDIA</text>
+  <text class="it"  x="155" y="418">Ilha Flutuante</text>
+
+  <!-- ============ BENELLIKOV (oeste, cratera em terra) ============ -->
+  <ellipse cx="165" cy="486" rx="50" ry="19" fill="#a8946b" stroke="#6b4f2a" stroke-width="1.4"/>
+  <ellipse cx="165" cy="488" rx="33" ry="12" fill="#8c7a55"/>
+  <ellipse cx="165" cy="490" rx="16" ry="6"  fill="#6f5f42"/>
+  <text class="lbl" x="165" y="524">BENELLIKOV</text>
+  <text class="it"  x="165" y="540">A Cidade da Cratera</text>
+
+  <!-- ============ TRIARCIS (centro) ============ -->
+  <polygon points="500,402 512,372 524,402" fill="#cdbd95" stroke="#6b4f2a" stroke-width="1"/>
+  <polygon points="520,402 534,366 548,402" fill="#d8c79e" stroke="#6b4f2a" stroke-width="1"/>
+  <polygon points="540,402 552,376 564,402" fill="#cdbd95" stroke="#6b4f2a" stroke-width="1"/>
+  <rect x="528" y="352" width="4" height="50" fill="#8a7a5c"/>
+  <polygon points="530,344 537,356 523,356" fill="#caa44a"/>
+  <text class="lbl" x="528" y="430">TRIARCIS</text>
+  <text class="it"  x="528" y="446">Cidade Sagrada das Três Colinas</text>
+
+  <!-- ============ BREÔNIA (centro, montanhas de ônix + névoa) ============ -->
+  <use href="#mtnD" x="636" y="394" width="40" height="32"/>
+  <use href="#mtnD" x="672" y="378" width="38" height="30"/>
+  <use href="#mtnD" x="708" y="398" width="42" height="34"/>
+  <use href="#mtnD" x="744" y="384" width="38" height="30"/>
+  <use href="#mtnD" x="694" y="412" width="40" height="32"/>
+  <ellipse cx="704" cy="402" rx="74" ry="30" fill="#ffffff" opacity="0.22"/>
+  <text class="lbl" x="704" y="466">BREÔNIA</text>
+  <text class="it"  x="704" y="482">Vale da Névoa, Cercado de Ônix</text>
+
+  <!-- ============ AS AREIAS ESQUECIDAS (leste, deserto de cristal) ============ -->
+  <g fill="#bb9d5f">
+    <circle cx="820" cy="402" r="2.5"/><circle cx="842" cy="416" r="2.5"/><circle cx="862" cy="400" r="2.5"/>
+    <circle cx="884" cy="422" r="2.5"/><circle cx="906" cy="406" r="2.5"/><circle cx="830" cy="438" r="2.5"/>
+    <circle cx="854" cy="450" r="2.5"/><circle cx="878" cy="440" r="2.5"/><circle cx="902" cy="452" r="2.5"/>
+    <circle cx="918" cy="428" r="2.5"/><circle cx="810" cy="422" r="2.5"/><circle cx="924" cy="450" r="2.5"/>
+  </g>
+  <polygon points="850,412 856,424 850,436 844,424" fill="#8a6fb0" stroke="#4a3570" stroke-width="0.8"/>
+  <polygon points="886,432 891,444 886,456 881,444" fill="#6f86c0" stroke="#3a4a78" stroke-width="0.8"/>
+  <polygon points="912,406 916,416 912,426 908,416" fill="#8a6fb0" stroke="#4a3570" stroke-width="0.8"/>
+  <text class="lbl" x="876" y="478" style="font-size:16px">AS AREIAS</text>
+  <text class="lbl" x="876" y="497" style="font-size:16px">ESQUECIDAS</text>
+  <text class="it"  x="876" y="513">Deserto de Cristal · Mantes</text>
+
+  <!-- ============ DURGRANN (sul, montanhas dos anões) ============ -->
+  <use href="#mtnG" x="392" y="602" width="40" height="32"/>
+  <use href="#mtnG" x="434" y="584" width="38" height="30"/>
+  <use href="#mtnG" x="478" y="606" width="42" height="34"/>
+  <use href="#mtnG" x="522" y="588" width="38" height="30"/>
+  <use href="#mtnG" x="566" y="604" width="40" height="32"/>
+  <use href="#mtnG" x="420" y="620" width="36" height="28"/>
+  <use href="#mtnG" x="504" y="618" width="36" height="28"/>
+  <text class="lbl" x="500" y="656">DURGRANN</text>
+  <text class="it"  x="500" y="672">Reino dos Anões</text>
+
+  <!-- ============ FERRO VELHO (extremo sul, montanha oca / porto) ============ -->
+  <polygon points="510,694 548,748 472,748" fill="#8a7c64" stroke="#5e4d36" stroke-width="1.2"/>
+  <path d="M 502,748 L 502,726 Q 510,714 518,726 L 518,748 Z" fill="#241d12"/>
+  <rect x="508" y="736" width="4" height="12" fill="#e8b54a"/>
+  <text class="lbl" x="510" y="768">FERRO VELHO</text>
+  <text class="it"  x="510" y="784">Porto da Montanha Oca</text>
+
+  <!-- ============ YORUGAN (leste, ilha vulcânica no Mar Rubro) ============ -->
+  <ellipse cx="1078" cy="636" rx="44" ry="15" fill="#5a4a44" stroke="#2a1f1c" stroke-width="1.2"/>
+  <polygon points="1078,582 1108,636 1048,636" fill="#4a3f3c" stroke="#211a18" stroke-width="1.2"/>
+  <polygon points="1078,582 1090,600 1066,600" fill="#c0392b"/>
+  <path d="M 1078,580 q -10,-16 4,-28 q 10,-10 2,-22" fill="none" stroke="#8a8076" stroke-width="3" opacity="0.6"/>
+  <text class="sea" x="1078" y="672" style="fill:#f0d2c0">YORUGAN</text>
+  <text x="1078" y="688" style="fill:#f0d2c0;font-size:12px;font-style:italic;text-anchor:middle">Império do Sol Poente</text>
+
+  <!-- MAR RUBRO -->
+  <text class="sea" x="1150" y="330" transform="rotate(-80 1150 330)">MAR RUBRO</text>
+
+  <!-- ROSA DOS VENTOS (sobre o mar, sul) -->
+  <g transform="translate(975,792)" stroke="#5e2018" fill="#f0d2c0">
+    <circle r="40" fill="none" stroke-width="1.5"/>
+    <polygon points="0,-38 7,0 0,38 -7,0" fill="#f0d2c0" stroke-width="1"/>
+    <polygon points="-38,0 0,-7 38,0 0,7" fill="#e9c0ad" stroke-width="1"/>
+    <text x="0" y="-44" style="fill:#f0d2c0;font-size:14px;text-anchor:middle;font-weight:bold">N</text>
+    <text x="0" y="58"  style="fill:#f0d2c0;font-size:14px;text-anchor:middle;font-weight:bold">S</text>
+    <text x="50" y="5"  style="fill:#f0d2c0;font-size:14px;text-anchor:middle;font-weight:bold">L</text>
+    <text x="-50" y="5" style="fill:#f0d2c0;font-size:14px;text-anchor:middle;font-weight:bold">O</text>
+  </g>
+
+  <!-- CARTUCHO (título + lema, canto sudoeste em terra) -->
+  <rect x="96" y="726" width="304" height="104" rx="6" fill="#e8dab4" stroke="#6b4f2a" stroke-width="2.5"/>
+  <rect x="102" y="732" width="292" height="92" rx="4" fill="none" stroke="#8a6f44" stroke-width="1"/>
+  <text x="248" y="762" style="fill:#43321c;font-size:26px;letter-spacing:7px;text-anchor:middle;font-weight:bold">EKHORIA</text>
+  <text x="248" y="784" class="it">Sete montanhas erguem, três colinas abençoam,</text>
+  <text x="248" y="800" class="it">sombras cercam o vale —</text>
+  <text x="248" y="816" class="it">e o esquecido ainda brilha.</text>
+
+  <!-- LEGENDA: os sete principados -->
+  <rect x="52" y="54" width="192" height="178" rx="6" fill="#e8dab4" stroke="#6b4f2a" stroke-width="2.5"/>
+  <rect x="58" y="60" width="180" height="166" rx="4" fill="none" stroke="#8a6f44" stroke-width="1"/>
+  <text x="148" y="78" style="fill:#43321c;font-size:13px;letter-spacing:1px;text-anchor:middle;font-weight:bold">OS SETE PRINCIPADOS</text>
+  <text x="148" y="93" style="fill:#5a4326;font-size:11px;text-anchor:middle;font-style:italic">— Vale da Águia —</text>
+  <g style="fill:#43321c;font-size:12px">
+    <text x="70" y="116">I — Vento Gélido</text>
+    <text x="70" y="133">II — Rochedo Alto</text>
+    <text x="70" y="150">III — Casturel</text>
+    <text x="70" y="167">IV — Terras Rovinas</text>
+    <text x="70" y="184">V — Maré Interior</text>
+    <text x="70" y="201">VI — DorneSul</text>
+    <text x="70" y="218">VII — Verdejante</text>
+  </g>
+
+  <!-- vinheta + moldura -->
+  <rect x="0" y="0" width="1280" height="854" fill="url(#vign)"/>
+  <rect x="14" y="14" width="1252" height="826" fill="none" stroke="#6b4f2a" stroke-width="6"/>
+  <rect x="22" y="22" width="1236" height="810" fill="none" stroke="#6b4f2a" stroke-width="1.5"/>
+</svg>

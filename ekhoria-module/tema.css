@@ -882,3 +882,12 @@ body.ekhoria-tema-completo .chat-message .spell > .spell-description {
   padding-top: 4px;
   border-top: 1px solid var(--ekt-ouro);
 }
+
+/* Artes do Livro de Lore: moldura de ouro sobre o papel, como as caixas do
+   livro. A base (tamanho e posição) está em ekhoria.css. */
+body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .ekhoria-arte img {
+  padding: 3px;
+  background: var(--ekt-painel);
+  border: 1px solid var(--ekt-ouro);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.25);
+}

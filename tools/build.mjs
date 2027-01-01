@@ -26,7 +26,6 @@ import { tabelas } from "./data/tabelas.mjs";
 import { tabelasMestre } from "./data/tabelas-mestre.mjs";
 import { grupos as gruposBestiario } from "./data/bestiario.mjs";
 import { ameacas } from "./data/ameacas.mjs";
-import { loreJournal } from "./data/lore.mjs";
 import { loreExtraPages } from "./data/lore-extra.mjs";
 import { worldbuildingPages } from "./data/lore-worldbuilding.mjs";
 import { campanhaJournais } from "./data/campanha.mjs";
@@ -141,16 +140,19 @@ function buildTabelasDocs() {
 }
 
 // ── Pack de lore (cenário de campanha) ──
-// Duas entradas, de propósito. `loreJournal` é o texto antigo do módulo, escrito
-// antes do Livro de Lore e nunca reconciliado com ele; `livroLoreJournal` é o
-// livro do cofre, importado inteiro. Fundir as duas aqui seria escolher, no
-// build, qual versão de Ekhoria é a verdadeira — e essa escolha não é do build.
+// O Livro de Lore (o livro do cofre, importado inteiro) é o journal principal.
+//
+// O "Ekhoria — Cenário de Campanha" antigo (lore.mjs: texto do módulo escrito
+// antes do livro e nunca reconciliado com ele) saiu do pack na 0.20.0, por
+// decisão do Maicon ("pode tirar por enquanto"). O arquivo fica no repositório
+// para voltar se for preciso. As páginas que SÓ existiam nele — os Silentes e
+// as Expansões do worldbuilding — continuam num journal próprio.
 function buildLoreDocs() {
-  const entry = {
-    ...loreJournal,
-    pages: [...loreJournal.pages, ...loreExtraPages, ...worldbuildingPages],
+  const expansoes = {
+    title: "Ekhoria — Expansões do Cenário",
+    pages: [...loreExtraPages, ...worldbuildingPages],
   };
-  return [journalDoc(entry, 100000), journalDoc(livroLoreJournal, 200000)];
+  return [journalDoc(livroLoreJournal, 100000), journalDoc(expansoes, 200000)];
 }
 
 // ── Pack de itens (Arsenal: armas, armaduras, substâncias) ──

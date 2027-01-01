@@ -60,21 +60,46 @@ function titulo(md, arquivo) {
 // Frontmatter YAML do Obsidian: metadado do cofre, não conteúdo do livro.
 const semFrontmatter = (s) => s.replace(/^---\n[\s\S]*?\n---\n/, "");
 
-// Embeds de imagem do Obsidian: ![[arkadia_panorama.png]]. As artes do livro
-// não estão no módulo — e enquanto não estiverem, a alternativa a omiti-las é
-// deixar "arkadia_panorama.png" em negrito no meio da prosa, que é pior que o
-// silêncio. Ficam contadas para você decidir se quer publicá-las.
+// Embeds de imagem do Obsidian: ![[arkadia_panorama.png]]. As artes vêm de
+// ekhoria-module/assets/lore/, convertidas para WebP por
+// tools/importar-imagens-lore.py (rode-o antes deste). Arte que não estiver lá
+// é omitida e contada: um nome de arquivo em negrito no meio da prosa seria
+// pior que o silêncio.
+//
+// O embed vira um parágrafo só dele (no cofre ele às vezes vem colado no fim
+// da linha em itálico do capítulo) com uma marca de uso privado, e a marca vira
+// <figure> depois do HTML pronto: paraHtml escaparia a tag.
 //
 // Repare que o "!" tem de sair junto: sem ele o [[...]] restante seria tratado
 // como wikilink comum, e o negrito voltaria por outro caminho.
-const IMAGENS = /!\[\[([^\]|]+\.(?:png|jpe?g|webp|gif|svg))(?:\|[^\]]*)?\]\]\s*/gi;
+const ARTES = path.join(AQUI, "..", "ekhoria-module", "assets", "lore");
+const IMAGENS = /\s*!\[\[([^\]|]+\.(?:png|jpe?g|webp|gif|svg))(?:\|(\d+))?[^\]]*\]\]\s*/gi;
+const F_ABRE = "\uE010", F_FECHA = "\uE011";
+const figuras = [];
 const embeds = new Map();
+const arteDe = (arq) => (/\.svg$/i.test(arq) ? arq : arq.replace(/\.[^.]+$/, ".webp"));
 function semImagens(s) {
-  return s.replace(IMAGENS, (_, arq) => {
-    embeds.set(arq, (embeds.get(arq) || 0) + 1);
-    return "";
+  return s.replace(IMAGENS, (_, arq, largura) => {
+    const arte = arteDe(arq);
+    if (!fs.existsSync(path.join(ARTES, arte))) {
+      embeds.set(arq, (embeds.get(arq) || 0) + 1);
+      return "\n\n";
+    }
+    figuras.push({ arte, largura: largura ? Number(largura) : null });
+    return `\n\n${F_ABRE}${figuras.length - 1}${F_FECHA}\n\n`;
   });
 }
+// Retrato (povos) ou panorama (nações): o nome do arquivo diz qual é, e o CSS
+// do tema usa a classe para dar o tamanho certo a cada um.
+const figura = (n) => {
+  const { arte, largura } = figuras[Number(n)];
+  const tipo = /panorama|deserto/.test(arte) ? "panorama" : /mapa/.test(arte) ? "mapa" : "retrato";
+  const estilo = largura ? ` style="max-width: ${largura}px"` : "";
+  return `<figure class="ekhoria-arte ekhoria-arte-${tipo}"><img src="modules/ekhoria/assets/lore/${arte}" alt=""${estilo}></figure>`;
+};
+const poeFiguras = (html) => html
+  .replace(new RegExp(`<p>\\s*${F_ABRE}(\\d+)${F_FECHA}\\s*</p>`, "g"), (_, n) => figura(n))
+  .replace(new RegExp(`${F_ABRE}(\\d+)${F_FECHA}`, "g"), (_, n) => figura(n));
 
 // Trechos do Mestre: %%mestre%% … %%/mestre%%. Sem tratamento eles chegavam ao
 // Foundry como texto cru, com os sinais de porcentagem à mostra. Viram
@@ -140,7 +165,7 @@ function contexto() {
 
 const paginas = capitulos.map((c) => {
   reiniciaProtegidos();
-  return { title: c.titulo, content: rotulaMestre(desprotege(paraHtml(c.corpo, contexto()))) };
+  return { title: c.titulo, content: poeFiguras(rotulaMestre(desprotege(paraHtml(c.corpo, contexto())))) };
 });
 
 const entrada = { title: "Ekhoria — Livro de Lore", pages: paginas };
@@ -164,10 +189,11 @@ for (const p of paginas) {
   console.log(`     ${p.title.slice(0, 46).padEnd(46)} ${String(Math.round(p.content.length / 1024)).padStart(4)} KB`);
 }
 console.log(`\n  links: ${contagem.interno} entre capítulos`);
+console.log(`         ${figuras.length} arte(s) do livro nas páginas`);
 if (embeds.size) {
   const total = [...embeds.values()].reduce((a, b) => a + b, 0);
-  console.log(`         ${total} embed(s) de imagem omitidos (${embeds.size} arquivos distintos)`);
-  console.log("         — as artes do livro não estão em ekhoria-module/assets.");
+  console.log(`         ${total} embed(s) de imagem OMITIDOS, sem arte em assets/lore (${embeds.size} arquivos):`);
+  console.log(`            ${[...embeds.keys()].join(", ")} — rode tools/importar-imagens-lore.py`);
 }
 if (contagem.solto) {
   console.log(`         ${contagem.solto} sem destino no livro (viraram negrito):`);

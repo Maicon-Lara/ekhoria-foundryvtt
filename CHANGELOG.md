@@ -4,6 +4,28 @@ Todas as mudanças relevantes deste módulo são documentadas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e o versionamento segue o [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.20.0] — 2026-12-31
+
+### Adicionado
+- **Artes do Livro de Lore**: as 26 imagens do livro do cofre (panoramas das
+  nações, retratos dos povos e o mapa do continente) entram nas páginas. Vão
+  em WebP em tamanho de tela (~5 MB no total; em PNG eram ~90 MB), por
+  `tools/importar-imagens-lore.py`. Retratos à direita com o texto ao lado,
+  panoramas e mapa na largura da página; com o Tema Livro, moldura de ouro.
+
+### Mudado
+- O journal antigo **"Ekhoria — Cenário de Campanha"** saiu do compêndio de
+  Lore: o Livro de Lore o substitui. As páginas que só existiam nele (Silentes
+  e as cinco Expansões do worldbuilding) ficam no novo journal **"Ekhoria —
+  Expansões do Cenário"**. O texto antigo continua no repositório
+  (`tools/data/lore.mjs`). Cópias já importadas para o mundo não mudam.
+
+### Corrigido
+- **Cache do navegador**: o arquivo de entrada (`ekhoria.js`) e o CSS agora
+  mudam de nome a cada versão no pacote (`ekhoria-<versão>.js`,
+  `tema-<versão>.css`), como no Space Dragon. Depois de atualizar o módulo, a
+  mesa não precisa mais de Ctrl + Shift + R.
+
 ## [0.19.1] — 2026-12-31
 
 ### Corrigido
