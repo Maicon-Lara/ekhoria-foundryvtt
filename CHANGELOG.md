@@ -4,6 +4,12 @@ Todas as mudanças relevantes deste módulo são documentadas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e o versionamento segue o [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.22.2] — 2027-01-01
+
+### Mudado
+- Subtítulos do journal (H2 e H3) em **Grenze Gotisch SemiBold**, como na
+  tipografia oficial de Ekhoria; os títulos de capítulo seguem em Grenze Bold.
+
 ## [0.22.1] — 2027-01-01
 
 ### Removido

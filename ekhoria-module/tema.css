@@ -25,13 +25,15 @@
    (.ekhoria-dialogo). Um journal escrito no mundo continua como o Foundry
    desenha.
 
-   Fontes (as mesmas do Livro do Jogador): Grenze Gotisch nos títulos,
+   Fontes (a tipografia oficial de Ekhoria): Grenze Gotisch Bold nos títulos,
+   Grenze Gotisch SemiBold nos subtítulos do journal (H2, H3),
    EB Garamond no texto e nos rótulos, Alegreya Sans nas tabelas. Todas SIL
    Open Font License 1.1 (fonts/OFL-*.txt). A Grenze só entra em tamanho de
    título: em rótulo curto de ficha (FOR, DES) e em número ela embola.
    ================================================ */
 
 @font-face { font-family: "Ekhoria Grenze"; src: url("fonts/GrenzeGotisch700.ttf") format("truetype"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Ekhoria Grenze SemiBold"; src: url("fonts/GrenzeGotisch600.ttf") format("truetype"); font-weight: 400 900; font-display: swap; }
 @font-face { font-family: "Ekhoria Garamond"; src: url("fonts/EBGaramond400.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Ekhoria Garamond"; src: url("fonts/EBGaramond700.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
 @font-face { font-family: "Ekhoria Garamond"; src: url("fonts/EBGaramond-Italic400.ttf") format("truetype"); font-weight: 400; font-style: italic; font-display: swap; }
@@ -43,6 +45,7 @@
 
 body.ekhoria-tema-completo {
   --ekt-titulo-fonte: "Ekhoria Grenze", Georgia, serif;
+  --ekt-subtitulo-fonte: "Ekhoria Grenze SemiBold", "Ekhoria Grenze", Georgia, serif;
   --ekt-texto-fonte: "Ekhoria Garamond", Georgia, serif;
   --ekt-rotulo-fonte: var(--ekt-texto-fonte);
   --ekt-tabela-fonte: "Ekhoria Alegreya Sans", sans-serif;
@@ -352,14 +355,14 @@ body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .journal-page-header::a
 
 /* Hierarquia do livro: H2 Grenze em teal, H3 versalete em ouro, H4 terra. */
 body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .journal-page-content h2 {
-  font-family: var(--ekt-titulo-fonte);
+  font-family: var(--ekt-subtitulo-fonte);
   color: var(--ekt-titulo);
   border-bottom: 1px solid var(--ekt-ouro);
   padding-bottom: 2px;
 }
 
 body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .journal-page-content h3 {
-  font-family: var(--ekt-titulo-fonte);
+  font-family: var(--ekt-subtitulo-fonte);
   color: var(--ekt-subtitulo);
   border-bottom: none;
   font-size: 1.3em;
