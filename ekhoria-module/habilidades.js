@@ -841,6 +841,77 @@ async function escolher(titulo, intro, opcoes) {
 //  USAR
 // ─────────────────────────────────────────────
 
+// Botão de conjurar de uma Carga de Arcanita (aba Magias): em vez do cartão
+// simples do OD2, abre as habilidades que aceitam sacrificar essa Carga e rola
+// o que a regra manda. O espaço é gasto pelo próprio fluxo do Usar.
+async function usarMagiaDeEspaco(actor, magia) {
+  const ctx = contexto(actor);
+  const circulo = circuloDaMagia(magia, TRADICAO[norm(ctx.classe)] ?? "arcane");
+  const cabem = poderesDe(ctx).filter(({ poder }) => {
+    if (!poder.magia) return false;
+    const minimos = (poder.opcoes ?? []).length ? poder.opcoes.map((o) => poder.magia.minimo(o.valor)) : [poder.magia.minimo(null)];
+    return Math.min(...minimos) <= circulo;
+  });
+  if (!cabem.length) return ui.notifications.warn(`Ekhoria: nenhuma habilidade de ${actor.name} usa uma magia de ${circulo}º círculo.`);
+  let escolhido = cabem[0];
+  if (cabem.length > 1) {
+    const r = await escolher(`${magia.name} — usar em`, "", cabem.map((d, i) => ({ valor: `p${i}`, rotulo: `<strong>${esc(d.poder.rotulo ?? d.poder.nome)}</strong>` })));
+    if (!r) return;
+    escolhido = cabem[Number(r.valor.slice(1))];
+  }
+  return executar(ctx, escolhido, { magiaFixa: magia.id });
+}
+
+const MAGIA_DE_ESPACO = /^Carga de Arcanita \(\dº círculo\)$/;
+
+// Dados na ficha: cada habilidade automatizada ganha um botão de rolar ao lado
+// do nome (Ecos, Pulso de Arcanita...), e o conjurar das Cargas passa pelo Usar.
+function dadosNaFicha(sheet) {
+  const actor = sheet.actor;
+  if (!actor?.isOwner || actor.type !== "character") return;
+  const raiz = sheet.element instanceof HTMLElement ? sheet.element : sheet.element?.[0];
+  if (!raiz) return;
+  const ctx = contexto(actor);
+
+  const porItem = new Map();
+  for (const d of poderesDe(ctx)) {
+    if (!d.item) continue;
+    if (!porItem.has(d.item.id)) porItem.set(d.item.id, []);
+    porItem.get(d.item.id).push(d);
+  }
+  for (const [id, lista] of porItem) {
+    for (const li of raiz.querySelectorAll(`li.item[data-item-id="${id}"]`)) {
+      const alvo = li.querySelector(".ability");
+      if (!alvo || alvo.querySelector(".ekhoria-rolar")) continue;
+      for (const d of lista) {
+        const a = document.createElement("a");
+        a.className = "ekhoria-rolar";
+        const nome = d.poder.rotulo ?? d.poder.nome;
+        a.title = `Usar: ${nome}`;
+        // Item com um poder só: o dado basta. Escola com vários Ecos: o nome de cada um.
+        a.innerHTML = `<i class="fas fa-dice-d20"></i>${lista.length > 1 ? ` ${esc(nome.replace(/^Eco /, ""))}` : ""}`;
+        a.addEventListener("click", (ev) => { ev.preventDefault(); ev.stopPropagation(); executar(contexto(actor), d); });
+        alvo.append(a);
+      }
+    }
+  }
+
+  for (const li of raiz.querySelectorAll("li.item[data-item-id]")) {
+    const magia = actor.items.get(li.dataset.itemId);
+    if (magia?.type !== "spell" || !MAGIA_DE_ESPACO.test(magia.name.normalize("NFC")) || li.dataset.ekhoriaEspaco) continue;
+    li.dataset.ekhoriaEspaco = "1";
+    // Captura: roda antes do clique do OD2 no próprio botão e o impede.
+    li.addEventListener("click", (ev) => {
+      if (!ev.target.closest(".spell-cast")) return;
+      ev.preventDefault(); ev.stopPropagation();
+      usarMagiaDeEspaco(actor, magia);
+    }, true);
+  }
+}
+for (const gancho of ["renderOD2CharacterSheet", "renderActorSheet"]) {
+  Hooks.on(gancho, dadosNaFicha);
+}
+
 function atorPadrao() {
   return canvas?.tokens?.controlled?.[0]?.actor ?? game.user.character ?? null;
 }
@@ -883,7 +954,7 @@ async function usar(actor = atorPadrao(), nomePoder = null) {
   return executar(ctx, escolhido);
 }
 
-async function executar(ctx, { poder, item }) {
+async function executar(ctx, { poder, item }, { magiaFixa = null } = {}) {
   const actor = ctx.actor;
 
   // 1. Escolhas do poder (opção, elemento, magia sacrificada) num formulário só.
@@ -902,8 +973,10 @@ async function executar(ctx, { poder, item }) {
     // O mínimo pode depender da opção (Oferenda de 3º pede magia de 3º ou mais):
     // listamos a partir do menor mínimo possível e conferimos depois.
     const menor = Math.min(...(opcoes.length ? opcoes.map((o) => poder.magia.minimo(o.valor)) : [poder.magia.minimo(null)]));
-    const livres = espacosLivres(actor, menor, tradicao);
+    // Vindo do botão de conjurar de uma magia (Carga de Arcanita), só ela entra.
+    const livres = espacosLivres(actor, menor, tradicao).filter((l) => !magiaFixa || l.magia.id === magiaFixa);
     if (!livres.length) {
+      if (magiaFixa) return ui.notifications.warn(`Ekhoria: ${actor.items.get(magiaFixa)?.name ?? "essa magia"} não tem espaço livre de ${menor}º círculo ou mais.`);
       return ui.notifications.warn(`Ekhoria: ${actor.name} não tem magia memorizada livre de ${menor}º círculo ou mais para sacrificar.`);
     }
     campos += `<div class="form-group"><label>Sacrificar</label><select name="magia">

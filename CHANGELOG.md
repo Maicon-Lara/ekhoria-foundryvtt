@@ -4,6 +4,23 @@ Todas as mudanças relevantes deste módulo são documentadas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e o versionamento segue o [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.24.0] — 2027-01-01
+
+### Adicionado
+- **Dados na ficha**: cada habilidade automatizada ganha um botão de rolar ao
+  lado do nome na aba Classe (os Ecos do Marcado, inclusive os da Escola, e as
+  habilidades do Lito-arcanista). O botão faz o mesmo que o Usar: gasta o Eco,
+  o uso ou o espaço e rola o dano da regra.
+- O botão de conjurar de uma **Carga de Arcanita** (aba Magias) abre as
+  habilidades que aceitam aquela Carga e rola o efeito, em vez do cartão simples.
+- **Estigmas do Cambion** com seletor de duas escolhas, como a Construção
+  Variável do Autokthon.
+
+### Corrigido
+- Tema escuro: o painel de pontos de talento (Ladino, Corvo...) tinha fundo
+  branco com texto claro; o selo de evolução por nível (3, 6, 10...) ficava
+  claro sobre salmão.
+
 ## [0.23.0] — 2027-01-01
 
 ### Adicionado

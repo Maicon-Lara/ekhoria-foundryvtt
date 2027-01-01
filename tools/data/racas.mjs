@@ -24,6 +24,23 @@ const CONSTRUCAO_VARIAVEL = [
   { key: "tamanho-pequeno", name: "Tamanho Pequeno", description: "Cerca de 1 m. +2 na CA contra criaturas grandes ou maiores. Usa armas médias só com as duas mãos e não usa armas grandes. Armaduras precisam ser feitas sob medida." },
 ];
 
+// Estigmas do Cambion (1d12): marcas visíveis da linhagem. Mesmo seletor da
+// Construção Variável; o Cambion escolhe duas.
+const ESTIGMAS = [
+  { key: "iris-que-toma-todo-o-olho", name: "Íris que toma todo o olho", description: "1 na tabela Estigmas do Cambion (1d12)." },
+  { key: "veias-que-brilham-sob-a-pele", name: "Veias que brilham sob a pele", description: "2 na tabela Estigmas do Cambion (1d12)." },
+  { key: "um-terceiro-olho-na-testa", name: "Um terceiro olho na testa", description: "3 na tabela Estigmas do Cambion (1d12)." },
+  { key: "lingua-bifida", name: "Língua bífida", description: "4 na tabela Estigmas do Cambion (1d12)." },
+  { key: "chifres-curtos", name: "Chifres curtos", description: "5 na tabela Estigmas do Cambion (1d12)." },
+  { key: "pele-de-tom-incomum", name: "Pele de tom incomum (cinza, púrpura)", description: "6 na tabela Estigmas do Cambion (1d12)." },
+  { key: "presas", name: "Presas", description: "7 na tabela Estigmas do Cambion (1d12)." },
+  { key: "ausencia-de-sombra-propria", name: "Ausência de sombra própria", description: "8 na tabela Estigmas do Cambion (1d12)." },
+  { key: "orelhas-longas-e-finas", name: "Orelhas longas e finas", description: "9 na tabela Estigmas do Cambion (1d12)." },
+  { key: "cauda-fina", name: "Cauda fina", description: "10 na tabela Estigmas do Cambion (1d12)." },
+  { key: "saliencias-sob-as-escapulas", name: "Saliências sob as escápulas (asas atrofiadas)", description: "11 na tabela Estigmas do Cambion (1d12)." },
+  { key: "cheiro-persistente-de-enxofre", name: "Cheiro persistente de enxofre", description: "12 na tabela Estigmas do Cambion (1d12)." },
+];
+
 export const racas = [
   {
     nome: "Autokthon",
@@ -83,7 +100,8 @@ export const racas = [
       },
       {
         nome: "Estigmas",
-        desc: "<p>Carrega ao menos <strong>duas</strong> marcas visíveis da linhagem. Escolha-as ou role 1d12 na tabela <em>Estigmas do Cambion</em> (compêndio <strong>Ekhoria: Tabelas</strong>): 1. íris que toma todo o olho; 2. veias que brilham sob a pele; 3. um terceiro olho na testa; 4. língua bífida; 5. chifres curtos; 6. pele de tom incomum (cinza, púrpura); 7. presas; 8. ausência de sombra própria; 9. orelhas longas e finas; 10. cauda fina; 11. saliências sob as escápulas (asas atrofiadas); 12. cheiro persistente de enxofre.</p>",
+        desc: "<p>Carrega ao menos <strong>duas</strong> marcas visíveis da linhagem. Escolha-as ou role 1d12 na tabela <em>Estigmas do Cambion</em> (compêndio <strong>Ekhoria: Tabelas</strong>).</p><p><em>Na ficha:</em> marque as duas no seletor desta habilidade, na aba <strong>Raça</strong>.</p>",
+        variable_construction: { choices_count: 2, available_options: ESTIGMAS },
       },
     ],
   },

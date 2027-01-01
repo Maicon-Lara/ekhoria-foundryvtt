@@ -252,3 +252,17 @@ body.ekhoria-tema .olddragon2e.sheet button:hover {
 .journal-page-content :is(h1, h2, h3, hr) {
   clear: both;
 }
+
+/* Botão de rolar das habilidades automatizadas (habilidades.js, dadosNaFicha). */
+.olddragon2e.sheet .ability .ekhoria-rolar {
+  margin-left: 0.4rem;
+  padding: 0 0.35rem;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font-size: 0.85em;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.olddragon2e.sheet .ability .ekhoria-rolar:hover {
+  background: rgba(168, 135, 76, 0.25);
+}

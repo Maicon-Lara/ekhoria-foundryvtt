@@ -197,6 +197,20 @@ body.ekhoria-tema-completo.ekhoria-tema.theme-dark .olddragon2e.sheet ol.item-li
   background-color: transparent !important;
 }
 
+/* O painel de pontos de talento (Ladino, Corvo...) tem outra lista com fundo
+   branco fixo, sem a classe item-list: texto claro sobre branco. */
+body.ekhoria-tema-completo.ekhoria-tema.theme-dark .olddragon2e.sheet .rogue-talent-points :is(ol, ul, li) {
+  background-color: transparent !important;
+}
+
+/* Selo de evolução por nível: no escuro o --ekh-hover vira salmão (é cor de
+   texto aqui). Como fundo do selo, volta ao sangue, para o número aparecer. */
+body.ekhoria-tema-completo.ekhoria-tema.theme-dark .olddragon2e.sheet li span.ability-on-level {
+  background-color: #7a1512 !important;
+  color: #f2e6cc !important;
+  font-weight: 700;
+}
+
 /* Etiquetas de escola (A/D) têm cor própria: a letra fica com o contraste
    do sistema, e não com a cor de texto do tema. */
 body.ekhoria-tema-completo.ekhoria-tema.theme-dark .olddragon2e.sheet .spell-school-tag.divine-tag {

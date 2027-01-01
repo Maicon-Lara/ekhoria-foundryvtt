@@ -5,7 +5,7 @@
   "_id": "zGpMhgsbo3csiziI",
   "img": "systems/olddragon2e/assets/icons/diamond.svg",
   "system": {
-    "description": "<p>Carrega ao menos <strong>duas</strong> marcas visíveis da linhagem. Escolha-as ou role 1d12 na tabela <em>Estigmas do Cambion</em> (compêndio <strong>Ekhoria: Tabelas</strong>): 1. íris que toma todo o olho; 2. veias que brilham sob a pele; 3. um terceiro olho na testa; 4. língua bífida; 5. chifres curtos; 6. pele de tom incomum (cinza, púrpura); 7. presas; 8. ausência de sombra própria; 9. orelhas longas e finas; 10. cauda fina; 11. saliências sob as escápulas (asas atrofiadas); 12. cheiro persistente de enxofre.</p>",
+    "description": "<p>Carrega ao menos <strong>duas</strong> marcas visíveis da linhagem. Escolha-as ou role 1d12 na tabela <em>Estigmas do Cambion</em> (compêndio <strong>Ekhoria: Tabelas</strong>).</p><p><em>Na ficha:</em> marque as duas no seletor desta habilidade, na aba <strong>Raça</strong>.</p>",
     "xp": null,
     "jp": {
       "jpc": false,
@@ -21,7 +21,72 @@
     "natural_armor": 0,
     "load_modifier": 0,
     "max_load_override": 0,
-    "armor_weight_modifier": 0
+    "armor_weight_modifier": 0,
+    "variable_construction": {
+      "choices_count": 2,
+      "available_options": [
+        {
+          "key": "iris-que-toma-todo-o-olho",
+          "name": "Íris que toma todo o olho",
+          "description": "1 na tabela Estigmas do Cambion (1d12)."
+        },
+        {
+          "key": "veias-que-brilham-sob-a-pele",
+          "name": "Veias que brilham sob a pele",
+          "description": "2 na tabela Estigmas do Cambion (1d12)."
+        },
+        {
+          "key": "um-terceiro-olho-na-testa",
+          "name": "Um terceiro olho na testa",
+          "description": "3 na tabela Estigmas do Cambion (1d12)."
+        },
+        {
+          "key": "lingua-bifida",
+          "name": "Língua bífida",
+          "description": "4 na tabela Estigmas do Cambion (1d12)."
+        },
+        {
+          "key": "chifres-curtos",
+          "name": "Chifres curtos",
+          "description": "5 na tabela Estigmas do Cambion (1d12)."
+        },
+        {
+          "key": "pele-de-tom-incomum",
+          "name": "Pele de tom incomum (cinza, púrpura)",
+          "description": "6 na tabela Estigmas do Cambion (1d12)."
+        },
+        {
+          "key": "presas",
+          "name": "Presas",
+          "description": "7 na tabela Estigmas do Cambion (1d12)."
+        },
+        {
+          "key": "ausencia-de-sombra-propria",
+          "name": "Ausência de sombra própria",
+          "description": "8 na tabela Estigmas do Cambion (1d12)."
+        },
+        {
+          "key": "orelhas-longas-e-finas",
+          "name": "Orelhas longas e finas",
+          "description": "9 na tabela Estigmas do Cambion (1d12)."
+        },
+        {
+          "key": "cauda-fina",
+          "name": "Cauda fina",
+          "description": "10 na tabela Estigmas do Cambion (1d12)."
+        },
+        {
+          "key": "saliencias-sob-as-escapulas",
+          "name": "Saliências sob as escápulas (asas atrofiadas)",
+          "description": "11 na tabela Estigmas do Cambion (1d12)."
+        },
+        {
+          "key": "cheiro-persistente-de-enxofre",
+          "name": "Cheiro persistente de enxofre",
+          "description": "12 na tabela Estigmas do Cambion (1d12)."
+        }
+      ]
+    }
   },
   "effects": [],
   "flags": {},
