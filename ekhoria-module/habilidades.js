@@ -15,7 +15,9 @@
  *                               dependem de atributo.
  *   game.ekhoria.sincronizar(a) só o reajuste: usos por atributo, dano dos
  *                               Punhos do Pugilista, o Cristal de Centelha e as
- *                               Cargas de Arcanita do Lito-arcanista.
+ *                               Cargas de Arcanita do Lito-arcanista e os
+ *                               efeitos gravados no QDV (imunidades, Fúria
+ *                               dos Ancestrais, Cristal de Centelha da Arma).
  *
  * POR QUE NÃO NA FICHA: a ficha do OD2 é appv1 e deve migrar. Toda a lógica
  * mora aqui e é chamada por macro; os botões no cabeçalho da ficha são só um
@@ -596,6 +598,94 @@ const CARGAS_LITO = [
 ];
 const nomeCarga = (c) => `Carga de Arcanita (${c}º círculo)`;
 
+// ─────────────────────────────────────────────
+//  EFEITOS NO QDV (Old Dragon 2: Qualidade de Vida)
+// ─────────────────────────────────────────────
+//
+// O QDV só liga efeitos sozinho às raças e classes dele (Anão, Elfo...). Para
+// as de Ekhoria, gravamos os efeitos na mesma flag que a aba Efeitos dele lê.
+// Os nossos têm id "ekhoria-..." e são recalculados a cada sincronizar; o que
+// o jogador mexe (ligado/desligado, usos e rodadas restantes) é preservado.
+
+const QDV = "old-dragon-2-qualidade-de-vida";
+
+function efeitoQdv({ id, nome, origem, assoc, modificadores, ligado = true, rodadas = 0, usos = 0, desc = "" }) {
+  return {
+    id: `ekhoria-${id}`, name: nome, icon: "icons/svg/aura.svg", enabled: ligado, origin: origem,
+    sourceActorUuid: "", association: { ...assoc, effectId: "" }, description: desc, gmNotes: "", deleteOnExpire: false,
+    duration: rodadas ? { type: "rounds", value: rodadas, remaining: rodadas, expiresAt: 0 } : { type: "permanent", value: 0, remaining: 0, expiresAt: 0 },
+    uses: { max: usos, remaining: usos, resetOnRest: usos > 0 },
+    modifiers: modificadores.map(([key, value]) => ({ key, mode: "add", value: String(value) })),
+  };
+}
+
+function efeitosDesejados(actor, ctx) {
+  const raca = actor.items.find((i) => i.type === "race");
+  const classe = actor.items.find((i) => i.type === "class");
+  const pelaRaca = { type: "race", id: raca?.id ?? "", name: raca?.name ?? "" };
+  const pelaClasse = { type: "class", id: classe?.id ?? "", name: classe?.name ?? "" };
+  const lista = [];
+
+  // Imunidades fixas, no mesmo formato que o QDV usa para o Elfo.
+  const imunes = [
+    ["Constructo Vivo", "sono|veneno|doença"],
+    ["Imunidades", "sono|ghoul|carniçal"],
+    ["Sem Sono", "sono"],
+  ];
+  for (const [nome, valor] of imunes) {
+    if (ctx.tem(nome)) lista.push(efeitoQdv({ id: `imune-${norm(nome).replace(/\s+/g, "-")}`, nome: `${nome}: Imunidade`, origem: "raça", assoc: pelaRaca, modificadores: [["immunity", valor]] }));
+  }
+  if (ctx.nivel >= 10 && ctx.tem("Perseguição Implacável")) {
+    lista.push(efeitoQdv({ id: "imune-perseguicao", nome: "Perseguição Implacável: Imunidade", origem: "classe", assoc: pelaClasse, modificadores: [["immunity", "medo"]] }));
+  }
+
+  // Fúria dos Ancestrais: o jogador liga na aba Efeitos quando abre o Ki.
+  if (ctx.tem("Fúria dos Ancestrais (Ki)")) {
+    const usos = 1 + (ctx.nivel >= 6 ? 1 : 0) + (ctx.nivel >= 11 ? 1 : 0);
+    lista.push(efeitoQdv({
+      id: "furia-ancestrais", nome: "Fúria dos Ancestrais", origem: "raça", assoc: pelaRaca, ligado: false,
+      rodadas: Math.max(1, ctx.mod("sabedoria")), usos, modificadores: [["attack", 2], ["damage", 2]],
+      desc: `Ligue quando abrir o Ki: +2 no ataque e +2 no dano por ${Math.max(1, ctx.mod("sabedoria"))} rodada(s). ${usos}×/dia: desconte o uso à mão.`,
+    }));
+  }
+
+  // Cristal de Centelha (Arma): +1 na BA e no dano; na Sincronia Técnica, o mod. de INT.
+  const cristal = actor.items.find((i) => i.name.normalize("NFC") === "Cristal de Centelha (Arma)");
+  if (cristal) {
+    const v = ctx.nivel >= 6 && ctx.tem("Sincronia Técnica") ? Math.max(1, ctx.mod("inteligencia")) : 1;
+    lista.push(efeitoQdv({
+      id: "cristal-arma", nome: "Cristal de Centelha (Arma)", origem: "classe", assoc: { type: "equipment", id: cristal.id, name: cristal.name },
+      modificadores: [["attack", v], ["damage", v]],
+      desc: "Vale para os ataques do Guardião. Se atacar com outra arma que não a do Cristal, desligue.",
+    }));
+  }
+  return lista;
+}
+
+async function sincronizarQdv(actor, ctx) {
+  if (!game.modules.get(QDV)?.active) return 0;
+  try { if (!game.settings.get(QDV, "enableEffectManager")) return 0; } catch { return 0; }
+  const atuais = actor.getFlag(QDV, "effects") ?? [];
+  const antigos = new Map(atuais.filter((e) => String(e.id).startsWith("ekhoria-")).map((e) => [e.id, e]));
+  const novos = efeitosDesejados(actor, ctx).map((e) => {
+    const velho = antigos.get(e.id);
+    if (!velho) return e;
+    // Estado de jogo fica com o jogador.
+    return {
+      ...e, enabled: velho.enabled,
+      uses: { ...e.uses, remaining: Math.min(e.uses.max, Number(velho.uses?.remaining ?? e.uses.max)) },
+      duration: { ...e.duration, remaining: velho.duration?.remaining ?? e.duration.remaining, expiresAt: velho.duration?.expiresAt ?? 0 },
+    };
+  });
+  const proximo = [...atuais.filter((e) => !String(e.id).startsWith("ekhoria-")), ...novos];
+  // Compara só o que é nosso, no formato gravado (o QDV normaliza ao salvar).
+  const chave = (l) => JSON.stringify(l.filter((e) => String(e.id).startsWith("ekhoria-"))
+    .map((e) => [e.id, e.name, e.enabled, e.uses?.max, e.uses?.remaining, e.duration?.value, (e.modifiers ?? []).map((m) => `${m.key}=${m.value}`)]));
+  if (chave(atuais) === chave(proximo)) return 0;
+  await actor.setFlag(QDV, "effects", proximo);
+  return 1;
+}
+
 async function sincronizarCargas(actor, ctx) {
   if (norm(ctx.classe) !== "lito arcanista") return 0;
   const linha = CARGAS_LITO[Math.min(Math.max(ctx.nivel, 1), 15) - 1];
@@ -646,7 +736,8 @@ async function sincronizar(actor) {
   }
 
   // Cristal de Centelha (Vestimenta): +1 na CA; no 6º nível, o mod. de Inteligência.
-  const cristal = actor.items.find((i) => norm(i.name) === norm("Cristal de Centelha (Vestimenta)"));
+  // Nome exato: norm() descarta o parêntese e confundiria Arma, Joia e Vestimenta.
+  const cristal = actor.items.find((i) => i.name.normalize("NFC") === "Cristal de Centelha (Vestimenta)");
   const efeito = cristal?.effects?.contents?.[0];
   if (efeito) {
     const valor = String(ctx.nivel >= 6 && ctx.tem("Sincronia Técnica") ? Math.max(1, ctx.mod("inteligencia")) : 1);
@@ -657,7 +748,7 @@ async function sincronizar(actor) {
   }
 
   await Promise.all(mudancas);
-  return mudancas.length + await sincronizarCargas(actor, ctx);
+  return mudancas.length + await sincronizarCargas(actor, ctx) + await sincronizarQdv(actor, ctx);
 }
 
 // ─────────────────────────────────────────────
@@ -1051,10 +1142,18 @@ for (const gancho of ["getOD2CharacterSheetHeaderButtons", "getActorSheetHeaderB
 }
 
 // Classe nova na ficha: Lito-arcanista ganha as Cargas de Arcanita na hora.
-Hooks.on("createItem", (item, _opts, userId) => {
-  if (userId !== game.user.id || item.type !== "class" || item.parent?.type !== "character") return;
-  sincronizar(item.parent).catch((e) => console.error("Ekhoria | sincronizar:", e));
-});
+const MUDA_EFEITOS = ["class", "race", "class_ability", "race_ability"];
+for (const gancho of ["createItem", "deleteItem"]) {
+  Hooks.on(gancho, (item, _opts, userId) => {
+    if (userId !== game.user.id || item.parent?.type !== "character") return;
+    if (!MUDA_EFEITOS.includes(item.type) && !norm(item.name).startsWith(norm("Cristal de Centelha"))) return;
+    // Várias habilidades chegam juntas ao pôr raça/classe: junta numa chamada só.
+    clearTimeout(sincronizarDepois[item.parent.id]);
+    sincronizarDepois[item.parent.id] = setTimeout(() =>
+      sincronizar(item.parent).catch((e) => console.error("Ekhoria | sincronizar:", e)), 500);
+  });
+}
+const sincronizarDepois = {};
 
 // Reajusta os usos quando o nível ou um atributo muda.
 Hooks.on("updateActor", (actor, mudanca, _opts, userId) => {

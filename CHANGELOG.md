@@ -14,6 +14,20 @@ e o versionamento segue o [SemVer](https://semver.org/lang/pt-BR/).
   pelo nível (tabela 3.5 do Livro de Mecânicas) quando a classe entra ou o
   nível muda; o botão **Usar** as sacrifica (Pulso de Arcanita, Geometria
   Dérmica, Refração Rúnica, Ruptura do Núcleo) e o **Novo dia** devolve.
+- **Efeitos no QDV** (Old Dragon 2: Qualidade de Vida, com o Gerenciador de
+  Efeitos ligado): o módulo grava na aba Efeitos da ficha
+  - as imunidades de Constructo Vivo (Autokthon), Imunidades (Drow), Sem Sono
+    (Mantes) e Perseguição Implacável (Voraz, 10º nível);
+  - a **Fúria dos Ancestrais** do Orc do Sol Poente, desligada, para o jogador
+    ligar ao abrir o Ki (+2 no ataque e no dano, rodadas pelo mod. de Sabedoria);
+  - o **Cristal de Centelha (Arma)**: +1 no ataque e no dano, o mod. de
+    Inteligência a partir da Sincronia Técnica.
+  Recalculados quando raça, classe, nível ou atributo mudam; ligado/desligado
+  e usos restantes ficam como o jogador deixou.
+
+### Corrigido
+- O Cristal de Centelha (Vestimenta) era procurado por um nome que também
+  batia com a Joia e a Arma.
 
 ## [0.22.2] — 2027-01-01
 

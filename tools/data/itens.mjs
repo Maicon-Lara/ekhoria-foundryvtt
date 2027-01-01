@@ -94,7 +94,7 @@ export const categorias = [
       // campos que o OD2 não deixa alterar por efeito: ficam como lembrete.
       { nome: "Cristal de Centelha (Vestimenta)", cost: "", weight_in_load: 0, desc: "<p>Cristal anexado à roupa ou armadura do Guardião da Centelha: <strong>+1 na CA</strong>, aplicado automaticamente enquanto o item estiver na ficha. Na Sincronia Técnica (6º nível) passa a ser o modificador de Inteligência (mínimo +1).</p>",
         efeitos: [{ nome: "Cristal de Centelha: CA", img: "icons/svg/shield.svg", changes: [{ key: "system.ac_extra", mode: 2, value: "1" }] }] },
-      { nome: "Cristal de Centelha (Arma)", cost: "", weight_in_load: 0, desc: "<p>Cristal anexado à arma do Guardião da Centelha: <strong>+1 na BA e +1 no dano</strong> com ela (na Sincronia Técnica, o modificador de Inteligência). Na ficha: some o bônus nos campos de bônus de ataque e de dano da própria arma.</p>" },
+      { nome: "Cristal de Centelha (Arma)", cost: "", weight_in_load: 0, desc: "<p>Cristal anexado à arma do Guardião da Centelha: <strong>+1 na BA e +1 no dano</strong> com ela (na Sincronia Técnica, o modificador de Inteligência). Na ficha: com o módulo QDV ativo, o bônus entra sozinho na aba Efeitos; sem ele, some o bônus nos campos de ataque e de dano da própria arma.</p>" },
       { nome: "Cristal de Centelha (Joia)", cost: "", weight_in_load: 0, desc: "<p>Cristal numa joia do Guardião da Centelha: <strong>+1 magia memorizada</strong> do círculo mais alto disponível (na Sincronia Técnica, o modificador de Inteligência). Na ficha: memorize a magia a mais normalmente.</p>" },
     ],
   },
