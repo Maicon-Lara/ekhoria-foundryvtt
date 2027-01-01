@@ -11,6 +11,11 @@ e o versionamento segue o [SemVer](https://semver.org/lang/pt-BR/).
   revisão de estilo dos livros: menos "não é X, é Y" encenado, frases de
   efeito repetidas e travessões como conector. Nenhum número, regra, título
   ou link mudou (conferido nota a nota).
+- **Tipografia do Tema Livro** igual à do Livro do Jogador (template Breônia):
+  Grenze Gotisch nos títulos, EB Garamond no texto, nas citações e nos
+  rótulos curtos da ficha (FOR, DES, totais de dado), Alegreya Sans nas
+  tabelas do journal. A Grenze fica fora dos rótulos curtos porque embola
+  em tamanho pequeno. Fontes OFL em `fonts/`.
 
 ## [0.21.0] — 2026-12-31
 

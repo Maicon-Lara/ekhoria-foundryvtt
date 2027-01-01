@@ -25,7 +25,10 @@
    (.ekhoria-dialogo). Um journal escrito no mundo continua como o Foundry
    desenha.
 
-   Fontes: Cinzel e Alegreya, SIL Open Font License 1.1 (fonts/OFL.txt).
+   Fontes (as mesmas do Livro do Jogador): Grenze Gotisch nos títulos,
+   EB Garamond no texto e nos rótulos, Alegreya Sans nas tabelas. Todas SIL
+   Open Font License 1.1 (fonts/OFL-*.txt). A Grenze só entra em tamanho de
+   título: em rótulo curto de ficha (FOR, DES) e em número ela embola.
    ================================================ */
 
 @font-face { font-family: "Ekhoria Cinzel"; src: url("fonts/Cinzel-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
@@ -34,12 +37,21 @@
 @font-face { font-family: "Ekhoria Alegreya"; src: url("fonts/Alegreya-Italic.ttf") format("truetype"); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face { font-family: "Ekhoria Alegreya"; src: url("fonts/Alegreya-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
 @font-face { font-family: "Ekhoria Alegreya"; src: url("fonts/Alegreya-BoldItalic.ttf") format("truetype"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Ekhoria Grenze"; src: url("fonts/GrenzeGotisch700.ttf") format("truetype"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Ekhoria Garamond"; src: url("fonts/EBGaramond400.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Ekhoria Garamond"; src: url("fonts/EBGaramond700.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Ekhoria Garamond"; src: url("fonts/EBGaramond-Italic400.ttf") format("truetype"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Ekhoria Garamond"; src: url("fonts/EBGaramond-Italic700.ttf") format("truetype"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Ekhoria Alegreya Sans"; src: url("fonts/AlegreyaSans-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Ekhoria Alegreya Sans"; src: url("fonts/AlegreyaSans-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
 
 /* ── Paleta: claro ─────────────────────────────────────────────────────────── */
 
 body.ekhoria-tema-completo {
-  --ekt-titulo-fonte: "Ekhoria Cinzel", "Cinzel", "Trajan Pro", Georgia, serif;
-  --ekt-texto-fonte: "Ekhoria Alegreya", "Alegreya", Georgia, serif;
+  --ekt-titulo-fonte: "Ekhoria Grenze", "Ekhoria Cinzel", Georgia, serif;
+  --ekt-texto-fonte: "Ekhoria Garamond", "Ekhoria Alegreya", Georgia, serif;
+  --ekt-rotulo-fonte: var(--ekt-texto-fonte);
+  --ekt-tabela-fonte: "Ekhoria Alegreya Sans", "Ekhoria Alegreya", sans-serif;
 
   /* Fichas do OD2: as mesmas variáveis de ekhoria.css, com a paleta do livro.
      Redefinir aqui repinta todas as regras de lá, sem repetir nenhuma. */
@@ -237,7 +249,7 @@ body.ekhoria-tema-completo.ekhoria-tema .olddragon2e.sheet .window-content {
    todo em maiúsculas e largo; nos rótulos e no nome ele cortava o texto
    ("BRAM HROD…") e grudava colunas ("ALCANCEBAC"). Lá vai o versalete. */
 body.ekhoria-tema-completo.ekhoria-tema .olddragon2e.sheet :is(.tab-title, .stat-roll, .jp-roll) {
-  font-family: var(--ekt-titulo-fonte) !important;
+  font-family: var(--ekt-rotulo-fonte) !important;
   letter-spacing: 0.03em;
 }
 
@@ -286,14 +298,14 @@ body.ekhoria-tema-completo.ekhoria-tema .olddragon2e.sheet :is(.basic-info .name
 
 /* Botões no Cinzel. */
 body.ekhoria-tema-completo.ekhoria-tema .olddragon2e.sheet button {
-  font-family: var(--ekt-titulo-fonte);
+  font-family: var(--ekt-rotulo-fonte);
   letter-spacing: 0.04em;
   border: 1px solid var(--ekh-selecionado) !important;
 }
 
 /* Selo da ficha: as luas no lugar da estrela. */
 body.ekhoria-tema-completo .ekhoria-badge {
-  font-family: var(--ekt-titulo-fonte);
+  font-family: var(--ekt-rotulo-fonte);
   background: var(--ekh-barra);
   color: var(--ekh-selecionado);
   border: 1px solid var(--ekh-selecionado);
@@ -393,6 +405,7 @@ body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .journal-page-content b
   border-radius: 0;
   margin: 0.75rem 0;
   padding: 0.45rem 0.85rem;
+  font-family: var(--ekt-texto-fonte);
   font-style: normal;
 }
 
@@ -412,7 +425,8 @@ body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .journal-page-content :
 }
 
 body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .journal-page-content th {
-  font-family: var(--ekt-titulo-fonte);
+  font-family: var(--ekt-tabela-fonte);
+  font-weight: 700;
   font-size: 0.85em;
   letter-spacing: 0.04em;
   text-align: left;
@@ -421,6 +435,7 @@ body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .journal-page-content t
 }
 
 body.ekhoria-tema-completo .journal-sheet.ekhoria-janela .journal-page-content td {
+  font-family: var(--ekt-tabela-fonte);
   border: none;
   border-bottom: 1px solid var(--ekt-borda);
   padding: 4px 6px;
@@ -478,7 +493,7 @@ body.ekhoria-tema-completo .compendium-directory.ekhoria-janela .folder > .folde
   color: var(--ekt-titulo);
   border: none;
   border-bottom: 1px solid var(--ekt-ouro);
-  font-family: var(--ekt-titulo-fonte);
+  font-family: var(--ekt-rotulo-fonte);
   font-weight: 700;
   letter-spacing: 0.04em;
 }
@@ -537,7 +552,7 @@ body.ekhoria-tema-completo .ekhoria-card .ekhoria-rolagem > span {
 }
 
 body.ekhoria-tema-completo .ekhoria-card .dice-total {
-  font-family: var(--ekt-titulo-fonte);
+  font-family: var(--ekt-rotulo-fonte);
   border-color: var(--ekt-ouro);
 }
 
@@ -684,7 +699,7 @@ body.ekhoria-tema-completo .chat-message :is(.dice-formula, .dice-roll .dice-tot
 }
 
 body.ekhoria-tema-completo .chat-message .dice-roll .dice-total {
-  font-family: var(--ekt-titulo-fonte);
+  font-family: var(--ekt-rotulo-fonte);
   font-weight: 700;
 }
 
@@ -696,7 +711,7 @@ body.ekhoria-tema-completo .chat-message button {
   background: var(--ekt-painel);
   color: var(--ekt-texto);
   border: 1px solid var(--ekt-ouro);
-  font-family: var(--ekt-titulo-fonte);
+  font-family: var(--ekt-rotulo-fonte);
 }
 
 /* O cartão do Ekhoria já é um papel dentro da mensagem: sem moldura dupla. */
@@ -780,7 +795,7 @@ body.ekhoria-tema-completo .chat-message .ekt-cc-secao {
   gap: 7px;
   margin-top: 2px;
   color: var(--ekt-subtitulo);
-  font-family: var(--ekt-titulo-fonte);
+  font-family: var(--ekt-rotulo-fonte);
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -829,7 +844,7 @@ body.ekhoria-tema-completo .chat-message .ekt-cc-total.ekt-cc-acerto { --ekt-cc-
 body.ekhoria-tema-completo .chat-message .ekt-cc-total.ekt-cc-erro { --ekt-cc-cor: var(--ekt-falha); }
 
 body.ekhoria-tema-completo .chat-message .ekt-cc-valor {
-  font-family: var(--ekt-titulo-fonte);
+  font-family: var(--ekt-rotulo-fonte);
   font-size: 2.1em;
   font-weight: 700;
   line-height: 1;
@@ -839,7 +854,7 @@ body.ekhoria-tema-completo .chat-message .ekt-cc-res {
   position: absolute;
   right: 8px;
   color: var(--ekt-cc-cor);
-  font-family: var(--ekt-titulo-fonte);
+  font-family: var(--ekt-rotulo-fonte);
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
