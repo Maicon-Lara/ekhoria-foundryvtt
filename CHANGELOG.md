@@ -4,6 +4,14 @@ Todas as mudanças relevantes deste módulo são documentadas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e o versionamento segue o [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.24.3] — 2027-01-02
+
+### Corrigido
+- Pontos de talento do **Marcado (Couraçado)**: o OD2 dava a reserva do Ladrão
+  inteira para só dois talentos, e no nível alto sobravam pontos que nenhum
+  seletor aceitava (ex.: 6 / 9, Restantes 3). A ficha agora mostra o total que
+  dá para gastar (no máximo 3 por talento). Fichas com cinco talentos não mudam.
+
 ## [0.24.2] — 2027-01-02
 
 ### Corrigido

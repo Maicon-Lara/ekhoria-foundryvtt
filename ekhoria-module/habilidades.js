@@ -908,8 +908,34 @@ function dadosNaFicha(sheet) {
     }, true);
   }
 }
+// Pontos de talento: o OD2 dá a reserva do Ladrão (2 + DES, +2 no 3º, 6º e 10º)
+// a qualquer ficha com talentos, mas cada talento para em 1–5 (base 2 + até 3
+// pontos). Com só dois talentos, como no Couraçado (Treinamento de Sombras),
+// sobram pontos que nenhum seletor aceita e a ficha mostra "Restantes" para
+// sempre. Aqui o total exibido vira o que dá para gastar de fato. O Ladrão,
+// com cinco talentos, nunca chega ao teto e não muda.
+function pontosDeTalento(sheet) {
+  const sys = sheet.actor?.system;
+  if (sheet.actor?.type !== "character" || !sys?.has_rogue_talents) return;
+  const raiz = sheet.element instanceof HTMLElement ? sheet.element : sheet.element?.[0];
+  const resumo = raiz?.querySelector(".rogue-talent-points-summary");
+  if (!resumo) return;
+  const bonus = sys.rogue_talent_race_bonus ?? {};
+  const teto = (sys.available_rogue_talents ?? [])
+    .reduce((s, t) => s + Math.max(0, 3 - (bonus[t.key] || 0)), 0);
+  const total = sys.rogue_talent_total_points_available;
+  if (!(total > teto)) return;
+  const gastos = sys.rogue_talent_points_spent;
+  const [pontos, restantes] = resumo.children;
+  if (!pontos || !restantes) return;
+  pontos.innerHTML = `<strong>Pontos</strong>: ${gastos} / ${teto}`;
+  restantes.textContent = `(Restantes: ${Math.max(0, teto - gastos)})`;
+  resumo.title = `A reserva do Ladrão daria ${total}, mas ${teto} já deixam todos os talentos em 1–5.`;
+}
+
 for (const gancho of ["renderOD2CharacterSheet", "renderActorSheet"]) {
   Hooks.on(gancho, dadosNaFicha);
+  Hooks.on(gancho, pontosDeTalento);
 }
 
 function atorPadrao() {

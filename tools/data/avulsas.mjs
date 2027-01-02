@@ -98,8 +98,8 @@ const ESCOLAS = [
       "e criaturas que caçam por olfato simplesmente o perdem. <em>Não o torna invisível.</em></p>" +
       "<p><em>Na ficha:</em> os dois talentos aparecem roláveis no bloco de Talentos. O OD2 " +
       "distribui a mesma reserva de pontos do Ladrão (2 + modificador de Destreza, mais 2 nos " +
-      "níveis 3, 6 e 10) — como aqui há só dois talentos em vez de cinco, sobra ponto; gaste até " +
-      "o teto de 5 em cada e ignore o resto.</p>",
+      "níveis 3, 6 e 10), mas cada talento para em 1–5. Com o módulo ativo, o total na ficha " +
+      "já desconta o que não cabe: no máximo 3 pontos em cada talento.</p>",
     // A regra dá dois Talentos de Ladrão a uma classe de Guerreiro. Sem este
     // array o sistema não mostra bloco de talento nenhum — has_rogue_talents
     // procura justamente uma class_ability com rogue_talents preenchido.
