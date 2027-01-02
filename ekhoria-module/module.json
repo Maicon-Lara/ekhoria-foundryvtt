@@ -2,7 +2,7 @@
   "id": "ekhoria",
   "title": "Ekhoria — Sourcebook Oficial",
   "description": "Módulo de conteúdo para o cenário Ekhoria, compatível com o sistema Old Dragon 2e. Adiciona classes, raças e conteúdo exclusivo do cenário.",
-  "version": "0.24.0",
+  "version": "0.24.1",
   "compatibility": {
     "minimum": "13",
     "verified": "14"
@@ -131,11 +131,11 @@
     }
   ],
   "esmodules": [
-    "ekhoria-0.24.0.js"
+    "ekhoria-0.24.1.js"
   ],
   "styles": [
-    "ekhoria-0.24.0.css",
-    "tema-0.24.0.css"
+    "ekhoria-0.24.1.css",
+    "tema-0.24.1.css"
   ],
   "languages": [
     {
