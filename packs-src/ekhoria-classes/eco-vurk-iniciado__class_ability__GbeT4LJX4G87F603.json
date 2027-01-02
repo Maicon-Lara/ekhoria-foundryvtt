@@ -1,0 +1,50 @@
+{
+  "folder": "CbIAVCmUTQsyYXBz",
+  "name": "Eco Vurk (Iniciado)",
+  "type": "class_ability",
+  "_id": "GbeT4LJX4G87F603",
+  "img": "systems/olddragon2e/assets/icons/unarmed.svg",
+  "system": {
+    "description": "<p>Libera calor concentrado pelas mãos ou expele uma chama curta. No momento do uso, o jogador escolhe um dos dois efeitos:</p><p><strong>Leque de fogo</strong> (como <em>Mãos Flamejantes</em>): abrindo as mãos em leque, o Marcado solta um jato triangular de fogo que alcança <strong>3 m + 1 m por nível</strong>. Cada criatura na área sofre <strong>1d3 + 2 por nível do Marcado</strong> (bônus máximo +20) de dano de fogo. <strong>JPD</strong> reduz o dano à metade.</p><p><strong>Brasa</strong> (como <em>Luz</em>): um objeto tocado passa a brilhar como uma tocha, iluminando um raio de <strong>6 m</strong> por <strong>12 turnos</strong>. Lançada nos olhos de um alvo a até <strong>3 m + 1,5 m por nível</strong>, a vítima faz <strong>JPS</strong>; se falhar, fica <strong>cega</strong> até o fim da duração, e a brasa se apaga sem outro efeito.</p><p><strong>Todo Marcado começa com este Eco</strong>, e é o único que ninguém escolhe: ele já vem dentro da classe.</p>",
+    "level": 1,
+    "level3": "",
+    "level6": "",
+    "level10": "",
+    "rogue_talents": [],
+    "daily_uses": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0,
+      "9": 0,
+      "10": 0,
+      "11": 0,
+      "12": 0,
+      "13": 0,
+      "14": 0,
+      "15": 0
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "coreVersion": "13.342",
+    "systemId": "olddragon2e",
+    "systemVersion": "This is auto replaced",
+    "createdTime": 0,
+    "modifiedTime": 0,
+    "lastModifiedBy": "ekhoriabuildtool",
+    "exportSource": null
+  },
+  "sort": 300000,
+  "ownership": {
+    "default": 0
+  },
+  "_key": "!items!GbeT4LJX4G87F603"
+}

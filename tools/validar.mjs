@@ -209,7 +209,9 @@ function secao(texto, titulo) {
 // treinam a pessoa a ignorar a seção inteira.
 // A Infâmia do Relicário é a Reputação dele, e o livro a dá na tabela de
 // reputação do começo do capítulo, não na seção da classe.
-const FORA_DA_SECAO = new Set(["reputacao", "reputacao infamia"]);
+// "eco vurk": o livro o lista na Lista Comum de Ecos, mas o módulo o embute na
+// classe Marcado, porque todo Marcado começa com ele e não o escolhe.
+const FORA_DA_SECAO = new Set(["reputacao", "reputacao infamia", "eco vurk"]);
 
 function validaClasses() {
   const AREA = "classes";

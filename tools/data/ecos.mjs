@@ -34,7 +34,8 @@ const ecos = [
       "<p><strong>Brasa</strong> (como <em>Luz</em>): um objeto tocado passa a brilhar como uma tocha, iluminando um raio de " +
       "<strong>6 m</strong> por <strong>12 turnos</strong>. Lançada nos olhos de um alvo a até <strong>3 m + 1,5 m por nível</strong>, " +
       "a vítima faz <strong>JPS</strong>; se falhar, fica <strong>cega</strong> até o fim da duração, e a brasa se apaga sem outro efeito.</p>" +
-      "<p><strong>Todo Marcado começa com este Eco</strong>, e é o único que ninguém escolhe.</p>",
+      "<p><strong>Todo Marcado começa com este Eco</strong>, e é o único que ninguém escolhe: " +
+      "ele já vem dentro da classe.</p>",
   },
   {
     nome: "Eco Grahl (Iniciado)",
@@ -121,7 +122,12 @@ const COMO_ADICIONAR =
   "<hr><p><strong>Como adicionar na ficha:</strong> o sistema não aceita soltar uma habilidade de classe direto no personagem. Abra o item da <strong>classe Marcado que já está na ficha</strong> (aba Classe, clique no nome) e arraste este Eco <strong>para dentro dessa janela</strong>.</p>" +
   "<p><em>Lembre do pool:</em> todos os Ecos gastam os mesmos usos diários, contados na habilidade <strong>Ecos de Mutação</strong> — inclusive os da sua Escola.</p>";
 
-export const ecosComuns = ecos.map((e) => ({
+// O Vurk não é escolha: vai embutido na classe Marcado (classes.mjs) e, por
+// herança, nas variantes por Escola. Fica fora da Lista Comum do compêndio
+// para ninguém arrastar um segundo Vurk para dentro da classe.
+export const ecoVurk = ecos.find((e) => e.nome.startsWith("Eco Vurk"));
+
+export const ecosComuns = ecos.filter((e) => e !== ecoVurk).map((e) => ({
   ...e,
   folder: PASTA,
   desc: e.desc + COMO_ADICIONAR,

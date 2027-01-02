@@ -4,6 +4,14 @@ Todas as mudanças relevantes deste módulo são documentadas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e o versionamento segue o [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.24.2] — 2027-01-02
+
+### Corrigido
+- O **Eco Vurk** agora vem dentro da classe Marcado e das quatro variantes por
+  Escola: todo Marcado começa com ele, e o sistema não deixa soltar habilidade
+  de classe direto na ficha. Ele saiu da pasta de Ecos avulsos para ninguém
+  ficar com dois.
+
 ## [0.24.1] — 2027-01-01
 
 ### Alterado
