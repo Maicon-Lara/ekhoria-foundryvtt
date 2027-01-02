@@ -168,16 +168,16 @@ const PODERES = [
       { valor: "luz", rotulo: "Luz" },
     ],
     rolar: (ctx, e) => e === "luz"
-      ? { texto: "Equivale a <em>Luz</em>." }
+      ? { texto: "Como <em>Luz</em>: objeto tocado brilha como tocha (raio 6 m) por 12 turnos. Nos olhos de um alvo a até 3 m + 1,5 m/nível: JPS ou cego pela duração." }
       : {
-        texto: "Equivale a <em>Mãos Flamejantes</em>: leque de fogo de 3 m + 1 m por nível. JPD reduz à metade.",
+        texto: "Como <em>Mãos Flamejantes</em>: leque de fogo de 3 m + 1 m por nível, atinge todos na área. JPD reduz à metade.",
         rolagens: [{ rotulo: "Dano de fogo", formula: `1d3 + ${Math.min(20, 2 * ctx.nivel)}`, eco: true }],
       },
   },
   {
     nome: "Eco Grahl", gasto: "eco",
     rolar: (ctx) => ({
-      texto: "Equivale a <em>Sono</em>, mas os alvos não dormem: caem tontos, vomitando, sem agir pela duração. Sem JP. Afeta primeiro os de menos DV.",
+      texto: "Como <em>Sono</em>, alcance 72 m, mas os alvos não dormem: caem tontos, vomitando, sem agir pela duração, e são atacados como indefesos. Sem JP. Afeta primeiro os de menos DV; DV que sobram se perdem.",
       rolagens: [
         { rotulo: "DV afetados", formula: `(1d4 + 1) * ${Math.max(1, Math.ceil(ctx.nivel / 5))}` },
         { rotulo: "Duração (turnos)", formula: "4d4" },
@@ -195,26 +195,26 @@ const PODERES = [
   {
     nome: "Eco Sorv", gasto: "eco",
     rolar: () => ({
-      texto: "Equivale a <em>Flecha Ácida</em>: exige ataque à distância (45 m). JPD reduz à metade.",
+      texto: "Como <em>Flecha Ácida</em>: exige ataque à distância (45 m). JPD reduz à metade. <strong>Regressivo:</strong> nas rodadas seguintes causa 1 a menos por rodada, até zerar.",
       rolagens: [{ rotulo: "Dano ácido", formula: "1d4", eco: true }],
     }),
   },
   {
     nome: "Eco Klaum", gasto: "eco",
     rolar: () => ({
-      texto: "Equivale à parte <em>Velocidade</em> de <em>Lentidão/Velocidade</em>, só sobre o próprio Marcado. Ao terminar, fica fatigado por 1 turno (−2 em tudo).",
+      texto: "Como <em>Velocidade</em>, só no próprio Marcado, por 3 turnos: deslocamento ×2, ataques dele Fáceis, ataques contra ele Difíceis, +1 ataque por rodada. Ao terminar, fica fatigado por 1 turno (−2 em tudo).",
     }),
   },
   {
     nome: "Eco Ghorr", gasto: "eco",
     rolar: (ctx) => ({
-      texto: "Equivale a <em>Bola de Fogo</em> centrada no próprio Marcado, raio de 6 m. Os outros fazem JPD para metade. <strong>O Marcado sofre metade do dano, sem JP.</strong>",
+      texto: "Como <em>Bola de Fogo</em> centrada no próprio Marcado, raio de 6 m. Os outros fazem JPD para metade. <strong>O Marcado sofre metade do dano, sem JP.</strong>",
       rolagens: [{ rotulo: "Dano de fogo", formula: `${Math.min(10, ctx.nivel)}d6`, eco: true, metadeEmSi: true }],
     }),
   },
   {
     nome: "Eco Ulnn", gasto: "eco",
-    rolar: () => ({ texto: "Equivale a <em>Metamorfosear-se</em>, só em criaturas que o Marcado já consumiu." }),
+    rolar: () => ({ texto: "Como <em>Metamorfosear-se</em>, só em criaturas que o Marcado já consumiu (até o dobro dos DV dele), por 6 turnos + 1/nível. Mantém DV, PV e JP; ganha ataques físicos e movimentos, não habilidades especiais. Não libera outros Ecos enquanto transformado." }),
   },
   // Ecos de Escola: o item é a Escola, e o Eco vem com o nível.
   {
@@ -231,11 +231,11 @@ const PODERES = [
   },
   {
     nome: "Eco Skorn", escola: ["Águia-Cadáver", 3], gasto: "eco",
-    rolar: () => ({ texto: "Barreira somática equivalente a <em>Escudo Arcano</em> (bônus de CA e absorve <em>Mísseis Mágicos</em>)." }),
+    rolar: () => ({ texto: "Barreira somática, como <em>Escudo Arcano</em>, por 2 turnos: vale como armadura +4 na CA (sem efeito se a CA já for 14 ou mais) e absorve todo o dano de <em>Mísseis Mágicos</em>." }),
   },
   {
     nome: "Eco Ygth", escola: ["Águia-Cadáver", 6], gasto: "eco",
-    rolar: () => ({ texto: "Como <em>Teia</em>, mas somático: só prende o movimento. Criaturas mágicas e mortos-vivos com 3 DV ou menos falham automaticamente na JPD." }),
+    rolar: () => ({ texto: "Como <em>Teia</em>, mas somático: área de 3 × 3 × 6 m a até 3 m, por 48 turnos. JPD ou fica ancorado (não sai do lugar, mas age normalmente); soltar-se exige teste de Força Difícil. Criaturas mágicas e mortos-vivos com 3 DV ou menos falham automaticamente na JPD." }),
   },
   {
     nome: "Eco Residual", escola: ["Águia-Cadáver", 10], gasto: "eco",

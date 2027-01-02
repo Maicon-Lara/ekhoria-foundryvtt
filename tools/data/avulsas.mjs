@@ -56,11 +56,19 @@ const ESCOLAS = [
       "<p><strong>Ecos Amplificados:</strong> o dano de <strong>todo</strong> Eco que cause dano " +
       "aumenta em <strong>+1 por dado</strong>.</p>" +
       "<p><strong>Eco Skorn</strong> <em>(Iniciado)</em>: cria uma barreira de contenção somática " +
-      "equivalente a <em>Escudo Arcano</em> (bônus de CA e absorção de <em>Mísseis Mágicos</em>).</p>",
+      "que funciona como <em>Escudo Arcano</em>. Por <strong>2 turnos</strong>, a barreira protege " +
+      "o Marcado de ataques físicos, corpo a corpo ou à distância, e vale como uma armadura de " +
+      "<strong>+4 na CA</strong>. Se a CA dele já for <strong>14 ou mais</strong>, o bônus não se " +
+      "soma. Em qualquer caso, a barreira <strong>absorve todo o dano de <em>Mísseis Mágicos</em></strong>.</p>",
     level6:
       "<p><strong>Eco Ygth</strong> <em>(Adepto)</em>: uma descarga que ancora criaturas ao plano " +
-      "físico (como <em>Teia</em>, mas somática — afeta apenas o movimento). Criaturas mágicas e " +
-      "mortos-vivos com <strong>3 DV ou menos</strong> falham automaticamente na JPD.</p>",
+      "físico. Funciona como <em>Teia</em>, mas é somática e afeta apenas o movimento: não há fios, " +
+      "nada pega fogo, e os presos podem atacar e agir normalmente, só não saem do lugar.</p>" +
+      "<p>A descarga preenche uma área de até <strong>3 × 3 × 6 m</strong> a até <strong>3 m</strong> " +
+      "do Marcado e dura <strong>48 turnos</strong>. Quem está na área, ou entra nela, faz " +
+      "<strong>JPD</strong>; se falhar, fica ancorado. Para se soltar, precisa de um " +
+      "<strong>teste de Força Difícil</strong>. Criaturas mágicas e mortos-vivos com " +
+      "<strong>3 DV ou menos</strong> falham automaticamente na JPD.</p>",
     level10:
       "<p><strong>Fluxo de Mutação:</strong> um turno em <strong>descanso concentrado</strong> " +
       "(sem atacar nem se mover) recupera <strong>todos os usos diários dos seus Ecos</strong>.</p>" +

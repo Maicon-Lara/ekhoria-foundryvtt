@@ -5,7 +5,7 @@
   "_id": "FCFtzieAuHyMNCVO",
   "img": "systems/olddragon2e/assets/icons/throw.svg",
   "system": {
-    "description": "<p>Glândulas sob a língua projetam um jato de bile corrosiva. Equivalente a <em>Flecha Ácida</em>.</p><hr><p><strong>Como adicionar na ficha:</strong> o sistema não aceita soltar uma habilidade de classe direto no personagem. Abra o item da <strong>classe Marcado que já está na ficha</strong> (aba Classe, clique no nome) e arraste este Eco <strong>para dentro dessa janela</strong>.</p><p><em>Lembre do pool:</em> todos os Ecos gastam os mesmos usos diários, contados na habilidade <strong>Ecos de Mutação</strong> — inclusive os da sua Escola.</p>",
+    "description": "<p>Glândulas sob a língua projetam um jato de bile corrosiva. Funciona como <em>Flecha Ácida</em>.</p><p>O Marcado faz uma <strong>jogada de ataque à distância</strong> contra um alvo a até <strong>45 m</strong>. Se acertar, causa <strong>1d4 de dano ácido regressivo</strong>: a bile continua corroendo nas rodadas seguintes, com 1 ponto a menos por rodada (um 3 vira 2 na segunda rodada, 1 na terceira, e acaba). <strong>JPD</strong> reduz o dano à metade.</p><hr><p><strong>Como adicionar na ficha:</strong> o sistema não aceita soltar uma habilidade de classe direto no personagem. Abra o item da <strong>classe Marcado que já está na ficha</strong> (aba Classe, clique no nome) e arraste este Eco <strong>para dentro dessa janela</strong>.</p><p><em>Lembre do pool:</em> todos os Ecos gastam os mesmos usos diários, contados na habilidade <strong>Ecos de Mutação</strong> — inclusive os da sua Escola.</p>",
     "level": 6,
     "level3": "",
     "level6": "",

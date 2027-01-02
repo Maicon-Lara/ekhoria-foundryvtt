@@ -4,6 +4,14 @@ Todas as mudanças relevantes deste módulo são documentadas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e o versionamento segue o [SemVer](https://semver.org/lang/pt-BR/).
 
+## [0.24.1] — 2027-01-01
+
+### Alterado
+- Os Ecos que citavam uma magia do OD2 (Vurk, Grahl, Sorv, Klaum, Ghorr, Ulnn,
+  e Skorn e Ygth da Águia-Cadáver) agora trazem a regra escrita para o Eco,
+  com alcance, duração, área, dano e JP tirados da magia. O cartão do chat
+  também traz esses números.
+
 ## [0.24.0] — 2027-01-01
 
 ### Adicionado
